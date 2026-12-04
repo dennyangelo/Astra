@@ -66,6 +66,8 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
     private static final PathInterpolator EASE_OUT = new PathInterpolator(0.22f, 1f, 0.36f, 1f);
 
     private String lastLoggedState = "";
+    private boolean qsAnimOpenActive = false;
+    private float lastPanelHeight = 0f;
     private View trackedQs = null;
 
     @Override
@@ -301,6 +303,22 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
 
             Class<?> panelCls = XposedHelpers.findClass(
                     "com.android.systemui.statusbar.phone.PanelView", cl);
+            XposedBridge.hookAllMethods(panelCls, "setExpandedHeightInternal", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) {
+                    if (param.args != null && param.args.length > 0 && param.args[0] instanceof Float) {
+                        float h = (Float) param.args[0];
+                        if (h <= 1f) {
+                            qsAnimOpenActive = false;
+                        } else if (!qsAnimOpenActive && lastPanelHeight <= 20f && h > 20f) {
+                            qsAnimOpenActive = true;
+                            slideOpenQs((View) param.thisObject);
+                        }
+                        lastPanelHeight = h;
+                    }
+                }
+            });
+
             XposedBridge.hookAllMethods(panelCls, "createHeightAnimator", new XC_MethodHook() {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
@@ -346,6 +364,26 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
         } catch (Throwable t) {
             XposedBridge.log("AstraSystemUIMotion QS motion err: " + t);
         }
+    }
+
+    private void slideOpenQs(final View fallbackView) {
+        final View target = trackedQs != null ? trackedQs : fallbackView;
+        if (target == null) return;
+        target.animate().cancel();
+        float h = target.getHeight() > 100 ? target.getHeight() : 720f;
+        target.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        target.setTranslationY(-h * 0.72f);
+        target.animate()
+                .translationY(0f)
+                .setDuration(420L)
+                .setInterpolator(EASE_OUT)
+                .withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        target.setLayerType(View.LAYER_TYPE_NONE, null);
+                    }
+                })
+                .start();
     }
 
     private void attachTouchScaleRecursive(View v) {
