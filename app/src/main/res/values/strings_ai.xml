@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings dialog (also the menu item) -->
+    <string name="ai_title">AI mechanic</string>
+    <string name="ai_explanation">A new fault code is explained by Gemini and spoken. Sent to Google: the codes, engine readings, car model, and your voice when you ask a question out loud.</string>
+    <string name="ai_key">Gemini API key</string>
+    <string name="ai_key_hint">Free at aistudio.google.com → Get API key</string>
+    <string name="ai_language">Answers language</string>
+    <string name="ai_language_auto">Same as app</string>
+    <string name="ai_language_detail">For written answers from Gemini</string>
+    <string name="ai_test">Test</string>
+    <string name="ai_done">Done</string>
+
+    <!-- Settings dialog: test results -->
+    <string name="ai_test_ok">Gemini works: %1$s</string>
+    <string name="ai_test_failed">Didn\'t work: %1$s</string>
+    <string name="ai_test_waiting">Contacting Google… %1$d s</string>
+    <string name="ai_no_voice">No %1$s voice on this unit: add one in Android Settings → Text-to-speech.</string>
+
+    <!-- Spoken by the car, in the launcher's language -->
+    <string name="ai_say_ready">The AI mechanic is ready.</string>
+    <plurals name="ai_say_new_codes">
+        <item quantity="one">%1$d new engine fault: %2$s. Look at the Fault codes tile when parked.</item>
+        <item quantity="other">%1$d new engine faults: %2$s. Look at the Fault codes tile when parked.</item>
+    </plurals>
+    <plurals name="ai_say_new_codes_untitled">
+        <item quantity="one">%1$d new engine fault. Look at the Fault codes tile when parked.</item>
+        <item quantity="other">%1$d new engine faults. Look at the Fault codes tile when parked.</item>
+    </plurals>
+    <string name="ai_say_overheat">Warning, the engine is overheating: %1$d degrees. Pull over when it\'s safe and switch the engine off.</string>
+    <string name="ai_say_not_charging">The battery isn\'t charging: %1$s volts with the engine running. Head to a garage and switch off what you don\'t need.</string>
+    <string name="ai_say_weak_battery">The battery is weak: %1$s volts with the engine off. Get it tested soon.</string>
+
+    <!-- Fault codes tile: labels around the AI advice (in the mechanic's language, like the advice) -->
+    <string name="ai_verdict_ok">No sign of urgency</string>
+    <string name="ai_verdict_soon">Get it checked soon</string>
+    <string name="ai_verdict_stop">Stop driving</string>
+    <!-- When the built-in rules rate a fault more serious than the AI did (spoken, and shown in the verdict) -->
+    <string name="ai_rules_stop">This fault can damage the engine: stop when it\'s safe and have it checked before driving on.</string>
+    <string name="ai_rules_soon">This fault needs a garage within days: drive gently until then.</string>
+    <string name="ai_rules_raised">Rated more serious by the built-in safety rules than by the AI.</string>
+    <string name="ai_disclaimer">AI advice (%1$s): it can be wrong. Confirm with a garage before any repair.</string>
+    <string name="ai_disclaimer_gemini" translatable="false">Gemini</string>
+    <string name="ai_details_parked">The details are for when you\'re parked. You can still ask your question out loud.</string>
+    <string name="ai_check_first">Check first: %1$s</string>
+    <string name="ai_details">Details</string>
+    <string name="ai_close">Close</string>
+    <string name="ai_detail_overview">Overview</string>
+    <string name="ai_detail_meaning">What it means</string>
+    <string name="ai_detail_symptoms">What you may notice</string>
+    <string name="ai_detail_causes">Likely causes</string>
+    <string name="ai_detail_check_first">Check first</string>
+    <string name="ai_detail_checks">Step by step</string>
+    <string name="ai_detail_repair">Usual repair</string>
+    <string name="ai_detail_cost">Estimated cost</string>
+    <string name="ai_detail_diy">Do it yourself?</string>
+    <string name="ai_detail_driving">Can I keep driving?</string>
+    <string name="ai_ask">Ask a question</string>
+    <string name="ai_ask_send">Send</string>
+    <string name="ai_ask_listening">Listening… ask your question; it sends by itself when you stop.</string>
+    <string name="ai_ask_thinking">The mechanic is thinking…</string>
+    <string name="ai_ask_you_asked">You asked: %1$s</string>
+    <string name="ai_ask_nothing_heard">I didn\'t hear a question. Tap and ask again.</string>
+    <string name="ai_ask_mic_denied">Allow the microphone to ask by voice.</string>
+    <string name="ai_ask_mic_error">The microphone couldn\'t start.</string>
+    <string name="ai_ask_failed">No answer: %1$s</string>
+    <string name="ai_ask_replay">Listen again</string>
+
+    <!-- Fault codes tile: status -->
+    <string name="ai_no_codes">No fault codes</string>
+    <string name="ai_cleared">Erased</string>
+    <string name="ai_scan_failed">Scan failed</string>
+    <string name="ai_clear_failed">Erase failed</string>
+    <string name="ai_thinking">Asking the AI mechanic…</string>
+    <string name="ai_retry">Retry</string>
+    <string name="ai_note_no_key">Add a free Gemini key in Settings → Car → AI mechanic for plain-language advice.</string>
+    <string name="ai_note_unavailable">AI unavailable: %1$s</string>
+
+    <!-- Why asking Gemini failed (follows "AI unavailable: " / "Didn't work: ") -->
+    <string name="ai_error_quota">today\'s free quota is used up</string>
+    <string name="ai_error_key_refused">the key was refused</string>
+    <string name="ai_error_gemini">Gemini error %1$d</string>
+    <string name="ai_error_empty">Gemini gave an empty answer</string>
+    <string name="ai_error_unreadable">Gemini\'s answer was unreadable</string>
+    <string name="ai_error_offline">no internet connection</string>
+    <string name="ai_error_no_dns">no internet: Google can\'t be found (check the head unit\'s Wi-Fi or hotspot)</string>
+    <string name="ai_error_no_access">the Wi-Fi is connected but has no internet (it may need a login, or the phone has no data)</string>
+    <string name="ai_error_timeout">Google didn\'t answer in time: the connection is too slow or has no internet</string>
+    <string name="ai_error_gemini_busy">Google\'s AI is overloaded right now; try again in a few minutes</string>
+    <string name="ai_error_tls">secure connection refused: check the head unit\'s date and time</string>
+    <string name="ai_error_connect">couldn\'t connect to Google</string>
+    <string name="ai_error_unknown">unknown error</string>
+    <string name="ai_say_overcharging">The battery voltage is too high: %1$s volts with the engine running. The charging regulator may be faulty: have it checked soon.</string>
+    <!-- Asking the mechanic about the car as it is now (fault codes tile microphone, hands-free) -->
+    <string name="ai_ask_wheel_action">Ask the AI mechanic</string>
+    <!-- Spoken, in the mechanic's language -->
+    <string name="ai_ask_say_listening">I\'m listening.</string>
+    <string name="ai_ask_say_nothing_heard">I didn\'t hear a question.</string>
+    <string name="ai_ask_say_no_key">The AI mechanic needs a Gemini key. Add one in the Car settings, under AI mechanic.</string>
+    <string name="ai_ask_say_mic">The microphone isn\'t allowed yet. Tap the microphone on the fault codes tile once to allow it.</string>
+    <string name="ai_gemini_live" translatable="false">Gemini Live</string>
+    <string name="ai_gemini_live_missing">Gemini isn\'t installed on this unit.</string>
+    <string name="ai_gemini_live_end">End</string>
+    <string name="ai_gemini_live_show">Show Gemini Live</string>
+    <string name="ai_live_connecting">Connecting</string>
+    <string name="ai_live_listening">Listening</string>
+    <string name="ai_live_thinking">Thinking</string>
+    <string name="ai_live_speaking">Speaking</string>
+    <string name="ai_live_failed">Gemini isn\'t answering. Check the connection.</string>
+    <string name="ai_live_own">Gemini that knows the car</string>
+    <string name="ai_live_own_detail">Uses your Gemini key: it reads the car, the trip and the dashboard, and acts on them. Off: Google\'s Gemini app</string>
+
+    <!-- Settings dialog: other providers (AiClient) -->
+    <string name="ai_provider">Answered by</string>
+    <string name="ai_provider_detail">Fault codes, car details, photos and sensor questions go to this service. Spoken questions and the live assistant always use the Gemini key.</string>
+    <string name="ai_claude_key">Claude API key</string>
+    <string name="ai_claude_key_hint">From platform.claude.com → API keys</string>
+    <string name="ai_openai_url">Server address</string>
+    <string name="ai_openai_model">Model</string>
+    <string name="ai_openai_model_hint">e.g. gpt-4o-mini, mistral-small-latest, llama3.2</string>
+    <string name="ai_openai_key">API key (leave blank for a local server)</string>
+    <string name="ai_test_ok_provider">%1$s works: %2$s</string>
+    <string name="ai_github_token">GitHub token for problem reports</string>
+    <string name="ai_github_token_detail">When no PC takes a report within 10 minutes, the driver\'s words go to GitHub as an issue (never the logs). A fine-grained token with Issues: write on Astra.</string>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The LPG tank (LpgTank.kt, LpgTankTile.kt) -->
+    <string name="lpg_kind">Réservoir GPL</string>
+    <string name="lpg_kind_blurb">Ce qu\'il reste dans le réservoir GPL, calculé selon la distance parcourue</string>
+    <string name="lpg_title">GPL</string>
+    <string name="lpg_off">Configurez le réservoir GPL pour suivre son niveau.</string>
+    <string name="lpg_set_up">Configurer</string>
+    <string name="lpg_first">Faites le plein à ras bord, puis touchez Plein.</string>
+    <string name="lpg_full">Plein</string>
+    <string name="lpg_left">Reste %1$s L</string>
+    <string name="lpg_range">%1$d %2$s d\'autonomie</string>
+    <string name="lpg_on_lpg">Au GPL</string>
+    <string name="lpg_on_petrol">À l\'essence</string>
+    <string name="lpg_pumped">Litres pompés ?</string>
+    <string name="lpg_save">Enregistrer</string>
+    <string name="lpg_skip">Passer</string>
+    <string name="lpg_use">%1$s, estimé</string>
+    <string name="lpg_use_learned">%1$s, mesuré à la pompe</string>
+    <string name="lpg_use_label">Conso</string>
+    <string name="lpg_explanation">La jauge de la voiture ne connaît que l\'essence. Le niveau GPL est calculé selon les kilomètres roulés au GPL : touchez Plein après chaque plein.</string>
+    <string name="lpg_enable">Suivre un réservoir GPL</string>
+    <string name="lpg_enable_detail">Affiche son niveau sur la tuile GPL et prévient quand il baisse</string>
+    <string name="lpg_tank_size">Réservoir, L</string>
+    <string name="lpg_use_setting">Conso, L/100 km</string>
+    <string name="lpg_price">Prix au litre</string>
+    <string name="lpg_tank_hint">Ce que prend un plein : un réservoir GPL ne se remplit qu\'à 80 pour cent.</string>
+    <string name="lpg_use_hint">Laissez vide pour partir de la consommation de la voiture ; chaque plein la corrige.</string>
+    <string name="lpg_price_hint">Laissez vide pour prendre le prix de la station la plus proche.</string>
+    <string name="lpg_mode_label">Quand la voiture roule au GPL</string>
+    <string name="lpg_mode_auto">Moteur chaud</string>
+    <string name="lpg_mode_always">Toujours</string>
+    <string name="lpg_mode_manual">Quand je bascule</string>
+    <string name="lpg_mode_auto_detail">La plupart des systèmes démarrent à l\'essence. Le GPL compte dès que le liquide de refroidissement atteint la température de bascule, ou après le premier km sans adaptateur OBD.</string>
+    <string name="lpg_mode_manual_detail">Passez du GPL à l\'essence sur la tuile ou avec un bouton au volant.</string>
+    <string name="lpg_switch_temp">Température de bascule, %1$s</string>
+    <string name="lpg_level">Niveau</string>
+    <string name="lpg_never_filled">Pas encore de plein</string>
+    <string name="lpg_last_fill">Dernier plein le %1$s</string>
+    <string name="lpg_full_now">Plein fait</string>
+    <string name="lpg_settings_detail">Second réservoir, niveau calculé selon la distance</string>
+    <plurals name="lpg_voice_low">
+        <item quantity="one">GPL bas : environ %1$d kilomètre d\'autonomie.</item>
+        <item quantity="other">GPL bas : environ %1$d kilomètres d\'autonomie.</item>
+    </plurals>
+    <string name="lpg_voice_full">Réservoir GPL plein.</string>
+    <string name="lpg_voice_off">Le réservoir GPL n\'est pas configuré.</string>
+    <string name="lpg_voice_on_lpg">Au GPL.</string>
+    <string name="lpg_voice_on_petrol">À l\'essence.</string>
+    <string name="lpg_wheel_full">Plein de GPL</string>
+    <string name="lpg_wheel_switch">GPL ou essence</string>
+    <string name="lpg_warming">Essence, moteur froid</string>
+    <string name="lpg_lpg_off">GPL coupé</string>
+    <string name="lpg_now">Actuel</string>
+    <string name="lpg_off_hint">Vous avez coupé le GPL vous-même ? Touchez la marque GPL sur la tuile ou un bouton au volant. Le GPL compte à nouveau quand vous la retouchez ou faites le plein.</string>
+    <string name="lpg_method_label">Comment calculer le GPL consommé</string>
+    <string name="lpg_method_average">Moyenne</string>
+    <string name="lpg_method_engine">Moteur × facteur</string>
+    <string name="lpg_method_engine_detail">Même au GPL, le calculateur moteur évalue l\'essence nécessaire. Lue par l\'OBD et multipliée par le facteur, elle suit la ville comme l\'autoroute ; sans adaptateur, la moyenne est utilisée.</string>
+    <string name="lpg_factor">Facteur, litres de GPL par litre d\'essence</string>
+    <string name="lpg_factor_learned">Mesuré à la pompe : %1$s</string>
+    <string name="lpg_flow_now">Lecture moteur : %1$s L/h</string>
+    <string name="lpg_flow_none">Pas encore de lecture moteur. Elle apparaît quand l\'adaptateur est connecté et le moteur tourne.</string>
+    <string name="lpg_voice_auto">GPL rétabli, dès que le moteur est chaud.</string>
+    <string name="lpg_voice_lpg_off">GPL coupé. Je compte l\'essence.</string>
+</resources>

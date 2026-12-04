@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common buttons and labels -->
+    <string name="dash_cancel">Cancel</string>
+    <string name="dash_done">Done</string>
+    <string name="dash_close">Close</string>
+    <string name="dash_add">Add</string>
+    <string name="dash_selected">Selected</string>
+    <string name="dash_dismiss">Dismiss</string>
+    <string name="dash_safe_mode">Safe mode. Maps, the 3D car and Android widgets are off after two failed starts.</string>
+    <string name="dash_got_it">Got it</string>
+
+    <!-- Top bar -->
+    <string name="dash_all_apps">All apps</string>
+    <string name="dash_screen_layout">Google Maps position: %1$s</string>
+    <string name="dash_more">More</string>
+    <string name="dash_obd_connected">OBD connected</string>
+    <string name="dash_obd_connecting">OBD connecting</string>
+    <string name="dash_obd_error">OBD error, tap to reconnect</string>
+    <string name="dash_obd_off">OBD off, tap to connect</string>
+    <string name="dash_alert_battery">Battery %1$.1fV</string>
+    <string name="dash_alert_coolant">Coolant %1$d°C</string>
+
+    <!-- Top bar menu -->
+    <string name="dash_menu_edit_dashboards">Edit dashboards</string>
+    <string name="dash_menu_done_editing">Done editing</string>
+    <string name="dash_menu_theme">Theme</string>
+
+    <!-- Edit bar (arranging a dashboard) -->
+    <string name="dash_arranging_dashboard">Arranging %1$s</string>
+    <string name="dash_arranging_hint">Tap a tile for its options, hold to move it, drag its corner to resize it.</string>
+    <string name="dash_undo">Undo</string>
+    <string name="dash_reset_page">Remove dashboard…</string>
+
+    <!-- Update banner -->
+    <string name="dash_update_downloading">Downloading update… %1$d %%</string>
+    <string name="dash_update_installing">Starting installer…</string>
+    <string name="dash_menu_check_updates">Check for updates</string>
+    <string name="dash_update_checking">Checking for updates…</string>
+    <string name="dash_update_up_to_date">Astra is up to date, v%1$s</string>
+    <string name="dash_update">Update</string>
+
+    <!-- Tiles while arranging -->
+    <string name="dash_resize_tile">Resize %1$s</string>
+    <string name="dash_app_window">%1$s window</string>
+    <string name="dash_app_inside">%1$s inside</string>
+    <string name="dash_describe_split_pair">split pair</string>
+    <string name="dash_describe_launch_bar">launch bar</string>
+    <string name="dash_describe_widget">widget</string>
+    <string name="dash_app_widget">App widget</string>
+    <string name="dash_shown_while_arranging">Shown while arranging</string>
+    <string name="dash_map_needs_gpu">Map needs a real GPU</string>
+    <string name="dash_not_on_emulator">Not available on the emulator</string>
+
+    <!-- Layout notices -->
+    <string name="dash_notice_title">Layout needs room</string>
+    <string name="dash_notice_no_space">This dashboard has no space for that tile. Remove, resize, or use another dashboard.</string>
+    <string name="dash_notice_no_room_to_move">No room to move the other tiles out of the way. Free some space first.</string>
+    <string name="dash_notice_resize_overlap">That size overlaps another tile. Make room before resizing.</string>
+    <string name="dash_notice_no_grid_spot">No free spot in the grid for this tile. Make room, or keep it over the others.</string>
+    <string name="dash_full_title">This dashboard is full</string>
+    <string name="dash_full_body">Remove a tile or make one smaller to add another.</string>
+
+    <!-- Add to dashboard -->
+
+    <!-- Split screen -->
+    <string name="dash_swap_split">Swap split apps left/right</string>
+    <string name="dash_split_with">Split screen with…</string>
+    <string name="dash_enable_split_title">Enable split screen</string>
+    <string name="dash_enable_split_body">Astra uses the system\'s own split screen, the one from recents. Turn on Astra once under Settings, Accessibility.</string>
+    <string name="dash_open_settings">Open settings</string>
+
+    <!-- System app install (root) -->
+    <string name="dash_system_app_title">System app</string>
+    <string name="dash_system_app_body">Installs Astra as a system app, so Android widgets add without being asked each time. Needs root or the unit\'s internal ADB on port %1$d, then a restart.</string>
+    <string name="dash_root_checking">Checking root…</string>
+    <string name="dash_root_available">Root available. Installs as a Magisk module when Magisk is present.</string>
+    <string name="dash_root_missing">No root. Will try the internal ADB on port %1$d.</string>
+    <string name="dash_install_system_app">Install as system app</string>
+    <string name="dash_reboot_now">Reboot now</string>
+    <string name="dash_system_installed">Installed. Reboot to finish.</string>
+    <string name="dash_system_failed">Failed: %1$s</string>
+
+    <!-- System app-widget picker -->
+    <string name="dash_widget_unavailable">Widget missing. Its app was removed or changed.</string>
+    <string name="dash_choose_widget">Choose a widget</string>
+    <string name="dash_no_widgets_found">No widgets found.</string>
+
+    <!-- Theme picker -->
+    <string name="dash_theme_picker_title">Dashboard theme</string>
+    <string name="dash_appearance_auto">Auto</string>
+    <string name="dash_appearance_dark">Dark</string>
+    <string name="dash_appearance_light">Light</string>
+    <string name="dash_appearance_auto_hint">Every theme follows the car\'s day/night mode</string>
+    <string name="dash_appearance_dark_hint">Every theme uses its dark version</string>
+    <string name="dash_appearance_light_hint">Every theme uses its light version</string>
+    <string name="dash_auto_by_car">Car</string>
+    <string name="dash_auto_by_sun">Sun</string>
+    <string name="dash_auto_by_times">Set times</string>
+    <string name="dash_auto_sun_today">Light from %1$s to %2$s today, where the car is</string>
+    <string name="dash_auto_sun_no_place">Light from %1$s to %2$s until the car has a GPS position</string>
+    <string name="dash_auto_sun_polar">The sun stays up or down all day here</string>
+    <string name="dash_auto_light_from">Light from</string>
+    <string name="dash_auto_light_from_detail">When the light version starts</string>
+    <string name="dash_auto_dark_from">Dark from</string>
+    <string name="dash_auto_dark_from_detail">When the dark version starts</string>
+    <string name="dash_auto_earlier">Earlier</string>
+    <string name="dash_auto_later">Later</string>
+
+    <!-- Effects switch (theme picker): how much halo and glass a theme draws -->
+    <string name="dash_effects_title">Legibility</string>
+    <string name="dash_effects_none">Plain, for sunlight</string>
+    <string name="dash_effects_reduced">Soft</string>
+    <string name="dash_effects_full">Full glow</string>
+    <string name="dash_effects_none_hint">Opaque cards, plain numerals, no glow: reads in full sun</string>
+    <string name="dash_effects_reduced_hint">Softer glow, glass kept</string>
+    <string name="dash_effects_full_hint">Every theme with all its glow and glass</string>
+    <string name="dash_motion_driving">Motion while driving</string>
+    <string name="dash_motion_driving_detail">Keeps the look animated while the car moves, instead of holding it still</string>
+    <string name="dash_bar_title">Bottom bar</string>
+    <string name="dash_bar_auto_hide">Auto-hide the bar</string>
+    <string name="dash_bar_auto_hide_detail">Slides away when unused, for more room on the dashboards</string>
+    <string name="dash_bar_nav_keys">Back and Recent apps</string>
+    <string name="dash_bar_nav_keys_detail">Two more buttons at the ends of the bar, for a screen with no such keys</string>
+    <string name="dash_bar_page_name">Dashboard name</string>
+    <string name="dash_bar_page_name_detail">In the bar and when you swipe to another dashboard</string>
+    <string name="dash_bar_hide_after">Hide after %1$d s</string>
+    <string name="dash_bar_hide_now">Hide right away</string>
+    <string name="dash_bar_swipe_up_detail">When it is hidden, swipe up from the bottom edge to bring it back</string>
+    <string name="dash_bar_swipe_up_hint">Swipe up for the bar</string>
+    <string name="dash_bar_show">Show the bar</string>
+
+    <!-- Moving: edits wait until the car has stopped -->
+    <string name="dash_drive_lock_notice">Park to make changes</string>
+    <string name="dash_obd_short" translatable="false">OBD</string>
+    <string name="dash_theme_night">Night</string>
+    <string name="dash_theme_day">Day</string>
+
+    <!-- Theme names and descriptions (the enum names are what gets saved) -->
+    <string name="dash_theme_standard">Standard</string>
+    <string name="dash_theme_standard_desc">Simple cards with softly glowing gauges</string>
+    <string name="dash_theme_original">Original</string>
+    <string name="dash_theme_original_desc">The first launcher look: flat cards, twin needle gauges</string>
+    <string name="dash_theme_aurora">Aurora Glass</string>
+    <string name="dash_theme_aurora_desc">Glass panels, glowing gauges, gradient controls</string>
+    <string name="dash_theme_neon">Neon</string>
+    <string name="dash_theme_neon_desc">Blue + violet futuristic cockpit</string>
+    <string name="dash_theme_clean">Clean</string>
+    <string name="dash_theme_clean_desc">Minimal, high contrast and easy to read</string>
+    <string name="dash_theme_premium_glass">Premium Glass</string>
+    <string name="dash_theme_premium_glass_desc">Smoked glass by night, frosted glass by day</string>
+    <string name="dash_theme_sporty">Sporty</string>
+    <string name="dash_theme_sporty_desc">Red performance cockpit</string>
+    <string name="dash_theme_floating">Floating</string>
+    <string name="dash_theme_floating_desc">No tile backgrounds: widgets and icons sit on the backdrop</string>
+    <string name="dash_theme_open">Open</string>
+    <string name="dash_theme_open_desc">Every widget redrawn with no background and no border, straight on the backdrop</string>
+    <string name="dash_theme_heads_up">Heads-up</string>
+    <string name="dash_theme_heads_up_desc">The map fills the screen and every widget lies on it with no panel, like a display in the windscreen. Music turns into a disc.</string>
+    <string name="dash_theme_orbit">Orbit</string>
+    <string name="dash_theme_orbit_desc">Everything round: a spinning record, ring gauges, bubbles</string>
+    <string name="dash_theme_cockpit">Cockpit</string>
+    <string name="dash_theme_cockpit_desc">Chrome-ringed analog dials and toggle switches on stitched leather</string>
+    <string name="dash_theme_horizon">Horizon</string>
+    <string name="dash_theme_horizon_desc">No widgets, just the sky and the road ahead</string>
+    <string name="dash_theme_tape_deck">Tape Deck</string>
+    <string name="dash_theme_tape_deck_desc">80s synthwave head unit: cassette, neon grid, LED digits</string>
+    <string name="dash_theme_mistral">Mistral</string>
+    <string name="dash_theme_mistral_desc">The C4 Picasso\'s central cluster: cold-white numerals on smoked graphite, amber alerts</string>
+    <string name="dash_theme_zenith">Zénith</string>
+    <string name="dash_theme_zenith_desc">The lounge cabin: pearl grey, white panels, one deep blue accent</string>
+    <string name="dash_theme_luxury">Luxury Classic</string>
+    <string name="dash_theme_luxury_desc">Midnight navy glass, champagne gold hairlines, thin numerals</string>
+    <string name="dash_theme_eco_leaf">Eco Leaf</string>
+    <string name="dash_theme_eco_leaf_desc">Frosted sage green, mint readings, calm and light</string>
+    <string name="dash_theme_cyber">Cyber Sport</string>
+    <string name="dash_theme_cyber_desc">Carbon black, crimson into magenta, a race cluster in the bar</string>
+    <string name="dash_theme_nordic">Nordic Minimal</string>
+    <string name="dash_theme_nordic_desc">Graphite and ice blue, thin lines, nothing that shouts</string>
+    <string name="dash_theme_canvas">Canvas</string>
+    <string name="dash_theme_canvas_desc">The map fills the screen, your trip on one line. Shows a side rail by default; change it in Display.</string>
+
+    <!-- Screen layouts (the enum names are what gets saved) -->
+    <string name="dash_layout_grid">Dashboards only</string>
+    <string name="dash_layout_grid_desc">Swipeable dashboards fill the screen</string>
+    <string name="dash_layout_maps_left">Google Maps on the left</string>
+    <string name="dash_layout_maps_left_desc">Google Maps docked on the left half, dashboards swipe on the right</string>
+    <string name="dash_layout_maps_right">Google Maps on the right</string>
+    <string name="dash_layout_maps_right_desc">Google Maps docked on the right half, dashboards swipe on the left</string>
+    <string name="dash_layout_maps_top">Google Maps on top</string>
+    <string name="dash_layout_maps_bottom">Google Maps at the bottom</string>
+    <string name="dash_layout_button">Layout</string>
+    <string name="dash_layout_another_app">Another app beside the dashboards…</string>
+    <string name="dash_layout_dock_dropped">This unit opens Google Maps full screen, not in a window. Back to Dashboards only.</string>
+    <string name="dash_update_dot_hint">An update waits in the menu</string>
+    <string name="dash_update_dot_menu">The dot on the menu button is this update</string>
+
+    <!-- The pages' places in the cross, and an empty page -->
+    <string name="dash_page_home">Home</string>
+    <string name="dash_page_left">Left of Home</string>
+    <string name="dash_page_right">Right of Home</string>
+    <string name="dash_page_above">Above Home</string>
+    <string name="dash_page_above2">Two above Home</string>
+    <string name="dash_page_below">Below Home</string>
+    <string name="dash_page_below2">Two below Home</string>
+    <string name="dash_empty_title">Nothing here yet</string>
+    <string name="dash_empty_body">Fill it from a template, or add tiles one by one.</string>
+    <!-- Updates without a strip (⋮ dot, Settings row, ready prompt); edit-mode confirms; tile options; theme gallery -->
+    <string name="dash_update_to">Update to %1$s</string>
+    <string name="dash_update_available_detail">A newer build than v%1$s. Installing restarts Astra.</string>
+    <string name="dash_update_ready_detail">Downloaded and ready to install</string>
+    <string name="dash_update_ready_title">Update ready</string>
+    <string name="dash_update_ready_body">%1$s is downloaded. Installing takes half a minute and restarts Astra.</string>
+    <string name="dash_update_now">Update now</string>
+    <string name="dash_update_not_this_version">Not this version</string>
+    <string name="dash_update_allow_installs">Allow Astra to install updates, then tap Update again</string>
+    <string name="dash_dashboard_options">Dashboard options</string>
+    <string name="dash_remove_dashboard_title">Remove %1$s?</string>
+    <string name="dash_remove_dashboard_body">Empty it, or take it out of the swipes with its tiles. Undo brings them back.</string>
+    <string name="dash_tile_remove">Remove</string>
+    <string name="dash_tile_restart_app">Restart the app</string>
+    <!-- The bar's Apps button, labelled -->
+    <string name="dash_apps">Apps</string>
+    <!-- Tiles on the dashboard that live on root or the unit's ADB, where Astra has neither -->
+    <string name="dash_rootless_title">Root access needed</string>
+    <plurals name="dash_rootless_body">
+        <item quantity="one">%1$s needs root access, which Astra doesn\'t have on this head unit. It will be removed from your dashboard.</item>
+        <item quantity="other">%1$s need root access, which Astra doesn\'t have on this head unit. They will be removed from your dashboard.</item>
+    </plurals>
+    <!-- The bar's position chip (PagePosition.kt) -->
+    <string name="dash_position_chip">Dashboard: %1$s</string>
+    <string name="dash_position_title">Go to a dashboard</string>
+    <!-- Every dashboard at once, with + and - (DashboardsOverview.kt) -->
+    <string name="dash_dashboards">Dashboards</string>
+    <string name="dash_dashboards_hint">Tap one to open it</string>
+    <string name="dash_dashboard_add">Add a dashboard here</string>
+    <string name="dash_dashboard_removed">%1$s removed</string>
+    <string name="dash_remove_empty">Empty it</string>
+    <string name="dash_remove_take_out">Take it out of the swipes</string>
+    <string name="dash_way_home_up">Swipe up for Home</string>
+    <string name="dash_way_home_down">Swipe down for Home</string>
+    <string name="dash_add_tile">Add a tile</string>
+    <string name="dash_theme_futuristic">Futuristic</string>
+    <string name="dash_theme_futuristic_desc">Your car as a hologram over a moving light grid, readings pointed out on it.</string>
+    <string name="dash_theme_simple">Simple</string>
+    <string name="dash_theme_simple_desc">Big readable figures, your car lit as in a showroom, a few large buttons.</string>
+    <string name="dash_theme_modern">Modern</string>
+    <string name="dash_theme_modern_desc">Frosted glass cards over a city in 3D, the route glowing.</string>
+    <string name="dash_theme_motorsport">Motorsport</string>
+    <string name="dash_theme_motorsport_desc">A race car\'s display: shift lights, sector times, a frame that turns the colour of the flag.</string>
+    <string name="dash_theme_anime">Anime</string>
+    <string name="dash_theme_anime_desc">Comic panels in a sunset sky, your car as a sticker that talks.</string>
+    <string name="dash_theme_racing">Racing</string>
+    <string name="dash_theme_racing_desc">A night drive in neon: a striped sun, a racing game\'s dials and minimap.</string>
+    <string name="dash_theme_panorama">Panorama</string>
+    <string name="dash_theme_panorama_desc">A curved glass band of lit segments, your car on a glowing plinth and a steering wheel dock.</string>
+    <string name="dash_theme_liquid">Liquid</string>
+    <string name="dash_theme_liquid_desc">Glass that bends the light over a bright wallpaper, your car turning in the middle.</string>
+    <string name="dash_theme_expressive">Expressive</string>
+    <string name="dash_theme_expressive_desc">Bold shapes and the colours of the music playing; each widget has its own shape.</string>
+    <string name="dash_theme_kinetic">Kinetic</string>
+    <string name="dash_theme_kinetic_desc">Words first: the next turn in big moving type, the rest rolling by below.</string>
+    <string name="dash_theme_glyph">Glyph</string>
+    <string name="dash_theme_glyph_desc">Dot-matrix figures on a light panel, real-looking keys and light strips along the edges.</string>
+    <string name="dash_theme_windshield">Windshield</string>
+    <string name="dash_theme_windshield_desc">One band across the top with everything you glance at, over a drawn road at night.</string>
+    <string name="dash_theme_terrain">Terrain</string>
+    <string name="dash_theme_terrain_desc">Your car on a landscape of contour lines, a problem pinned on the part itself.</string>
+    <string name="dash_theme_ambient">Ambient</string>
+    <string name="dash_theme_ambient_desc">A field of light with few words: a warm glow rises from the side of the next turn.</string>
+    <string name="dash_theme_brutal">Brutal</string>
+    <string name="dash_theme_brutal_desc">Loud flat colours, thick outlines and huge type, made to read in full sun.</string>
+    <string name="dash_theme_clay">Clay</string>
+    <string name="dash_theme_clay_desc">Soft pastel shapes you could squeeze, big round keys and a puffy 3D turn arrow.</string>
+    <string name="dash_theme_chrome">Chrome</string>
+    <string name="dash_theme_chrome_desc">Liquid chrome lettering, holographic chips and a metal drop that moves with the music.</string>
+    <string name="dash_theme_spatial">Spatial</string>
+    <string name="dash_theme_spatial_desc">Glass windows floating at different depths over a 3D city at night.</string>
+    <string name="dash_theme_paper">Paper</string>
+    <string name="dash_theme_paper_desc">Ink on grey like e-paper: a dotted map, plain facts and nothing that moves.</string>
+    <string name="look_layout_applied">Home arranged like %1$s</string>
+    <string name="dash_bar_size">Bar size</string>
+    <string name="dash_bar_size_normal">Normal</string>
+    <string name="dash_bar_size_large">Large</string>
+    <string name="dash_bar_size_larger">Larger</string>
+</resources>

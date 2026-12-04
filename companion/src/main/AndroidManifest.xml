@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The link to the head unit: a TCP server on the phone's hotspot address. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Tells the hotspot apart from the phone's own networks, to listen on it alone. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Kept listening while the screen is off. connectedDevice needs one of a
+         short list of permissions besides; CHANGE_NETWORK_STATE is the plain one. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- The phone's GPS for the car (PhoneGpsShare), all the time: the sharing starts
+         in the background, when the car's Bluetooth connects. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- Asks once to be left out of battery optimisation, so the link survives
+         long drives with the phone in a pocket. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Calls on the car's screen: who is calling (state, number from the call
+         log permission, name and photo from the contacts), answer and hang up. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <!-- A favourite tapped on the car's Quick dial is called from here, the phone in a pocket. -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <!-- The next events on the car's Agenda tile, with guidance to where they are. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <!-- "Start in the car": the car's Bluetooth connecting starts sharing, its
+         leaving stops it. Android 12+ calls it "Nearby devices"; older ones need
+         only the plain Bluetooth permission. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+
+    <!-- Installs its own updates from the GitHub release; Android still asks each time. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Road watch: the phone behind the windscreen reads the road ahead with its camera. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- The road recorder's short buzz when a clip is kept. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- "On my way": the car asks the phone to text a contact its arrival time. -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+
+    <!-- The pairing secret lives in this app's preferences: never in a backup,
+         nor in a device-to-device transfer (which allowBackup alone doesn't stop on Android 12+). -->
+    <!-- largeHeap: a 3D model of the car (From a 3D model, up to 64 MB) is read and drawn on the phone. -->
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Companion">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- The launcher's pairing QR code, opened from any QR scanner (the
+                 camera and Lens open links as BROWSABLE). Nothing is paired until
+                 the confirm dialog, naming the car, is accepted; and the phone only
+                 listens on its own hotspot, so a planted pairing has no reach. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dashwheel" android:host="pair" />
+                <!-- A second-screen display's code, read with the phone's own camera app. -->
+                <data android:scheme="dashwheel" android:host="display" />
+            </intent-filter>
+        </activity>
+
+        <!-- "Send to car": shared text, or text selected in any app, typed on
+             the car's screen; a place shared from a map app (or a geo: link
+             opened) becomes the car's destination. Only reaches a car paired
+             and linked right now. -->
+        <activity
+            android:name=".SendToCarActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="@string/send_to_car"
+            android:theme="@style/Theme.Companion.Invisible">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="geo" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- Road watch's camera screen: the phone sits in its holder sideways or
+             upright, any way up, and turning it keeps the camera running. -->
+        <activity
+            android:name=".RoadWatchActivity"
+            android:exported="false"
+            android:screenOrientation="fullSensor"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:theme="@style/Theme.Companion" />
+
+        <!-- The QR scanner follows the phone's orientation instead of forcing landscape. -->
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:screenOrientation="fullSensor"
+            tools:replace="screenOrientation" />
+
+        <!-- Play services fetches the text recognizer at install, ready for the registration scan. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="ocr" />
+
+        <!-- The car's log, shared from its notification. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.logs"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/log_paths" />
+        </provider>
+
+        <service
+            android:name=".LinkService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <service
+            android:name=".PhoneNotificationListener"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".WazeAccessibilityService"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/waze_accessibility" />
+        </service>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- The parking reminders the car's Parking timer asked for (ParkingReminder.kt). -->
+        <receiver
+            android:name=".ParkingReminderReceiver"
+            android:exported="false" />
+
+        <!-- System broadcasts, so exported; they only move sharing on or off for the chosen car. -->
+        <receiver
+            android:name=".CarBluetoothReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

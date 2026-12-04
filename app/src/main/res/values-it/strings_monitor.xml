@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="monitor_kind">Monitor autoradio</string>
+    <string name="monitor_kind_blurb">Processore, memoria, temperatura e le app più attive</string>
+    <string name="monitor_cpu">CPU</string>
+    <string name="monitor_ram">RAM</string>
+    <string name="monitor_chip">Chip</string>
+    <string name="monitor_storage">Memoria interna</string>
+    <string name="monitor_up">Accesa da %1$s</string>
+    <string name="monitor_apps_running">App in esecuzione</string>
+    <plurals name="monitor_apps_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="many">%1$d app</item>
+        <item quantity="other">%1$d app</item>
+    </plurals>
+    <string name="monitor_busiest">La più attiva: %1$s</string>
+    <string name="monitor_no_shell">CPU e app in esecuzione richiedono il root</string>
+    <string name="monitor_reading">Lettura dell\'autoradio…</string>
+    <string name="monitor_stop">Chiudi</string>
+    <string name="monitor_stop_hint">Chiudere un\'app libera la sua memoria. Navigazione e musica si fermano con lei.</string>
+    <string name="monitor_system">Sistema</string>
+    <string name="monitor_hot_alert">L\'autoradio si sta scaldando, %1$d gradi.</string>
+    <string name="gear_kind">Marcia</string>
+    <string name="gear_kind_blurb">La marcia inserita, e la retromarcia</string>
+    <string name="gear_reverse">Retromarcia</string>
+    <string name="gear_free">In folle</string>
+    <string name="gear_stopped">Ferma</string>
+    <string name="gear_nth">Marcia %1$d</string>
+    <string name="gear_needs_data">Serve l\'adattatore OBD o la centralina CAN</string>
+    <string name="design_gear_gate">Griglia marce</string>
+    <string name="design_gear_gate_desc">Le marce in fila, quella inserita accesa</string>
+    <string name="monitor_title">MONITOR AUTORADIO</string>
+    <string name="gear_title">MARCIA</string>
+    <plurals name="monitor_cores">
+        <item quantity="one">%1$d core</item>
+        <item quantity="many">%1$d core</item>
+        <item quantity="other">%1$d core</item>
+    </plurals>
+    <string name="monitor_board_title">Secondo schermo</string>
+    <string name="monitor_board_clock">Frequenza</string>
+    <string name="monitor_board_under_powered">Alimentazione insufficiente: rallenta</string>
+    <string name="monitor_board_hot">Troppo caldo: rallenta</string>
+    <string name="monitor_board_throttled">Frenato dal suo firmware</string>
+</resources>

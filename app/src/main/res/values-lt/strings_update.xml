@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Release notes of an available update (ReleaseNotes.kt), from the update strip -->
+    <string name="update_notes_title">Kas naujo %1$s</string>
+    <string name="update_notes_empty">Šiai versijai pakeitimų aprašo nėra.</string>
+    <!-- The Ko-fi ask beside every release's notes, GitHub edition (ReleaseNotes.kt) -->
+    <string name="update_support_title">Sukurta laisvalaikiu</string>
+    <string name="update_support_body">Astra nemokamas ir kuriamas vakarais bei daugybę vėlyvų naktų. Jei jis pagerina jūsų važiavimus, kava padeda išlaikyti tempą iki kitos versijos. Ačiū!</string>
+    <!-- Settings > About > Previous version: the way back to an earlier build (issue #76) -->
+    <string name="update_previous">Ankstesnė versija</string>
+    <string name="update_previous_detail">Grįžti į ankstesnę šio kanalo versiją</string>
+    <string name="update_previous_none">Nėra ankstesnės versijos, į kurią grįžti</string>
+    <string name="update_previous_saved">%1$s yra Download/Astra aplanke</string>
+    <string name="update_previous_failed">Nepavyko įdiegti ankstesnės versijos</string>
+    <string name="update_previous_title">Grįžti į %1$s</string>
+    <string name="update_previous_shell_body">Astra įdiegs %1$s vietoje šios versijos ir pasileis iš naujo. Nustatymai liks.</string>
+    <string name="update_previous_go">Grįžti</string>
+    <string name="update_previous_manual_body">Android neleidžia įdiegti senesnės versijos ant naujesnės. Pirma pašalinkite Astra, prarasite nustatymus ir susiejimus, tada atidarykite Download/Astra/%1$s įrenginio failų tvarkyklėje.</string>
+    <string name="update_previous_uninstall">Pašalinti</string>
+</resources>

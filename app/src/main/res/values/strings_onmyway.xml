@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "On my way": the arrival time texted by the phone (OnMyWay.kt). -->
+<resources>
+    <string name="onmyway_button">On my way</string>
+    <string name="onmyway_title">Text your arrival time</string>
+    <string name="onmyway_no_contacts">No favourite with a number on the phone. Star a contact in the phone\'s contacts.</string>
+    <string name="onmyway_text_to">On my way to %1$s, I should be there around %2$s.</string>
+    <string name="onmyway_text_eta">On my way, I should be there around %1$s.</string>
+    <string name="onmyway_text_plain">I\'m on my way.</string>
+    <string name="onmyway_sent">Sent to %1$s</string>
+    <string name="onmyway_sending">Sending to %1$s</string>
+    <string name="onmyway_failed">The phone could not text %1$s</string>
+    <string name="onmyway_no_answer">No answer from the phone</string>
+    <string name="phone_battery_percent">%1$d %%</string>
+    <string name="message_alert_read">Read it out</string>
+    <string name="message_alert_reply">Reply</string>
+    <string name="message_alert_try">Try it</string>
+    <string name="message_alert_sample">I\'m running late, see you at 7.</string>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The LPG tank (LpgTank.kt, LpgTankTile.kt) -->
+    <string name="lpg_kind">LPG-tank</string>
+    <string name="lpg_kind_blurb">Wat er in de LPG-tank over is, berekend uit de gereden afstand</string>
+    <string name="lpg_title">LPG</string>
+    <string name="lpg_off">Stel de LPG-tank in om het niveau te volgen.</string>
+    <string name="lpg_set_up">Instellen</string>
+    <string name="lpg_first">Tank helemaal vol, tik dan op Vol.</string>
+    <string name="lpg_full">Vol</string>
+    <string name="lpg_left">Nog %1$s L</string>
+    <string name="lpg_range">%1$d %2$s actieradius</string>
+    <string name="lpg_on_lpg">Op LPG</string>
+    <string name="lpg_on_petrol">Op benzine</string>
+    <string name="lpg_pumped">Getankte liters?</string>
+    <string name="lpg_save">Opslaan</string>
+    <string name="lpg_skip">Overslaan</string>
+    <string name="lpg_use">%1$s, geschat</string>
+    <string name="lpg_use_learned">%1$s, gemeten aan de pomp</string>
+    <string name="lpg_use_label">Verbruik</string>
+    <string name="lpg_explanation">De meter van de auto kent alleen de benzinetank. Het LPG-niveau wordt berekend uit de kilometers op LPG, dus tik na elke tankbeurt op Vol.</string>
+    <string name="lpg_enable">LPG-tank volgen</string>
+    <string name="lpg_enable_detail">Toont het niveau op de LPG-tegel en meldt wanneer het laag is</string>
+    <string name="lpg_tank_size">Tank, L</string>
+    <string name="lpg_use_setting">Verbruik, L/100 km</string>
+    <string name="lpg_price">Prijs per liter</string>
+    <string name="lpg_tank_hint">Wat een volle tankbeurt neemt: een LPG-tank wordt maar tot 80 procent gevuld.</string>
+    <string name="lpg_use_hint">Leeg laten om met het verbruik van de auto te beginnen; elke tankbeurt corrigeert het.</string>
+    <string name="lpg_price_hint">Leeg laten voor de prijs van het dichtstbijzijnde station.</string>
+    <string name="lpg_mode_label">Wanneer de auto op LPG rijdt</string>
+    <string name="lpg_mode_auto">Als warm</string>
+    <string name="lpg_mode_always">Altijd</string>
+    <string name="lpg_mode_manual">Als ik omschakel</string>
+    <string name="lpg_mode_auto_detail">De meeste systemen starten op benzine. LPG telt zodra de koelvloeistof de omschakeltemperatuur haalt, of zonder OBD-adapter na de eerste kilometer.</string>
+    <string name="lpg_mode_manual_detail">Wissel tussen LPG en benzine op de tegel of met een stuurknop.</string>
+    <string name="lpg_switch_temp">Omschakeltemperatuur, %1$s</string>
+    <string name="lpg_level">Niveau</string>
+    <string name="lpg_never_filled">Nog niet volgetankt</string>
+    <string name="lpg_last_fill">Laatst vol op %1$s</string>
+    <string name="lpg_full_now">Nu vol</string>
+    <string name="lpg_settings_detail">Tweede tank, niveau berekend uit de afstand</string>
+    <plurals name="lpg_voice_low">
+        <item quantity="one">LPG laag: nog ongeveer %1$d kilometer.</item>
+        <item quantity="other">LPG laag: nog ongeveer %1$d kilometer.</item>
+    </plurals>
+    <string name="lpg_voice_full">LPG-tank vol.</string>
+    <string name="lpg_voice_off">De LPG-tank is niet ingesteld.</string>
+    <string name="lpg_voice_on_lpg">Op LPG.</string>
+    <string name="lpg_voice_on_petrol">Op benzine.</string>
+    <string name="lpg_wheel_full">LPG-tank vol</string>
+    <string name="lpg_wheel_switch">LPG of benzine</string>
+    <string name="lpg_warming">Benzine, motor koud</string>
+    <string name="lpg_lpg_off">LPG uit</string>
+    <string name="lpg_now">Nu</string>
+    <string name="lpg_off_hint">Zelf LPG uitgezet? Tik op het LPG-teken op de tegel of gebruik een stuurknop. LPG telt weer zodra je opnieuw tikt of tankt.</string>
+    <string name="lpg_method_label">Hoe het LPG-verbruik wordt berekend</string>
+    <string name="lpg_method_average">Gemiddelde</string>
+    <string name="lpg_method_engine">Motor × factor</string>
+    <string name="lpg_method_engine_detail">Ook op LPG berekent de motorcomputer hoeveel benzine nodig is. Via OBD gelezen en met de factor vermenigvuldigd volgt dat stad en snelweg; zonder adapter geldt het gemiddelde.</string>
+    <string name="lpg_factor">Factor, liter LPG per liter benzine</string>
+    <string name="lpg_factor_learned">Gemeten aan de pomp: %1$s</string>
+    <string name="lpg_flow_now">Motorwaarde nu: %1$s L/h</string>
+    <string name="lpg_flow_none">Nog geen motorwaarde. Die verschijnt zodra de adapter verbonden is en de motor draait.</string>
+    <string name="lpg_voice_auto">LPG weer aan, zodra de motor warm is.</string>
+    <string name="lpg_voice_lpg_off">LPG uit. Benzine wordt geteld.</string>
+</resources>

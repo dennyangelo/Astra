@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_family_new">Új</string>
+    <string name="look_family_scenes">Jelenetek</string>
+    <string name="look_family_dials">Műszerek</string>
+    <string name="look_family_calm">Letisztult</string>
+    <string name="look_family_colours">Csak színek</string>
+    <string name="look_arrange_home">Kezdőlap a téma szerint</string>
+    <string name="look_arrange_home_detail">A saját kezdőlappal érkező téma a kezdőlapra teszi a widgetjeit, visszavonhatóan</string>
+    <string name="look_home_own">Saját kezdőlappal érkezik</string>
+    <string name="look_home_own_off">Saját kezdőlapja van. Az elrendezés ki van kapcsolva.</string>
+    <string name="look_home_keeps">A kezdőlap marad, ahogy van</string>
+    <string name="look_font_title">Betűtípus</string>
+    <string name="look_font_own">A témáé</string>
+    <string name="look_font_sans">Sans</string>
+    <string name="look_font_condensed">Keskeny</string>
+    <string name="look_font_serif">Serif</string>
+    <string name="look_font_mono">Mono</string>
+    <string name="look_font_casual">Laza</string>
+    <string name="look_font_light">Vékony</string>
+    <string name="start_anim_title">Indítási animáció</string>
+    <string name="start_anim_detail">A műszerfal és alkalmazásai indulása közben fut. Válassz egyet a megtekintéshez.</string>
+    <string name="start_anim_still">Állókép</string>
+    <string name="start_anim_welcome">Üdvözlő fények</string>
+    <string name="start_anim_assemble">Összeállás</string>
+    <string name="start_anim_ignition">Gyújtás</string>
+    <string name="start_anim_road">Éjszakai út</string>
+    <string name="start_anim_blueprint">Tervrajz</string>
+    <string name="start_anim_aurora">Sarki fény</string>
+    <string name="start_greet_morning">Jó reggelt</string>
+    <string name="start_greet_afternoon">Jó napot</string>
+    <string name="start_greet_evening">Jó estét</string>
+</resources>

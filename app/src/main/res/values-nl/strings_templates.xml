@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dashboard templates: ready-made widget sets for all 7 dashboards -->
+    <string name="templates_button">Sjablonen</string>
+    <string name="templates_daily">Dagelijks</string>
+    <string name="templates_daily_blurb">Kaart en muziek vooraan, de auto en je dag één veeg verderop</string>
+    <string name="templates_road_trip">Roadtrip</string>
+    <string name="templates_road_trip_blurb">Grote kaart, bereik, weer en stops voor lange ritten</string>
+    <string name="templates_car_health">Autoconditie</string>
+    <string name="templates_car_health_blurb">Autogegevens en foutcodes op Home</string>
+    <string name="templates_no_car_data">Nog geen bron van autodata, dus de autodata-widgets blijven weg.</string>
+    <string name="templates_fill_this">Dit dashboard vullen</string>
+    <string name="templates_fill_this_hint">Alleen de sjabloonpagina voor %1$s komt erop.</string>
+    <string name="templates_fill">Vullen</string>
+    <string name="templates_all_dashboards">Alle dashboards…</string>
+    <string name="templates_none_empty">Geen leeg dashboard in het vegen</string>
+    <string name="templates_pick_title">Kies een beginpunt</string>
+    <string name="templates_pick_hint">Veeg om elk op je eigen scherm te proberen</string>
+    <string name="templates_reach_home">Start</string>
+    <string name="templates_reach_row">Start en ernaast</string>
+    <string name="templates_reach_all">Alle zeven</string>
+    <string name="templates_reach_all_note">Start en de dashboards eromheen</string>
+    <string name="templates_use">%1$s gebruiken</string>
+    <string name="templates_undo_note">Ongedaan maken blijft even staan</string>
+    <string name="templates_applied">%1$s staat op je dashboards</string>
+    <string name="templates_calm">Rustig</string>
+    <string name="templates_calm_blurb">De kaart en je snelheid, verder niets</string>
+    <string name="templates_previous">Vorige sjabloon</string>
+    <string name="templates_next">Volgende sjabloon</string>
+    <string name="share_button">Delen</string>
+    <string name="share_title">%1$s delen</string>
+    <string name="share_this">Dit dashboard doorgeven</string>
+    <string name="share_with_look">Met zijn uiterlijk</string>
+    <string name="share_with_look_detail">Het thema, dag en nacht, en de balk</string>
+    <string name="share_scan">Scan het met een telefoon of geef de code als tekst door</string>
+    <string name="share_save_file">Opslaan als bestand</string>
+    <string name="share_widgets_left_out">Android-widgets blijven op dit toestel: ze gaan niet mee.</string>
+    <string name="share_use">Een gedeeld dashboard gebruiken</string>
+    <string name="share_paste_hint">DW1:-code</string>
+    <string name="share_open_file">Bestand openen</string>
+    <string name="share_use_hint">Typ of plak een code, open een bestand of scan een QR-code met de Astra Link-app.</string>
+    <string name="share_missing_apps">Apps die niet op dit toestel staan: %1$d. Hun tegels blijven tot je ze verandert.</string>
+    <string name="share_take_look">Ook zijn uiterlijk gebruiken</string>
+    <string name="share_replace">Hier zetten</string>
+</resources>

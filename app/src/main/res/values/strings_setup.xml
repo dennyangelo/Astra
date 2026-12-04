@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- First-run setup (SetupScreen.kt): the car, what the launcher may use, the look -->
+    <string name="setup_title">Set up Astra</string>
+    <string name="setup_step">Step %1$d of 3</string>
+    <string name="setup_skip">Skip</string>
+    <string name="setup_back">Back</string>
+    <string name="setup_next">Continue</string>
+    <string name="setup_done">Done</string>
+    <string name="setup_car_title">Your car</string>
+    <string name="setup_car_body">Make, model and year are enough. The full specs wait in Settings, Car.</string>
+    <string name="setup_car_make">Make</string>
+    <string name="setup_car_model">Model</string>
+    <string name="setup_car_year">Year</string>
+    <string name="setup_car_fuel">Fuel</string>
+    <string name="setup_car_gearbox">Gearbox</string>
+    <string name="setup_later">Later</string>
+    <string name="setup_driver_side">Driver\'s seat</string>
+    <string name="setup_driver_left">Left</string>
+    <string name="setup_driver_right">Right</string>
+    <string name="setup_access_title">What Astra may use</string>
+    <string name="setup_access_body">Each one is optional. Allow it on the screen that opens, then come back.</string>
+    <string name="setup_access_notifications">Notifications</string>
+    <string name="setup_access_notifications_detail">Music and the next turn from apps on this unit</string>
+    <string name="setup_access_location">Location</string>
+    <string name="setup_access_location_detail">The map, weather, trip and parking spot</string>
+    <string name="setup_access_contacts">Contacts</string>
+    <string name="setup_access_contacts_detail">Starred contacts on the quick dial</string>
+    <string name="setup_access_calendar">Calendar</string>
+    <string name="setup_access_calendar_detail">Today\'s appointments on the agenda</string>
+    <string name="setup_access_obd">OBD adapter</string>
+    <string name="setup_access_obd_detail">Engine readings, fuel and fault codes over Bluetooth</string>
+    <string name="setup_access_phone">Phone</string>
+    <string name="setup_access_phone_detail">Messages, calls and your agenda from your phone</string>
+    <string name="setup_access_a11y">Split screen and buttons</string>
+    <string name="setup_access_a11y_detail">Two apps side by side, steering wheel buttons, typing from the phone</string>
+    <string name="setup_allow">Allow</string>
+    <string name="setup_choose">Choose</string>
+    <string name="setup_allowed">Allowed</string>
+    <string name="setup_pair">Pair</string>
+    <string name="setup_paired">Paired</string>
+    <string name="setup_obd_none">I don\'t have one</string>
+    <string name="setup_obd_no_adapter">No adapter</string>
+    <string name="setup_no_reminder">Don\'t remind me</string>
+    <string name="setup_look_title">How it looks</string>
+    <string name="setup_look_body">Three to start with. Every theme is in Settings, Look.</string>
+    <string name="setup_pill">Finish setting up</string>
+    <string name="setup_car_tiles_title">Add the car tiles?</string>
+    <string name="setup_car_tiles_body">Engine gauges, fault codes, battery and warm-up on the dashboards.</string>
+    <string name="setup_again">Set up again</string>
+    <string name="setup_again_detail">The car, what Astra may use and the look, step by step</string>
+</resources>

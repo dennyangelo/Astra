@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_family_new">Nowe</string>
+    <string name="look_family_scenes">Sceny</string>
+    <string name="look_family_dials">Zegary</string>
+    <string name="look_family_calm">Spokojne</string>
+    <string name="look_family_colours">Tylko kolory</string>
+    <string name="look_arrange_home">Układaj Start jak motyw</string>
+    <string name="look_arrange_home_detail">Motyw z własnym Startem układa na nim swoje widżety, z Cofnij</string>
+    <string name="look_home_own">Ma własny Start</string>
+    <string name="look_home_own_off">Ma własny Start. Układanie jest wyłączone.</string>
+    <string name="look_home_keeps">Start zostaje bez zmian</string>
+    <string name="look_font_title">Czcionka</string>
+    <string name="look_font_own">Jak w motywie</string>
+    <string name="look_font_sans">Sans</string>
+    <string name="look_font_condensed">Wąska</string>
+    <string name="look_font_serif">Serif</string>
+    <string name="look_font_mono">Mono</string>
+    <string name="look_font_casual">Swobodna</string>
+    <string name="look_font_light">Cienka</string>
+    <string name="start_anim_title">Animacja startowa</string>
+    <string name="start_anim_detail">Wyświetla się podczas uruchamiania pulpitu i jego aplikacji. Wybierz, aby zobaczyć.</string>
+    <string name="start_anim_still">Nieruchomy obraz</string>
+    <string name="start_anim_welcome">Światła powitalne</string>
+    <string name="start_anim_assemble">Składanie</string>
+    <string name="start_anim_ignition">Zapłon</string>
+    <string name="start_anim_road">Nocna droga</string>
+    <string name="start_anim_blueprint">Plan</string>
+    <string name="start_anim_aurora">Zorza</string>
+    <string name="start_greet_morning">Dzień dobry</string>
+    <string name="start_greet_afternoon">Dzień dobry</string>
+    <string name="start_greet_evening">Dobry wieczór</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dashboard templates: ready-made widget sets for all 7 dashboards -->
+    <string name="templates_button">Plantillas</string>
+    <string name="templates_daily">Diario</string>
+    <string name="templates_daily_blurb">Mapa y música delante, el coche y tu día a un deslizamiento</string>
+    <string name="templates_road_trip">Viaje largo</string>
+    <string name="templates_road_trip_blurb">Mapa grande, autonomía, tiempo y paradas para viajes largos</string>
+    <string name="templates_car_health">Salud del coche</string>
+    <string name="templates_car_health_blurb">Datos del coche y códigos de avería en Inicio</string>
+    <string name="templates_no_car_data">Aún no hay ninguna fuente de datos del coche, así que se omiten los widgets de datos del coche.</string>
+    <string name="templates_fill_this">Llenar este panel</string>
+    <string name="templates_fill_this_hint">Solo la página de la plantilla para %1$s va en él.</string>
+    <string name="templates_fill">Llenar</string>
+    <string name="templates_all_dashboards">Todos los paneles…</string>
+    <string name="templates_none_empty">Ningún panel vacío en los deslizamientos</string>
+    <string name="templates_pick_title">Elige un punto de partida</string>
+    <string name="templates_pick_hint">Desliza para probar cada uno en tu pantalla</string>
+    <string name="templates_reach_home">Inicio</string>
+    <string name="templates_reach_row">Inicio y sus lados</string>
+    <string name="templates_reach_all">Los siete</string>
+    <string name="templates_reach_all_note">Inicio y los paneles de alrededor</string>
+    <string name="templates_use">Usar %1$s</string>
+    <string name="templates_undo_note">Deshacer sigue en pantalla un rato</string>
+    <string name="templates_applied">%1$s está en tus paneles</string>
+    <string name="templates_calm">Calma</string>
+    <string name="templates_calm_blurb">El mapa y tu velocidad, nada más</string>
+    <string name="templates_previous">Plantilla anterior</string>
+    <string name="templates_next">Plantilla siguiente</string>
+    <string name="share_button">Compartir</string>
+    <string name="share_title">Compartir %1$s</string>
+    <string name="share_this">Pasar este panel</string>
+    <string name="share_with_look">Con su aspecto</string>
+    <string name="share_with_look_detail">El tema, día y noche, y la barra</string>
+    <string name="share_scan">Escanéalo con un móvil o pasa el código como texto</string>
+    <string name="share_save_file">Guardar como archivo</string>
+    <string name="share_widgets_left_out">Los widgets de Android se quedan en este equipo: no se incluyen.</string>
+    <string name="share_use">Usar un panel compartido</string>
+    <string name="share_paste_hint">Código DW1:</string>
+    <string name="share_open_file">Abrir un archivo</string>
+    <string name="share_use_hint">Escribe o pega un código, abre un archivo o escanea un código QR con la app Astra Link.</string>
+    <string name="share_missing_apps">Apps que no están en este equipo: %1$d. Sus mosaicos se quedan hasta que los cambies.</string>
+    <string name="share_take_look">Usar también su aspecto</string>
+    <string name="share_replace">Ponerlo aquí</string>
+</resources>

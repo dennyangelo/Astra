@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- OBD tiles: shared -->
+    <string name="vehicle_obd_not_connected">OBD non connecté</string>
+    <string name="vehicle_connect">Connecter</string>
+    <string name="vehicle_speed">Vitesse</string>
+    <string name="vehicle_rpm">tr/min</string>
+    <string name="vehicle_coolant">Temp. moteur</string>
+    <string name="vehicle_battery">Batterie</string>
+    <string name="vehicle_fuel">Carburant</string>
+    <string name="vehicle_close">Fermer</string>
+    <string name="vehicle_cancel">Annuler</string>
+    <string name="vehicle_reset">Réinitialiser</string>
+    <string name="vehicle_capture_a">Capture A</string>
+    <string name="vehicle_capture_b">Capture B</string>
+
+    <!-- Telemetry tile -->
+    <string name="vehicle_telemetry_title">JAUGES MOTEUR</string>
+    <string name="vehicle_live">En direct</string>
+    <string name="vehicle_speed_caps">VITESSE</string>
+    <string name="vehicle_rpm_caps">TR/MIN</string>
+    <string name="vehicle_load">Charge</string>
+
+    <!-- Fault codes tile -->
+    <string name="vehicle_fault_codes_title">PROBLÈMES DE LA VOITURE</string>
+    <string name="vehicle_scan">Lire</string>
+    <string name="vehicle_clear">Effacer les codes</string>
+
+    <!-- OBD data tile -->
+    <string name="vehicle_obd_data_title">DONNÉES VOITURE</string>
+    <string name="vehicle_intake_air">Air d\'admission</string>
+    <string name="vehicle_throttle">Papillon</string>
+    <string name="vehicle_engine_load">Charge moteur</string>
+    <string name="vehicle_fuel_level">Niveau carburant</string>
+
+    <!-- Fuel & range tile -->
+    <string name="vehicle_fuel_range_title">CARBURANT &amp; AUTONOMIE</string>
+    <string name="vehicle_via_canbox">via boîtier CAN</string>
+    <string name="vehicle_via_obd">via OBD</string>
+    <string name="vehicle_fuel_no_obd">L\'OBD de cette voiture n\'indique pas le carburant. Apprenez-le plutôt depuis le boîtier CAN : root requis.</string>
+    <string name="vehicle_fuel_none">Pas encore de niveau de carburant. Connectez l\'adaptateur OBD : toutes les voitures ne l\'indiquent pas.</string>
+    <string name="vehicle_find_fuel_signal">Trouver le signal carburant</string>
+    <string name="vehicle_try_obd_fuel_pid">Essayer le PID carburant OBD</string>
+    <string name="vehicle_km_to_empty">KM RESTANTS</string>
+    <string name="vehicle_range_approx">≈ autonomie</string>
+    <string name="vehicle_in_tank">Réservoir</string>
+    <string name="vehicle_avg_use">Conso moy.</string>
+    <string name="vehicle_learn_fuel">Apprendre le carburant via le boîtier CAN</string>
+    <string name="vehicle_recalibrate_fuel">Recalibrer le carburant</string>
+    <string name="vehicle_find_range_signal">Lire l\'autonomie via le boîtier CAN</string>
+    <string name="vehicle_learn_range">Autonomie via le boîtier CAN</string>
+    <string name="vehicle_change_range">Changer le signal d\'autonomie</string>
+    <string name="vehicle_range_from_car">ordinateur de bord</string>
+
+    <!-- Fuel signal finder dialog -->
+    <string name="vehicle_finder_help">Réglez le niveau indiqué par la jauge, touchez Capture A, puis fermez et utilisez la voiture normalement. Quelques jours plus tard, quand la jauge a un peu baissé, rouvrez, réglez la nouvelle valeur et touchez Capture B. Capture A est conservée après un redémarrage. Seuls les octets qui ont suivi le carburant sont proposés.</string>
+    <string name="vehicle_dash_reads">La jauge indique</string>
+    <string name="vehicle_waiting_canbox">En attente des données du boîtier CAN : root requis</string>
+    <string name="vehicle_finder_step_a">Réglez le niveau de carburant affiché, puis touchez Capture A.</string>
+    <string name="vehicle_finder_step_b">A capturé à %1$d %%, enregistré. Vous pouvez fermer et rouler normalement, revenez quand la jauge a baissé de quelques %%, réglez la nouvelle valeur, puis Capture B.</string>
+    <string name="vehicle_finder_same">A et B sont au même niveau. Faites la Capture B à un autre niveau de carburant.</string>
+    <string name="vehicle_finder_none">Aucun octet n\'a suivi la variation. Refaites B après une baisse plus importante.</string>
+    <string name="vehicle_finder_candidates">Octets qui ont suivi le carburant</string>
+    <string name="vehicle_finder_frame">trame %1$s · octet %2$d</string>
+    <string name="vehicle_finder_raw">%1$d → %2$d · plein≈%3$d</string>
+    <string name="vehicle_forget_current">Oublier l\'actuel</string>
+
+    <!-- Range signal finder dialog -->
+    <string name="vehicle_range_finder_help">Ouvrez l\'ordinateur de bord de l\'autoradio et saisissez l\'autonomie (km restants) affichée, puis touchez Rechercher. Choisissez le signal dont la valeur en direct suit l\'ordinateur de bord.</string>
+    <string name="vehicle_range_car_shows">L\'ordinateur de bord affiche</string>
+    <string name="vehicle_range_search">Rechercher</string>
+    <string name="vehicle_range_none">Aucun signal ne contient cette valeur. Vérifiez le nombre, laissez l\'ordinateur de bord ouvert quelques secondes et relancez la recherche.</string>
+    <string name="vehicle_range_candidates">Signaux contenant cette valeur : choisissez celui qui suit l\'ordinateur de bord</string>
+    <string name="vehicle_range_frame">trame %1$s · octets %2$d–%3$d</string>
+
+    <!-- OBD adapter picker -->
+    <string name="vehicle_select_adapter">Choisir l\'adaptateur OBD</string>
+    <string name="vehicle_no_paired">Aucun appareil Bluetooth appairé ni adaptateur USB. Appairez votre adaptateur OBD dans les paramètres Bluetooth, ou branchez-en un en USB.</string>
+    <string name="vehicle_bt_settings">Paramètres Bluetooth</string>
+
+    <!-- OBD adapter status messages -->
+    <string name="vehicle_unknown_device">Appareil inconnu</string>
+    <string name="vehicle_no_response">Pas de réponse de l\'adaptateur</string>
+    <string name="vehicle_no_dtc_answer">Le calculateur moteur n\'a pas répondu à la demande de codes défaut. Réessayez dans un instant.</string>
+    <string name="vehicle_lamp_no_codes">Le voyant moteur est allumé mais aucun code n\'a été transmis. Réessayez moteur tournant.</string>
+    <string name="vehicle_pending">En attente</string>
+    <string name="vehicle_lamp_on">Voyant moteur allumé</string>
+    <string name="vehicle_lamp_off">Voyant moteur éteint</string>
+    <string name="vehicle_engine_off_hint">Moteur à l\'arrêt : contact mis, le voyant moteur s\'allume pour se tester et s\'éteint une fois le moteur démarré. La lecture sera refaite d\'elle-même moteur tournant.</string>
+    <string name="vehicle_obd_scope">L\'OBD standard ne voit que les défauts moteur et antipollution ; ABS, airbag et carrosserie demandent l\'outil de diagnostic Citroën.</string>
+    <string name="vehicle_clear_rejected">L\'adaptateur a répondu « %1$s ». Mettez le contact (moteur arrêté) et réessayez.</string>
+
+    <!-- Doors tile -->
+    <string name="vehicle_doors_title">PORTES</string>
+    <string name="vehicle_waiting_mcu">En attente des données du boîtier CAN</string>
+    <string name="vehicle_waiting_mcu_root">En attente des données du boîtier CAN : root requis</string>
+    <string name="vehicle_door_front_left">Avant gauche</string>
+    <string name="vehicle_door_front_right">Avant droite</string>
+    <string name="vehicle_door_rear_left">Arrière gauche</string>
+    <string name="vehicle_door_rear_right">Arrière droite</string>
+    <string name="vehicle_door_tailgate">Hayon</string>
+    <string name="vehicle_door_bonnet">Capot</string>
+    <string name="vehicle_door_any_open">Une porte est ouverte</string>
+    <string name="vehicle_doors_all_closed">Tout est fermé</string>
+    <string name="vehicle_door_open_caps">OUVERT</string>
+    <string name="vehicle_door_closed">fermé</string>
+
+    <!-- CAN monitor (debug tile) -->
+    <string name="vehicle_can_monitor_title">MONITEUR CAN : trouver un signal</string>
+    <string name="vehicle_can_monitor_help">Portes FERMÉES → Capture A. Puis OUVREZ la porte → Capture B. Seuls les signaux discrets qui diffèrent sont affichés.</string>
+    <string name="vehicle_can_a_closed">A ✓ fermé</string>
+    <string name="vehicle_can_b_open">B ✓ ouvert</string>
+    <string name="vehicle_can_prompt">Capture A (fermé), puis B (ouvert) pour comparer.</string>
+    <string name="vehicle_can_no_diff">Aucune différence discrète nette. Faites-le moteur ARRÊTÉ pour que les capteurs ne dérivent pas, et gardez la porte ouverte pendant la Capture B.</string>
+    <string name="vehicle_can_row_closed">fermé : %1$s</string>
+    <string name="vehicle_can_row_open">ouvert : %1$s</string>
+
+    <!-- Fault code (DTC) descriptions: title + what to check -->
+    <string name="vehicle_dtc_p0300_title">Ratés d\'allumage aléatoires/multiples</string>
+    <string name="vehicle_dtc_p0300_fix">Vérifiez bougies et bobines (THP : les bobines sont un point faible connu), injecteurs, et recherchez une prise d\'air. Changez bougies/bobines par jeu complet.</string>
+    <string name="vehicle_dtc_p0301_title">Ratés d\'allumage cylindre 1</string>
+    <string name="vehicle_dtc_p0301_fix">Permutez bobine/bougie du cyl. 1 avec un autre cyl. ; si le raté suit, remplacez cette bobine/bougie. Vérifiez aussi l\'injecteur 1.</string>
+    <string name="vehicle_dtc_p0302_title">Ratés d\'allumage cylindre 2</string>
+    <string name="vehicle_dtc_p0302_fix">Permutez bobine/bougie pour isoler ; vérifiez l\'injecteur 2 et la compression.</string>
+    <string name="vehicle_dtc_p0303_title">Ratés d\'allumage cylindre 3</string>
+    <string name="vehicle_dtc_p0303_fix">Permutez bobine/bougie pour isoler ; vérifiez l\'injecteur 3 et la compression.</string>
+    <string name="vehicle_dtc_p0304_title">Ratés d\'allumage cylindre 4</string>
+    <string name="vehicle_dtc_p0304_fix">Permutez bobine/bougie pour isoler ; vérifiez l\'injecteur 4 et la compression.</string>
+    <string name="vehicle_dtc_p0016_title">Corrélation vilebrequin/arbre à cames (banc 1 capteur A)</string>
+    <string name="vehicle_dtc_p0016_fix">Classique sur 1.6 THP : chaîne de distribution allongée. Vérifiez chaîne, tendeur et capteurs arbre à cames/vilebrequin. Nécessite souvent un kit chaîne de distribution.</string>
+    <string name="vehicle_dtc_p0017_title">Corrélation vilebrequin/arbre à cames (banc 1 capteur B)</string>
+    <string name="vehicle_dtc_p0017_fix">Probablement chaîne de distribution / tendeur détendus (1.6 THP). Inspectez chaîne et pignons.</string>
+    <string name="vehicle_dtc_p0011_title">Calage arbre à cames d\'admission trop avancé (banc 1)</string>
+    <string name="vehicle_dtc_p0011_fix">Déphaseur VVT ou électrovanne de commande d\'huile. Vérifiez niveau/qualité d\'huile, électrovanne VVT et usure de la chaîne de distribution.</string>
+    <string name="vehicle_dtc_p0341_title">Capteur de position d\'arbre à cames : plage</string>
+    <string name="vehicle_dtc_p0341_fix">Vérifiez le capteur d\'arbre à cames et son câblage ; contrôlez le calage (chaîne).</string>
+    <string name="vehicle_dtc_p0340_title">Capteur de position d\'arbre à cames : circuit</string>
+    <string name="vehicle_dtc_p0340_fix">Testez/remplacez le capteur d\'arbre à cames ; inspectez connecteur et câblage.</string>
+    <string name="vehicle_dtc_p0299_title">Pression de suralimentation insuffisante</string>
+    <string name="vehicle_dtc_p0299_fix">Fréquent sur THP/HDi. Recherchez des fuites de suralimentation (durites/échangeur), vérifiez wastegate/actionneur du turbo et la vanne de décharge.</string>
+    <string name="vehicle_dtc_p0234_title">Surpression turbo</string>
+    <string name="vehicle_dtc_p0234_fix">Vérifiez un actionneur de wastegate grippé, l\'électrovanne de suralimentation et une géométrie variable (VNT) bloquée (HDi).</string>
+    <string name="vehicle_dtc_p0087_title">Pression de rampe carburant trop basse</string>
+    <string name="vehicle_dtc_p0087_fix">HDi : vérifiez filtre à carburant, alimentation basse pression, pompe haute pression et régulateur de pression de rampe ; recherchez air/fuites.</string>
+    <string name="vehicle_dtc_p0089_title">Régulateur de pression carburant : performance</string>
+    <string name="vehicle_dtc_p0089_fix">Vérifiez le régulateur de pression de rampe/doseur et la pompe ; contrôlez le filtre à carburant.</string>
+    <string name="vehicle_dtc_p0093_title">Fuite de carburant importante détectée</string>
+    <string name="vehicle_dtc_p0093_fix">HDi : inspectez les retours d\'injecteurs, les tuyaux haute pression et les joints de pompe (fuite de gazole).</string>
+    <string name="vehicle_dtc_p0420_title">Efficacité du catalyseur sous le seuil (banc 1)</string>
+    <string name="vehicle_dtc_p0420_fix">Souvent un catalyseur usé ou une sonde lambda aval paresseuse. Écartez d\'abord fuites d\'échappement et ratés d\'allumage.</string>
+    <string name="vehicle_dtc_p0401_title">Débit EGR insuffisant</string>
+    <string name="vehicle_dtc_p0401_fix">Nettoyez ou remplacez la vanne EGR ; vérifiez l\'encrassement du refroidisseur EGR et des conduits (fréquent sur HDi).</string>
+    <string name="vehicle_dtc_p0402_title">Débit EGR excessif</string>
+    <string name="vehicle_dtc_p0402_fix">Vérifiez si la vanne EGR est bloquée ouverte et sa commande ; nettoyez l\'encrassement.</string>
+    <string name="vehicle_dtc_p2463_title">Accumulation de suie FAP trop élevée</string>
+    <string name="vehicle_dtc_p2463_fix">Diesel HDi : faites un long trajet sur voie rapide pour la régénération ; vérifiez le capteur de pression FAP et le niveau d\'additif (Eolys). Peut nécessiter une régénération forcée.</string>
+    <string name="vehicle_dtc_p242f_title">Colmatage FAP (accumulation de cendres)</string>
+    <string name="vehicle_dtc_p242f_fix">FAP en fin de vie ou colmaté ; peut nécessiter une régénération forcée ou un nettoyage/remplacement du FAP.</string>
+    <string name="vehicle_dtc_p0113_title">Capteur de température d\'air d\'admission : signal haut</string>
+    <string name="vehicle_dtc_p0113_fix">Vérifiez le capteur de température d\'air et son câblage/connecteur ; nettoyez ou remplacez le capteur (souvent dans le débitmètre/l\'admission).</string>
+    <string name="vehicle_dtc_p0128_title">Liquide de refroid. sous la température du thermostat</string>
+    <string name="vehicle_dtc_p0128_fix">Généralement un thermostat bloqué ouvert. Remplacez le thermostat ; vérifiez le niveau de liquide et la sonde.</string>
+    <string name="vehicle_dtc_p0135_title">Chauffage sonde lambda (banc 1 sonde 1)</string>
+    <string name="vehicle_dtc_p0135_fix">Vérifiez le circuit de chauffage de la sonde lambda amont et son fusible ; remplacez la sonde si le chauffage est coupé.</string>
+    <string name="vehicle_dtc_p0130_title">Circuit sonde lambda (banc 1 sonde 1)</string>
+    <string name="vehicle_dtc_p0130_fix">Inspectez la sonde lambda amont et son câblage ; remplacez-la si elle est paresseuse/défaillante.</string>
+    <string name="vehicle_dtc_p0171_title">Mélange trop pauvre (banc 1)</string>
+    <string name="vehicle_dtc_p0171_fix">Recherchez des prises d\'air à l\'admission (fréquent), un débitmètre encrassé, une pompe à carburant/des injecteurs faibles.</string>
+    <string name="vehicle_dtc_p0172_title">Mélange trop riche (banc 1)</string>
+    <string name="vehicle_dtc_p0172_fix">Recherchez des injecteurs qui fuient, une pression carburant trop haute, un débitmètre encrassé ou une sonde lambda défaillante.</string>
+    <string name="vehicle_dtc_p0505_title">Régulation du ralenti</string>
+    <string name="vehicle_dtc_p0505_fix">Nettoyez le boîtier papillon ; recherchez des prises d\'air et vérifiez le moteur du papillon.</string>
+    <string name="vehicle_dtc_p2100_title">Circuit moteur d\'actionneur de papillon</string>
+    <string name="vehicle_dtc_p2100_fix">Vérifiez le moteur du boîtier papillon et son câblage ; peut nécessiter le remplacement du boîtier papillon.</string>
+
+    <!-- Fault codes not in the table: described from the code's structure -->
+    <string name="vehicle_dtc_unknown_code">Code inconnu</string>
+    <string name="vehicle_dtc_fallback_title">Défaut %1$s (%2$s) : %3$s</string>
+    <string name="vehicle_dtc_fallback_fix">Aucune description enregistrée. Recherchez des codes associés, vérifiez le capteur/câblage du circuit concerné et cherchez « %1$s Citroën C4 Picasso » pour des conseils propres au modèle.</string>
+    <string name="vehicle_dtc_system_powertrain">groupe motopropulseur</string>
+    <string name="vehicle_dtc_system_chassis">châssis</string>
+    <string name="vehicle_dtc_system_body">carrosserie</string>
+    <string name="vehicle_dtc_system_network">réseau</string>
+    <string name="vehicle_dtc_system_unknown">système inconnu</string>
+    <string name="vehicle_dtc_scope_generic">générique</string>
+    <string name="vehicle_dtc_scope_manufacturer">spécifique constructeur</string>
+    <string name="vehicle_dtc_area_fuel_air">dosage air/carburant</string>
+    <string name="vehicle_dtc_area_ignition">allumage / ratés</string>
+    <string name="vehicle_dtc_area_emissions">émissions / auxiliaires</string>
+    <string name="vehicle_dtc_area_idle">vitesse / régulation du ralenti</string>
+    <string name="vehicle_dtc_area_computer">calculateur / sorties</string>
+    <string name="vehicle_dtc_area_transmission">transmission</string>
+    <string name="vehicle_dtc_area_system">système</string>
+
+    <!-- Why the adapter is not connected -->
+    <string name="vehicle_obd_connecting_to">Connexion à %1$s…</string>
+    <string name="vehicle_obd_pairing_pin">Appairage : saisissez le code de l\'adaptateur dans la fenêtre</string>
+    <string name="vehicle_obd_switching_bt_on">Allumage du Bluetooth de l\'autoradio…</string>
+    <string name="vehicle_obd_adapter">Adaptateur : %1$s</string>
+    <string name="vehicle_choose_adapter">Choisir l\'adaptateur</string>
+    <string name="vehicle_err_bt_off">Le Bluetooth de l\'autoradio est éteint</string>
+    <string name="vehicle_err_not_paired">%1$s n\'est pas appairé avec l\'autoradio : touchez OBD pour l\'appairer à nouveau</string>
+    <string name="vehicle_err_pairing_failed">L\'appairage avec %1$s n\'a pas abouti : touchez OBD et saisissez son code</string>
+    <string name="vehicle_err_bt_still_off">Le Bluetooth de l\'autoradio est éteint et ne se rallume pas : redémarrez l\'autoradio, puis touchez OBD</string>
+    <string name="vehicle_err_bt_stuck">Le Bluetooth Android de l\'autoradio est bloqué : redémarrez l\'autoradio, puis touchez OBD</string>
+    <string name="vehicle_err_refused">%1$s a refusé la connexion : pris par un téléphone ou une autre appli, sans alimentation, ou hors de portée</string>
+    <string name="vehicle_err_silent">%1$s s\'est connecté mais n\'a jamais répondu : mettez le contact, puis touchez OBD</string>
+    <string name="vehicle_usb_cable">Câble USB</string>
+    <string name="vehicle_obd_usb_allow">Autorisez Astra à utiliser l\'adaptateur dans la fenêtre</string>
+    <string name="vehicle_err_usb_none">Aucun adaptateur USB branché</string>
+    <string name="vehicle_err_usb_tap">Touchez OBD pour laisser Astra utiliser %1$s</string>
+    <string name="vehicle_err_usb_denied">Astra n\'a pas été autorisé à utiliser %1$s</string>
+    <string name="vehicle_err_usb_open">%1$s n\'a pas pu être ouvert : débranchez-le et rebranchez-le</string>
+    <string name="vehicle_err_usb_silent">%1$s n\'a jamais répondu comme un adaptateur OBD</string>
+    <string name="vehicle_err_phone_not_linked">L\'OBD passe par le téléphone : connectez d\'abord le téléphone</string>
+    <string name="vehicle_err_phone_no_adapter">L\'OBD passe par le téléphone : choisissez l\'adaptateur dans le compagnon</string>
+    <string name="vehicle_obd_asking_phone">Demande de l\'adaptateur au téléphone</string>
+    <string name="vehicle_err_phone_relay">Le téléphone n\'a pas pu joindre %1$s : vérifiez qu\'il est branché et associé au téléphone</string>
+    <string name="vehicle_err_in_call">L\'OBD est en pause pendant l\'appel et revient à la fin</string>
+    <string name="vehicle_err_phone_aa">Android Auto sur %1$s bloque l\'adaptateur OBD</string>
+    <string name="vehicle_phone_aa_fix">Comment corriger</string>
+    <string name="vehicle_phone_aa_title">Android Auto bloque l\'OBD</string>
+    <string name="vehicle_phone_aa_body">Le téléphone et l\'adaptateur OBD partagent le Bluetooth de l\'autoradio. Android Auto sur le téléphone essaie sans cesse de démarrer sans câble et le monopolise.</string>
+    <string name="vehicle_phone_aa_step1">Sur le téléphone, ouvrez Paramètres, puis Applications, puis Android Auto.</string>
+    <string name="vehicle_phone_aa_step2">Touchez Autorisations, puis Appareils à proximité, et choisissez Ne pas autoriser.</string>
+    <string name="vehicle_phone_aa_step3">Coupez le contact puis remettez-le.</string>
+    <string name="vehicle_phone_aa_note">Les appels, la musique et Android Auto par câble USB continuent de fonctionner.</string>
+    <string name="vehicle_phone_aa_say">Android Auto sur %1$s bloque l\'OBD. La marche à suivre est à l\'écran.</string>
+    <string name="vehicle_err_permission">Permission Bluetooth non accordée</string>
+    <string name="vehicle_obd_connect_from_bar">Connexion par le bouton OBD de la barre</string>
+    <string name="vehicle_recent_alerts">Dernières alertes</string>
+    <string name="vehicle_speed_fix">Correction de vitesse</string>
+    <string name="vehicle_speed_fix_detail">Ajoutée à la vitesse affichée, celle de la voiture ou du GPS au-delà de 15 km/h, pour coller au compteur</string>
+    <string name="vehicle_speed_fix_less">Baisser la correction</string>
+    <string name="vehicle_speed_fix_more">Augmenter la correction</string>
+    <string name="vehicle_speed_fix_now">Vitesse actuelle : %1$d km/h. Ajustez jusqu\'à lire la même chose qu\'au compteur.</string>
+    <string name="vehicle_speed_fix_not_connected">Branchez l\'adaptateur OBD pour voir la vitesse corrigée en direct.</string>
+    <string name="vehicle_clear_confirm_title">Effacer les codes défaut ?</string>
+    <string name="vehicle_clear_confirm_body">Ils sont effacés de la voiture pour de bon. Un garage en a besoin pour trouver une panne.</string>
+    <string name="vehicle_err_unit_bt_aa">L\'Android Auto sans fil d\'un téléphone occupe le Bluetooth de l\'autoradio, %1$s ne peut pas se connecter : désactivez Android Auto sans fil sur le téléphone</string>
+    <string name="vehicle_err_unit_bt_restarted">Le Bluetooth de l\'autoradio était bloqué et a été redémarré : %1$s se reconnecte dans une minute</string>
+    <string name="vehicle_fuel_no_obd_bus">L\'OBD de cette voiture n\'indique pas le carburant. Apprenez-le plutôt depuis le boîtier CAN.</string>
+</resources>

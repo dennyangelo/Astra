@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings dialog (also the menu item) -->
+    <string name="ai_title">AI-monteur</string>
+    <string name="ai_explanation">Een nieuwe foutcode wordt door Gemini uitgelegd en voorgelezen. Naar Google gaan de codes, motorwaarden, het automodel en je stem als je hardop een vraag stelt.</string>
+    <string name="ai_key">Gemini-API-sleutel</string>
+    <string name="ai_key_hint">Gratis op aistudio.google.com → Get API key</string>
+    <string name="ai_language">Taal van de antwoorden</string>
+    <string name="ai_language_auto">Zoals de app</string>
+    <string name="ai_language_detail">Voor de geschreven antwoorden van Gemini</string>
+    <string name="ai_test">Testen</string>
+    <string name="ai_done">Klaar</string>
+
+    <!-- Settings dialog: test results -->
+    <string name="ai_test_ok">Gemini werkt: %1$s</string>
+    <string name="ai_test_failed">Mislukt: %1$s</string>
+    <string name="ai_test_waiting">Verbinding met Google… %1$d s</string>
+    <string name="ai_no_voice">Geen stem voor %1$s op dit apparaat: voeg er een toe via Android-instellingen → Tekst-naar-spraak.</string>
+
+    <!-- Spoken by the car, in the mechanic's language (resolved with the AI language, not the screen's) -->
+    <string name="ai_say_ready">De AI-monteur is klaar.</string>
+    <plurals name="ai_say_new_codes">
+        <item quantity="one">%1$d nieuwe motorfout: %2$s. Kijk stilstaand op de tegel Foutcodes.</item>
+        <item quantity="other">%1$d nieuwe motorfouten: %2$s. Kijk stilstaand op de tegel Foutcodes.</item>
+    </plurals>
+    <plurals name="ai_say_new_codes_untitled">
+        <item quantity="one">%1$d nieuwe motorfout. Kijk stilstaand op de tegel Foutcodes.</item>
+        <item quantity="other">%1$d nieuwe motorfouten. Kijk stilstaand op de tegel Foutcodes.</item>
+    </plurals>
+    <string name="ai_say_overheat">Let op, de motor raakt oververhit: %1$d graden. Stop zodra het veilig is en zet de motor uit.</string>
+    <string name="ai_say_not_charging">De accu laadt niet op: %1$s volt met draaiende motor. Rij naar een garage en zet uit wat je niet nodig hebt.</string>
+    <string name="ai_say_weak_battery">De accu is zwak: %1$s volt met de motor uit. Laat hem binnenkort testen.</string>
+
+    <!-- Fault codes tile: labels around the AI advice (in the mechanic's language, like the advice) -->
+    <string name="ai_verdict_ok">Geen tekenen van spoed</string>
+    <string name="ai_verdict_soon">Laat het snel nakijken</string>
+    <string name="ai_verdict_stop">Stop met rijden</string>
+    <string name="ai_rules_stop">Deze fout kan de motor beschadigen: stop zodra het veilig is en laat hem nakijken voor je verder rijdt.</string>
+    <string name="ai_rules_soon">Deze fout moet binnen enkele dagen naar de garage: rij tot dan rustig.</string>
+    <string name="ai_rules_raised">Door de ingebouwde veiligheidsregels ernstiger beoordeeld dan door de AI.</string>
+    <string name="ai_disclaimer">AI-advies (%1$s): het kan fout zijn. Laat het bevestigen door een garage voor je iets repareert.</string>
+    <string name="ai_details_parked">De details lees je als je stilstaat. Je kunt je vraag nog steeds hardop stellen.</string>
+    <string name="ai_check_first">Eerst controleren: %1$s</string>
+    <string name="ai_details">Details</string>
+    <string name="ai_close">Sluiten</string>
+    <string name="ai_detail_overview">Overzicht</string>
+    <string name="ai_detail_meaning">Wat het betekent</string>
+    <string name="ai_detail_symptoms">Wat je kunt merken</string>
+    <string name="ai_detail_causes">Waarschijnlijke oorzaken</string>
+    <string name="ai_detail_check_first">Eerst controleren</string>
+    <string name="ai_detail_checks">Stap voor stap</string>
+    <string name="ai_detail_repair">Gebruikelijke reparatie</string>
+    <string name="ai_detail_cost">Geschatte kosten</string>
+    <string name="ai_detail_diy">Zelf te doen?</string>
+    <string name="ai_detail_driving">Kun je doorrijden?</string>
+    <string name="ai_ask">Stel een vraag</string>
+    <string name="ai_ask_send">Versturen</string>
+    <string name="ai_ask_listening">Ik luister… stel je vraag; hij gaat vanzelf weg als je stopt.</string>
+    <string name="ai_ask_thinking">De monteur denkt na…</string>
+    <string name="ai_ask_you_asked">Je vroeg: %1$s</string>
+    <string name="ai_ask_nothing_heard">Ik hoorde geen vraag. Tik en vraag het opnieuw.</string>
+    <string name="ai_ask_mic_denied">Sta de microfoon toe om met je stem te vragen.</string>
+    <string name="ai_ask_mic_error">De microfoon kon niet starten.</string>
+    <string name="ai_ask_failed">Geen antwoord: %1$s</string>
+    <string name="ai_ask_replay">Opnieuw beluisteren</string>
+
+    <!-- Fault codes tile: status -->
+    <string name="ai_no_codes">Geen foutcodes</string>
+    <string name="ai_cleared">Gewist</string>
+    <string name="ai_scan_failed">Uitlezen mislukt</string>
+    <string name="ai_clear_failed">Wissen mislukt</string>
+    <string name="ai_thinking">AI-monteur wordt geraadpleegd…</string>
+    <string name="ai_retry">Opnieuw</string>
+    <string name="ai_note_no_key">Voeg een gratis Gemini-sleutel toe via Instellingen → Auto → AI-monteur voor advies in gewone taal.</string>
+    <string name="ai_note_unavailable">AI niet beschikbaar: %1$s</string>
+
+    <!-- Why asking Gemini failed (follows "AI unavailable: " / "Didn't work: ") -->
+    <string name="ai_error_quota">het gratis tegoed van vandaag is op</string>
+    <string name="ai_error_key_refused">de sleutel is geweigerd</string>
+    <string name="ai_error_gemini">Gemini-fout %1$d</string>
+    <string name="ai_error_empty">Gemini gaf een leeg antwoord</string>
+    <string name="ai_error_unreadable">het antwoord van Gemini was onleesbaar</string>
+    <string name="ai_error_offline">geen internetverbinding</string>
+    <string name="ai_error_no_dns">geen internet: Google niet gevonden (controleer de wifi of hotspot van de radio)</string>
+    <string name="ai_error_no_access">wifi verbonden maar zonder internet (inloggen nodig of telefoon zonder data)</string>
+    <string name="ai_error_timeout">Google antwoordde niet op tijd: de verbinding is te traag of heeft geen internet</string>
+    <string name="ai_error_gemini_busy">de AI van Google is nu overbelast; probeer het over een paar minuten opnieuw</string>
+    <string name="ai_error_tls">beveiligde verbinding geweigerd: controleer de datum en tijd van de radio</string>
+    <string name="ai_error_connect">kan geen verbinding maken met Google</string>
+    <string name="ai_error_unknown">onbekende fout</string>
+    <string name="ai_say_overcharging">De accuspanning is te hoog: %1$s volt met draaiende motor. De laadregelaar is mogelijk defect: laat hem snel nakijken.</string>
+    <!-- Asking the mechanic about the car as it is now (fault codes tile microphone, hands-free) -->
+    <string name="ai_ask_wheel_action">Vraag het de AI-monteur</string>
+    <!-- Spoken, in the mechanic's language -->
+    <string name="ai_ask_say_listening">Ik luister.</string>
+    <string name="ai_ask_say_nothing_heard">Ik hoorde geen vraag.</string>
+    <string name="ai_ask_say_no_key">De AI-monteur heeft een Gemini-sleutel nodig. Voeg er een toe in de Auto-instellingen, onder AI-monteur.</string>
+    <string name="ai_ask_say_mic">De microfoon is nog niet toegestaan. Tik één keer op de microfoon van de tegel Foutcodes om hem toe te staan.</string>
+    <string name="ai_gemini_live_missing">Gemini is niet geïnstalleerd op dit apparaat.</string>
+    <string name="ai_gemini_live_end">Beëindigen</string>
+    <string name="ai_gemini_live_show">Gemini Live tonen</string>
+    <string name="ai_live_connecting">Verbinden</string>
+    <string name="ai_live_listening">Luistert</string>
+    <string name="ai_live_thinking">Denkt na</string>
+    <string name="ai_live_speaking">Spreekt</string>
+    <string name="ai_live_failed">Gemini antwoordt niet. Controleer de verbinding.</string>
+    <string name="ai_live_own">Gemini die de auto kent</string>
+    <string name="ai_live_own_detail">Gebruikt je Gemini-sleutel: leest de auto, de rit en het dashboard, en handelt ernaar. Uit: de Gemini-app van Google</string>
+
+    <!-- Settings dialog: other providers (AiClient) -->
+    <string name="ai_provider">Beantwoord door</string>
+    <string name="ai_provider_detail">Foutcodes, autogegevens, foto\'s en sensorvragen gaan naar deze dienst. Gesproken vragen en de live-assistent gebruiken altijd de Gemini-sleutel.</string>
+    <string name="ai_claude_key">Claude API-sleutel</string>
+    <string name="ai_claude_key_hint">Via platform.claude.com → API keys</string>
+    <string name="ai_openai_url">Serveradres</string>
+    <string name="ai_openai_model">Model</string>
+    <string name="ai_openai_model_hint">bv. gpt-4o-mini, mistral-small-latest, llama3.2</string>
+    <string name="ai_openai_key">API-sleutel (leeg voor een lokale server)</string>
+    <string name="ai_test_ok_provider">%1$s werkt: %2$s</string>
+    <string name="ai_github_token">GitHub-token voor probleemmeldingen</string>
+    <string name="ai_github_token_detail">Neemt geen pc een melding binnen 10 minuten op, dan gaan je woorden als issue naar GitHub (nooit de logboeken). Een fijnmazig token met Issues: schrijven op Astra.</string>
+</resources>

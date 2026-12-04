@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What the car says by itself: Settings -> Alerts -> Voice (HandsFreeSettings.kt) -->
+    <string name="voice_section">Wat de auto zegt</string>
+    <string name="voice_warnings">Gesproken meldingen en tips</string>
+    <string name="voice_warnings_detail">Motor, accu, roetfilter, pauzes, brandstof, hitte in de radio</string>
+    <string name="voice_messages">Berichten</string>
+    <string name="voice_messages_detail">Toont en zegt van wie een bericht is.</string>
+    <string name="voice_faults">Nieuwe foutcodes</string>
+    <string name="voice_faults_detail">Bij naam genoemd zodra de scan ze vindt, één keer</string>
+    <string name="voice_limit_detail">Zegt het als je boven de limiet blijft, één keer per limiet</string>
+    <string name="voice_weather">Weerwaarschuwingen</string>
+    <string name="voice_weather_detail">Oranje en rode waarschuwingen waar je bent en waar je heen gaat</string>
+    <string name="voice_lpg">Weinig LPG</string>
+    <string name="voice_lpg_detail">Zegt het als de tweede tank bijna leeg is</string>
+    <string name="voice_menu_quiet">Stil</string>
+    <string name="voice_menu_back">Stem weer aan</string>
+    <string name="voice_where">Wat de auto uit zichzelf zegt, stel je in bij Instellingen, Meldingen.</string>
+
+    <!-- Spoken -->
+    <string name="voice_say_message">Bericht van %1$s</string>
+    <string name="voice_no_message">Geen bericht.</string>
+    <string name="voice_status_range">Nog brandstof voor ongeveer %1$d kilometer.</string>
+    <string name="voice_status_no_faults">Geen foutcode.</string>
+    <string name="voice_status_nothing">Niets te melden.</string>
+    <string name="voice_quiet_on">Stil tot de volgende start. Dringende meldingen worden nog gezegd.</string>
+    <string name="voice_quiet_off">De stem is weer aan.</string>
+    <string name="voice_no_position">De positie is nog niet bekend.</string>
+    <string name="voice_no_fuel_prices">Geen brandstofprijzen in deze buurt.</string>
+    <plurals name="voice_fuel_station">
+        <item quantity="one">Het goedkoopste tankstation in de buurt is %1$s, op %2$d kilometer.</item>
+        <item quantity="other">Het goedkoopste tankstation in de buurt is %1$s, op %2$d kilometer.</item>
+    </plurals>
+    <string name="voice_guidance_stopped">Navigatie gestopt.</string>
+    <string name="voice_guidance_none">Er loopt geen navigatie.</string>
+</resources>

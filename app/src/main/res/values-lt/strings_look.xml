@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings, Look: the look in use, its Home, the looks by family (LookPage.kt) -->
+    <string name="look_family_new">Naujos</string>
+    <string name="look_family_scenes">Scenos</string>
+    <string name="look_family_dials">Prietaisai</string>
+    <string name="look_family_calm">Ramios</string>
+    <string name="look_family_colours">Tik spalvos</string>
+    <string name="look_arrange_home">Išdėstyti Home pagal išvaizdą</string>
+    <string name="look_arrange_home_detail">Išvaizda su savo Home perkelia savo valdiklius į Home, galima atšaukti</string>
+    <string name="look_home_own">Turi savo Home</string>
+    <string name="look_home_own_off">Turi savo Home. Išdėstymas pagal išvaizdą išjungtas.</string>
+    <string name="look_home_keeps">Home lieka toks, koks yra</string>
+    <string name="look_font_title">Šriftas</string>
+    <string name="look_font_own">Išvaizdos</string>
+    <string name="look_font_sans">Sans</string>
+    <string name="look_font_condensed">Siauras</string>
+    <string name="look_font_serif">Serif</string>
+    <string name="look_font_mono">Mono</string>
+    <string name="look_font_casual">Laisvas</string>
+    <string name="look_font_light">Lengvas</string>
+    <string name="start_anim_title">Paleidimo animacija</string>
+    <string name="start_anim_detail">Rodoma, kol paleidžiamas skydelis ir jo programos. Pasirinkite, kad pamatytumėte.</string>
+    <string name="start_anim_still">Nejudantis vaizdas</string>
+    <string name="start_anim_welcome">Sveikinimo šviesos</string>
+    <string name="start_anim_assemble">Surinkimas</string>
+    <string name="start_anim_ignition">Uždegimas</string>
+    <string name="start_anim_road">Naktinis kelias</string>
+    <string name="start_anim_blueprint">Brėžinys</string>
+    <string name="start_anim_aurora">Pašvaistė</string>
+    <string name="start_greet_morning">Labas rytas</string>
+    <string name="start_greet_afternoon">Laba diena</string>
+    <string name="start_greet_evening">Labas vakaras</string>
+</resources>

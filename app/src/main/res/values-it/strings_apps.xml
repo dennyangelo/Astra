@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Add-widget catalogue: section headings -->
+    <string name="apps_category_driving">Guida</string>
+    <string name="apps_category_navigation">Navigazione</string>
+    <string name="apps_category_vehicle">Veicolo</string>
+    <string name="apps_category_info">Info e comunicazioni</string>
+    <string name="apps_category_apps">Media</string>
+
+    <!-- Add-widget catalogue: built-in tiles (name, then one-line description) -->
+    <string name="apps_kind_navmap">Mappa</string>
+    <string name="apps_kind_navmap_blurb">Mappa 3D gratuita con ricerca e percorsi</string>
+    <string name="apps_kind_navigation">Percorso</string>
+    <string name="apps_kind_navigation_blurb">Prossima svolta da Google Maps / Waze</string>
+    <string name="apps_kind_pip_anchor">Finestra Maps</string>
+    <string name="apps_kind_pip_anchor_blurb">Aggancia qui la finestra mobile di Maps</string>
+    <string name="apps_kind_media">Lettore musicale</string>
+    <string name="apps_kind_media_blurb">In riproduzione, con comandi</string>
+    <string name="apps_kind_telemetry">Strumenti motore</string>
+    <string name="apps_kind_telemetry_blurb">Velocità, giri, refrigerante, carico, batteria</string>
+    <string name="apps_kind_obd_dtc">Problemi dell\'auto</string>
+    <string name="apps_kind_obd_dtc_blurb">Gli avvisi dell\'auto e i codici di guasto del motore, spiegati</string>
+    <string name="apps_kind_obd_all">Tutti i dati dell\'auto</string>
+    <string name="apps_kind_obd_all_blurb">Tutti i valori OBD in tempo reale</string>
+    <string name="apps_kind_range">Carburante e autonomia</string>
+    <string name="apps_kind_range_blurb">Livello serbatoio e km residui</string>
+    <string name="apps_kind_doors">Porte</string>
+    <string name="apps_kind_doors_blurb">Stato di porte e bagagliaio dall\'auto</string>
+    <string name="apps_kind_can_mon">Monitor CAN</string>
+    <string name="apps_kind_can_mon_blurb">Frame CAN grezzi, per trovare i segnali</string>
+    <string name="apps_kind_speed_hud">Velocità</string>
+    <string name="apps_kind_speed_hud_blurb">Velocità digitale grande da OBD o GPS</string>
+    <string name="apps_kind_compass">Bussola</string>
+    <string name="apps_kind_compass_blurb">Direzione, altitudine e velocità GPS</string>
+    <string name="apps_kind_trip">Computer di bordo</string>
+    <string name="apps_kind_trip_blurb">Questo viaggio e dall\'ultimo rifornimento, con carburante e costo</string>
+    <string name="apps_kind_gforce">Forza G</string>
+    <string name="apps_kind_gforce_blurb">g in curva e in frenata</string>
+    <string name="apps_kind_parking">Parcheggio</string>
+    <string name="apps_kind_parking_blurb">Salva dove hai parcheggiato e torna a piedi</string>
+    <string name="apps_kind_clock">Orologio</string>
+    <string name="apps_kind_clock_blurb">Ora e data, in grande</string>
+    <string name="apps_kind_weather">Meteo</string>
+    <string name="apps_kind_weather_blurb">Condizioni all\'auto, senza account</string>
+    <string name="apps_kind_calendar">Agenda</string>
+    <string name="apps_kind_calendar_blurb">I tuoi prossimi eventi</string>
+    <string name="apps_kind_quick_dial">Chiamata rapida</string>
+    <string name="apps_kind_quick_dial_blurb">Contatti preferiti, chiama con un tocco</string>
+    <string name="apps_kind_notifications">Notifiche</string>
+    <string name="apps_kind_notifications_blurb">Messaggi e avvisi delle tue app</string>
+    <string name="apps_kind_audio">Audio</string>
+    <string name="apps_kind_audio_blurb">Volume, muto, audio e impostazioni Bluetooth</string>
+
+    <!-- Add-widget catalogue: dialog -->
+    <string name="apps_pick_launch_bar">Barra delle app</string>
+    <string name="apps_pick_launch_bar_blurb">Le tue app preferite in fila</string>
+    <string name="apps_pick_system_widget">Widget di sistema…</string>
+    <string name="apps_pick_system_widget_blurb">Qualsiasi widget installato</string>
+    <string name="apps_cancel">Annulla</string>
+    <string name="apps_save">Salva</string>
+
+    <!-- Launch bar tile and its editor -->
+    <string name="apps_launch_bar_empty">Barra delle app: tocca la matita per aggiungerne</string>
+    <string name="apps_launch_bar_edit">Modifica barra delle app</string>
+    <string name="apps_launch_bar_editor_title">App della barra</string>
+    <string name="apps_launch_bar_editor_empty">Ancora nessuna app. Aggiungi quelle che usi di più.</string>
+    <string name="apps_move_left">Sposta a sinistra</string>
+    <string name="apps_move_right">Sposta a destra</string>
+    <string name="apps_remove">Rimuovi</string>
+    <string name="apps_add_app">Aggiungi app</string>
+    <plurals name="apps_launch_bar_full">
+        <item quantity="one">Barra piena (%1$d app)</item>
+        <item quantity="many">Barra piena (%1$d app)</item>
+        <item quantity="other">Barra piena (%1$d app)</item>
+    </plurals>
+    <string name="apps_launch_bar_add_title">Aggiungi alla barra</string>
+
+    <!-- App picker and all-apps drawer -->
+    <string name="apps_choose_app">Scegli un\'app</string>
+    <string name="apps_all_apps">Tutte le app</string>
+    <string name="apps_close_drawer">Chiudi elenco app</string>
+    <string name="apps_no_apps_found">Nessuna app trovata</string>
+
+    <!-- Docked app window tile (%1$s is the app name; the tile title is ALL CAPS) -->
+    <string name="apps_window_title">FINESTRA %1$s</string>
+    <string name="apps_window_maps_docked_beside">Maps è agganciato accanto al cruscotto.</string>
+    <string name="apps_window_docked">Agganciato: %1$s (%2$s)</string>
+    <string name="apps_window_tap_to_raise">Finestra nascosta? Tocca qui per riportarla in primo piano.</string>
+    <string name="apps_window_gave_up">Il sistema tiene %1$s dov\'è</string>
+    <string name="apps_window_moving">Spostamento di %1$s qui…</string>
+    <string name="apps_window_opening">Apertura di %1$s qui…</string>
+    <string name="apps_window_maps_hint">Google Maps si aggancia qui.\nAprilo qui sotto, oppure avvia la navigazione e premi Home.</string>
+    <string name="apps_window_app_hint">%1$s si apre qui, in una finestra grande come questo riquadro.</string>
+    <string name="apps_window_open">Apri %1$s qui</string>
+    <string name="apps_window_open_full">Apri %1$s completo qui</string>
+    <string name="apps_window_error_gave_up">Impossibile tenere l\'app aperta in finestra</string>
+    <string name="apps_window_error_no_shell">Nessun root (Magisk) e il socket ADB sulla porta %1$d non è in ascolto</string>
+
+    <!-- Docked app window tile: diagnostics (%1$s / %2$s are pixel rectangles or system output) -->
+    <string name="apps_window_diag_position">Finestra %1$s → obiettivo %2$s</string>
+    <string name="apps_window_diag_last">Ultimo: %1$s</string>
+    <string name="apps_window_diag_seen">Finestre: %1$s</string>
+
+    <!-- Floating split-screen swap button (accessibility label) -->
+    <string name="apps_swap_split_panes">Scambia le app dello schermo diviso</string>
+    <!-- The add sheet (AddSheet.kt): widgets, apps and windows in one place -->
+    <string name="apps_add_title">Aggiungi a %1$s</string>
+    <string name="apps_tab_widgets">Widget</string>
+    <string name="apps_tab_apps">App</string>
+    <string name="apps_search">Cerca</string>
+    <string name="apps_category_all">Tutti</string>
+    <string name="apps_embed_app_starting">Apertura di %1$s</string>
+    <string name="apps_embed_app_missing">%1$s non è installata</string>
+    <string name="apps_embed_app_blocked">%1$s non funziona in un riquadro su questa unità. Aggiungilo come finestra.</string>
+    <string name="apps_embed_under_dashboard">Già sotto il cruscotto</string>
+    <string name="apps_pair_pick_first">Tocca l\'app per il lato sinistro.</string>
+    <string name="apps_pair_pick_second">%1$s a sinistra. Ora tocca l\'app per il lato destro.</string>
+    <string name="apps_pair_change">Cambia</string>
+    <string name="apps_kind_maps_inside">Google Maps integrato</string>
+    <string name="apps_kind_maps_inside_blurb">La vera app Google Maps, in questo riquadro</string>
+    <string name="apps_kind_dash_bar">Barra dei cruscotti</string>
+    <string name="apps_kind_dash_bar_blurb">I tuoi pannelli e app, un tocco ciascuno, su questo pannello</string>
+    <string name="apps_most_used">Le più usate</string>
+    <string name="apps_kind_screen_light">Luminosità schermo Pi</string>
+    <string name="apps_kind_screen_light_blurb">La retroilluminazione del secondo schermo, di giorno e di notte</string>
+    <string name="apps_kind_radios">Wi-Fi e Bluetooth</string>
+    <string name="apps_kind_radios_blurb">Accendi e spegni Wi-Fi e Bluetooth dell\'autoradio</string>
+    <string name="apps_radio_wifi">Wi-Fi</string>
+    <string name="apps_radio_bluetooth">Bluetooth</string>
+    <string name="apps_radio_on">Attivo</string>
+    <string name="apps_radio_off">Spento</string>
+    <string name="apps_radio_switching">In corso</string>
+
+    <string name="apps_needs_obd">Serve l\'adattatore OBD</string>
+    <string name="apps_needs_phone">Serve il telefono</string>
+    <string name="apps_needs_internet">Serve Internet</string>
+    <string name="apps_needs_root">Serve il root</string>
+    <string name="apps_needs_carbox">Serve la centralina dell\'auto</string>
+    <string name="apps_on_dashboard">Già su un cruscotto</string>
+    <string name="apps_as_icon">Icona</string>
+    <string name="apps_as_icon_detail">Apre l\'app</string>
+    <string name="apps_in_tile">In un riquadro</string>
+    <string name="apps_in_tile_inside">Funziona dentro il riquadro, su questo pannello</string>
+    <string name="apps_in_tile_window">Resta aperta in una finestra grande quanto il riquadro</string>
+    <string name="apps_side_by_side">Fianco a fianco</string>
+    <string name="apps_side_by_side_detail">Due app insieme, a schermo diviso</string>
+    <string name="apps_icon_size">Dimensione icone</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Astra background ring -->
+    <path
+        android:pathData="M54,23 A31,31 0 1,1 53.99,23 Z"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FF26262E"
+        android:fillColor="#FF020203" />
+    <!-- Sharp Astra 'A' chevron in true #FF0000 red -->
+    <path
+        android:pathData="M54,30 L74,73 L64.5,73 L54,48 L43.5,73 L34,73 Z"
+        android:fillColor="#FFFF0000" />
+    <!-- Precision white crossbar -->
+    <path
+        android:pathData="M43,60 L65,60 L62,65.5 L46,65.5 Z"
+        android:fillColor="#FFFFFFFF" />
+</vector>

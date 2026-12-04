@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings, Look: the look in use, its Home, the looks by family (LookPage.kt) -->
+    <string name="look_family_new">New</string>
+    <string name="look_family_scenes">Scenes</string>
+    <string name="look_family_dials">Dials</string>
+    <string name="look_family_calm">Calm</string>
+    <string name="look_family_colours">Colours only</string>
+    <string name="look_arrange_home">Arrange Home like the look</string>
+    <string name="look_arrange_home_detail">A look with its own Home puts its widgets on Home, with Undo</string>
+    <string name="look_home_own">Comes with its own Home</string>
+    <string name="look_home_own_off">Has its own Home. Arrange Home is off.</string>
+    <string name="look_home_keeps">Home stays as it is</string>
+    <!-- Settings, Look: the font of every text (LookPage.kt, DashFont) -->
+    <string name="look_font_title">Font</string>
+    <string name="look_font_own">Look\'s own</string>
+    <string name="look_font_sans">Sans</string>
+    <string name="look_font_condensed">Condensed</string>
+    <string name="look_font_serif">Serif</string>
+    <string name="look_font_mono">Mono</string>
+    <string name="look_font_casual">Casual</string>
+    <string name="look_font_light">Light</string>
+    <string name="start_anim_title">Start-up animation</string>
+    <string name="start_anim_detail">Plays while the dashboard and its apps start. Choose one to see it.</string>
+    <string name="start_anim_still">Still picture</string>
+    <string name="start_anim_welcome">Welcome lights</string>
+    <string name="start_anim_assemble">Assemble</string>
+    <string name="start_anim_ignition">Ignition</string>
+    <string name="start_anim_road">Night road</string>
+    <string name="start_anim_blueprint">Blueprint</string>
+    <string name="start_anim_aurora">Aurora</string>
+    <string name="start_greet_morning">Good morning</string>
+    <string name="start_greet_afternoon">Good afternoon</string>
+    <string name="start_greet_evening">Good evening</string>
+</resources>

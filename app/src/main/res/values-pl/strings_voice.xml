@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What the car says by itself: Settings -> Alerts -> Voice (HandsFreeSettings.kt) -->
+    <string name="voice_section">Co mówi auto</string>
+    <string name="voice_warnings">Alerty i porady głosowe</string>
+    <string name="voice_warnings_detail">Silnik, akumulator, filtr cząstek, przerwy, paliwo, nagrzane radio</string>
+    <string name="voice_messages">Wiadomości</string>
+    <string name="voice_messages_detail">Pokazuje i mówi, od kogo jest wiadomość.</string>
+    <string name="voice_faults">Nowe kody błędów</string>
+    <string name="voice_faults_detail">Nazwane, gdy skan je znajdzie, raz</string>
+    <string name="voice_limit_detail">Mówi, gdy jedziesz dalej powyżej limitu, raz na limit</string>
+    <string name="voice_weather">Ostrzeżenia pogodowe</string>
+    <string name="voice_weather_detail">Pomarańczowe i czerwone ostrzeżenia tam, gdzie jesteś i dokąd jedziesz</string>
+    <string name="voice_lpg">Mało LPG</string>
+    <string name="voice_lpg_detail">Mówi, gdy drugi zbiornik się kończy</string>
+    <string name="voice_menu_quiet">Cisza</string>
+    <string name="voice_menu_back">Głos znów włączony</string>
+    <string name="voice_where">To, co auto mówi samo, włącza się w Ustawieniach, Alerty.</string>
+
+    <!-- Spoken -->
+    <string name="voice_say_message">Wiadomość od: %1$s</string>
+    <string name="voice_no_message">Brak wiadomości.</string>
+    <string name="voice_status_range">Paliwa zostało na około %1$d kilometrów.</string>
+    <string name="voice_status_no_faults">Brak kodów błędów.</string>
+    <string name="voice_status_nothing">Nic do zgłoszenia.</string>
+    <string name="voice_quiet_on">Cisza do następnego uruchomienia. Pilne alerty nadal będą mówione.</string>
+    <string name="voice_quiet_off">Głos znów włączony.</string>
+    <string name="voice_no_position">Pozycja nie jest jeszcze znana.</string>
+    <string name="voice_no_fuel_prices">Brak cen paliwa w okolicy.</string>
+    <plurals name="voice_fuel_station">
+        <item quantity="one">Najtańsza stacja w pobliżu to %1$s, %2$d kilometr stąd.</item>
+        <item quantity="few">Najtańsza stacja w pobliżu to %1$s, %2$d kilometry stąd.</item>
+        <item quantity="many">Najtańsza stacja w pobliżu to %1$s, %2$d kilometrów stąd.</item>
+        <item quantity="other">Najtańsza stacja w pobliżu to %1$s, %2$d kilometra stąd.</item>
+    </plurals>
+    <string name="voice_guidance_stopped">Nawigacja zakończona.</string>
+    <string name="voice_guidance_none">Nawigacja nie jest uruchomiona.</string>
+</resources>

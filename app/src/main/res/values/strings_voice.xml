@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What the car says by itself: Settings -> Alerts -> What the car says (HandsFreeSettings.kt, SpokenEvents.kt) -->
+    <string name="voice_section">What the car says</string>
+    <string name="voice_warnings">Spoken alerts and tips</string>
+    <string name="voice_warnings_detail">Engine, battery, particle filter, breaks, fuel, head unit heat</string>
+    <string name="voice_messages">Messages</string>
+    <string name="voice_messages_detail">Shows and says who a message is from.</string>
+    <string name="voice_faults">New fault codes</string>
+    <string name="voice_faults_detail">Said by name as the scan finds them, once</string>
+    <string name="voice_limit_detail">Says when you stay over the limit, once per limit</string>
+    <string name="voice_weather">Weather warnings</string>
+    <string name="voice_weather_detail">Orange and red warnings where you are and where you are going</string>
+    <string name="voice_lpg">Low LPG</string>
+    <string name="voice_lpg_detail">Says when the second tank runs low</string>
+    <string name="voice_menu_quiet">Quiet</string>
+    <string name="voice_menu_back">Voice back on</string>
+    <string name="voice_where">What the car says by itself is switched in Settings, Alerts.</string>
+
+    <!-- Spoken -->
+    <string name="voice_say_message">Message from %1$s</string>
+    <string name="voice_no_message">No message.</string>
+    <string name="voice_status_range">About %1$d kilometres of fuel left.</string>
+    <string name="voice_status_no_faults">No fault code.</string>
+    <string name="voice_status_nothing">Nothing to report.</string>
+    <string name="voice_quiet_on">Quiet until the next start. Urgent alerts are still spoken.</string>
+    <string name="voice_quiet_off">Voice back on.</string>
+    <string name="voice_no_position">The position is not known yet.</string>
+    <string name="voice_no_fuel_prices">No fuel prices around here.</string>
+    <plurals name="voice_fuel_station">
+        <item quantity="one">The cheapest station nearby is %1$s, %2$d kilometre away.</item>
+        <item quantity="other">The cheapest station nearby is %1$s, %2$d kilometres away.</item>
+    </plurals>
+    <string name="voice_guidance_stopped">Navigation stopped.</string>
+    <string name="voice_guidance_none">No navigation to stop.</string>
+</resources>

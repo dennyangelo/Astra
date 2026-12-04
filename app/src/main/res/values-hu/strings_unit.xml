@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The head unit firmware family and what it lets Astra do (UnitPlatform, Settings, System, Head unit). -->
+<resources>
+    <string name="unit_fyt_keys_note">Shell kell hozzá. Egyes fejegységek megtartják a hangerőt és a némítást, és csak a hanggombot adják át</string>
+    <string name="unit_mtc_whitelist_title">Astra ébren tartása</string>
+    <string name="unit_mtc_whitelist_detail">Vegye fel a Astrat a fejegység alvási engedélylistájára (a BootControl alkalmazásába vagy a módosított ROM beállításaiba). Különben a firmware leállítja a gyújtás levételekor.</string>
+    <string name="unit_reglink_duraspeed_title">DuraSpeed kikapcsolása</string>
+    <string name="unit_reglink_duraspeed_detail">A MediaTek háttértakarékos leállítja a Astrat a gyújtás levételekor. A Astra minden indításkor maga kapcsolja ki, amint írhatja a biztonságos beállításokat.</string>
+    <string name="unit_reglink_quickboot_title">Quick Boot kikapcsolása</string>
+    <string name="unit_reglink_quickboot_detail">A fejegység gyári beállításaiban. Ekkor rendesen indul, ahelyett hogy a gyors alvás előtt leállítaná az alkalmazásokat.</string>
+    <string name="unit_reglink_whitelist_title">Astra engedélylistára vétele</string>
+    <string name="unit_reglink_whitelist_detail">A firmware három listát vezet az indulni, háttérben futni és az alvást túlélni engedett alkalmazásokról. A Astra roottal felveszi magát rájuk.</string>
+</resources>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Astra J 3D Gordel Modal</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #ffffff;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .backdrop.open {
+        opacity: 1;
+      }
+      .card {
+        position: relative;
+        width: 430px;
+        height: 470px;
+        border-radius: 26px;
+        background: #020203;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        box-shadow:
+          0 28px 70px rgba(0, 0, 0, 0.92),
+          inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transform: scale(0.84) translateY(14px);
+        opacity: 0;
+        transition:
+          transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform, opacity;
+      }
+      .backdrop.open .card {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+      #canvas-wrap {
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 0;
+        position: relative;
+      }
+      .footer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 12px;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .footer.hidden {
+        display: none;
+      }
+      .pill {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        padding: 3.5px 8.5px;
+        border-radius: 999px;
+        background: rgba(6, 6, 9, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.36);
+        transition: all 0.2s ease;
+      }
+      .pill.active {
+        background: rgba(255, 0, 0, 0.24);
+        border-color: #ff0000;
+        color: #ffffff;
+        box-shadow: 0 0 10px rgba(255, 0, 0, 0.38);
+      }
+      #gear-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(8, 8, 12, 0.62);
+        color: rgba(255, 255, 255, 0.48);
+        font-size: 13px;
+        line-height: 26px;
+        text-align: center;
+        cursor: pointer;
+        z-index: 6;
+      }
+      #gear-btn.open {
+        border-color: #ff0000;
+        color: #ffffff;
+        background: rgba(255, 0, 0, 0.26);
+      }
+      #style-panel {
+        position: absolute;
+        top: 44px;
+        right: 10px;
+        width: 248px;
+        padding: 12px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(12, 12, 16, 0.96) 0%, rgba(5, 5, 8, 0.98) 100%);
+        border: 1px solid rgba(255, 0, 0, 0.42);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.9);
+        display: none;
+        flex-direction: column;
+        gap: 11px;
+        z-index: 5;
+      }
+      #style-panel.visible {
+        display: flex;
+      }
+      .panel-title {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #ffffff;
+        padding-bottom: 6px;
+        border-bottom: 1px solid rgba(255, 0, 0, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .panel-badge {
+        font-size: 9px;
+        font-weight: 600;
+        color: #ff3b3b;
+      }
+      .sec-lbl {
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 5px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .swatch {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.22);
+        cursor: pointer;
+      }
+      .swatch.active {
+        border-color: #ff0000;
+        box-shadow: 0 0 9px rgba(255, 0, 0, 0.75);
+        transform: scale(1.1);
+      }
+      .chip {
+        font-size: 10px;
+        font-weight: 600;
+        padding: 4px 8.5px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #cbd5e1;
+        cursor: pointer;
+      }
+      .chip.active {
+        background: rgba(255, 0, 0, 0.24);
+        border-color: #ff0000;
+        color: #ffffff;
+      }
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .toggle-lbl {
+        font-size: 11px;
+        font-weight: 500;
+        color: #e2e8f0;
+      }
+      .switch {
+        position: relative;
+        width: 36px;
+        height: 20px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        cursor: pointer;
+      }
+      .switch::after {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #94a3b8;
+        transition: transform 0.18s ease, background 0.18s ease;
+      }
+      .switch.on {
+        background: rgba(255, 0, 0, 0.32);
+        border-color: #ff0000;
+      }
+      .switch.on::after {
+        transform: translateX(16px);
+        background: #ff2a2a;
+        box-shadow: 0 0 8px #ff0000;
+      }
+    #gear-btn, #style-panel { display: none !important; }
+</style>
+  </head>
+  <body>
+    <div id="backdrop" class="backdrop open">
+      <div class="card">
+        <div id="canvas-wrap"></div>
+        <div id="seat-pills" class="footer"></div>
+        <button id="gear-btn" type="button" aria-label="Instellingen">⚙</button>
+        <div id="style-panel">
+          <div class="panel-title">
+            <span>3D Gordels</span>
+            <span class="panel-badge">ASTRA J</span>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-lbl">Stoel-pills onderaan</span>
+            <button id="toggle-pills" type="button" class="switch on"></button>
+          </div>
+          <div>
+            <div class="sec-lbl">Autokleur</div>
+            <div id="car-swatches" class="row"></div>
+          </div>
+          <div>
+            <div class="sec-lbl">Gordelgloed</div>
+            <div id="glow-swatches" class="row"></div>
+          </div>
+          <div>
+            <div class="sec-lbl">Kenteken</div>
+            <div id="plate-chips" class="row"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./seatbelt.js"></script>
+  </body>
+</html>

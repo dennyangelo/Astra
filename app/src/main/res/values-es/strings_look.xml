@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_family_new">Nuevos</string>
+    <string name="look_family_scenes">Escenas</string>
+    <string name="look_family_dials">Relojes</string>
+    <string name="look_family_calm">Tranquilos</string>
+    <string name="look_family_colours">Solo colores</string>
+    <string name="look_arrange_home">Disponer Inicio como el tema</string>
+    <string name="look_arrange_home_detail">Un tema con su propio Inicio pone sus widgets en Inicio, con Deshacer</string>
+    <string name="look_home_own">Trae su propio Inicio</string>
+    <string name="look_home_own_off">Tiene su propio Inicio. Disponer está desactivado.</string>
+    <string name="look_home_keeps">Inicio se queda como está</string>
+    <string name="look_font_title">Fuente</string>
+    <string name="look_font_own">La del tema</string>
+    <string name="look_font_sans">Sans</string>
+    <string name="look_font_condensed">Condensada</string>
+    <string name="look_font_serif">Serif</string>
+    <string name="look_font_mono">Mono</string>
+    <string name="look_font_casual">Informal</string>
+    <string name="look_font_light">Fina</string>
+    <string name="start_anim_title">Animación de inicio</string>
+    <string name="start_anim_detail">Se reproduce mientras arrancan el panel y sus apps. Elige una para verla.</string>
+    <string name="start_anim_still">Imagen fija</string>
+    <string name="start_anim_welcome">Luces de bienvenida</string>
+    <string name="start_anim_assemble">Montaje</string>
+    <string name="start_anim_ignition">Encendido</string>
+    <string name="start_anim_road">Carretera nocturna</string>
+    <string name="start_anim_blueprint">Plano</string>
+    <string name="start_anim_aurora">Aurora</string>
+    <string name="start_greet_morning">Buenos días</string>
+    <string name="start_greet_afternoon">Buenas tardes</string>
+    <string name="start_greet_evening">Buenas noches</string>
+</resources>

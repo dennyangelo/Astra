@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AI mechanic settings: the start-up briefing switch -->
+    <string name="briefing_setting">Podsumowanie przy starcie</string>
+    <string name="briefing_setting_detail">Przy starcie: mało paliwa, lód, usterki silnika i najbliższe spotkanie</string>
+
+    <!-- Spoken when the car starts, in the mechanic's language -->
+    <string name="briefing_ice">Uwaga na gołoledź.</string>
+    <string name="briefing_fuel_low">Mało paliwa: około %1$d kilometrów, warto zatankować.</string>
+    <plurals name="briefing_faults">
+        <item quantity="one">%1$d usterka silnika zapisana: %2$s. Spójrz na kafelek Kody błędów na postoju.</item>
+        <item quantity="few">%1$d usterki silnika zapisane: %2$s. Spójrz na kafelek Kody błędów na postoju.</item>
+        <item quantity="many">%1$d usterek silnika zapisanych: %2$s. Spójrz na kafelek Kody błędów na postoju.</item>
+        <item quantity="other">%1$d usterek silnika zapisanych: %2$s. Spójrz na kafelek Kody błędów na postoju.</item>
+    </plurals>
+    <plurals name="briefing_faults_untitled">
+        <item quantity="one">%1$d usterka silnika zapisana. Spójrz na kafelek Kody błędów na postoju.</item>
+        <item quantity="few">%1$d usterki silnika zapisane. Spójrz na kafelek Kody błędów na postoju.</item>
+        <item quantity="many">%1$d usterek silnika zapisanych. Spójrz na kafelek Kody błędów na postoju.</item>
+        <item quantity="other">%1$d usterek silnika zapisanych. Spójrz na kafelek Kody błędów na postoju.</item>
+    </plurals>
+    <string name="briefing_event">Następne spotkanie: %1$s o %2$s.</string>
+</resources>

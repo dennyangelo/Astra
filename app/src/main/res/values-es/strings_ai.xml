@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings dialog (also the menu item) -->
+    <string name="ai_title">Mecánico IA</string>
+    <string name="ai_explanation">Un código de avería nuevo lo explica Gemini y se lee en voz alta. Se envían a Google los códigos, las lecturas del motor, el modelo y tu voz cuando haces una pregunta en voz alta.</string>
+    <string name="ai_key">Clave API de Gemini</string>
+    <string name="ai_key_hint">Gratis en aistudio.google.com → Get API key</string>
+    <string name="ai_language">Idioma de las respuestas</string>
+    <string name="ai_language_auto">Como la app</string>
+    <string name="ai_language_detail">Para las respuestas escritas de Gemini</string>
+    <string name="ai_test">Probar</string>
+    <string name="ai_done">Listo</string>
+
+    <!-- Settings dialog: test results -->
+    <string name="ai_test_ok">Gemini funciona: %1$s</string>
+    <string name="ai_test_failed">No ha funcionado: %1$s</string>
+    <string name="ai_test_waiting">Contactando con Google… %1$d s</string>
+    <string name="ai_no_voice">No hay voz en %1$s en este equipo: añade una en Ajustes de Android → Síntesis de voz.</string>
+
+    <!-- Spoken by the car, in the mechanic's language (resolved with the AI language, not the screen's) -->
+    <string name="ai_say_ready">El mecánico IA está listo.</string>
+    <plurals name="ai_say_new_codes">
+        <item quantity="one">%1$d avería nueva en el motor: %2$s. Mira la tarjeta Códigos de avería cuando estés parado.</item>
+        <item quantity="many">%1$d averías nuevas en el motor: %2$s. Mira la tarjeta Códigos de avería cuando estés parado.</item>
+        <item quantity="other">%1$d averías nuevas en el motor: %2$s. Mira la tarjeta Códigos de avería cuando estés parado.</item>
+    </plurals>
+    <plurals name="ai_say_new_codes_untitled">
+        <item quantity="one">%1$d avería nueva en el motor. Mira la tarjeta Códigos de avería cuando estés parado.</item>
+        <item quantity="many">%1$d averías nuevas en el motor. Mira la tarjeta Códigos de avería cuando estés parado.</item>
+        <item quantity="other">%1$d averías nuevas en el motor. Mira la tarjeta Códigos de avería cuando estés parado.</item>
+    </plurals>
+    <string name="ai_say_overheat">Atención, el motor se está sobrecalentando: %1$d grados. Detente cuando sea seguro y apaga el motor.</string>
+    <string name="ai_say_not_charging">La batería no carga: %1$s voltios con el motor en marcha. Ve a un taller y apaga lo que no necesites.</string>
+    <string name="ai_say_weak_battery">La batería está débil: %1$s voltios con el motor apagado. Hazla revisar pronto.</string>
+
+    <!-- Fault codes tile: labels around the AI advice (in the mechanic's language, like the advice) -->
+    <string name="ai_verdict_ok">Sin señales de urgencia</string>
+    <string name="ai_verdict_soon">Revísalo pronto</string>
+    <string name="ai_verdict_stop">Detén el coche</string>
+    <string name="ai_rules_stop">Esta avería puede dañar el motor: detente en cuanto sea seguro y hazla revisar antes de seguir.</string>
+    <string name="ai_rules_soon">Esta avería necesita un taller en pocos días: conduce con suavidad hasta entonces.</string>
+    <string name="ai_rules_raised">Las reglas de seguridad integradas la consideran más grave que la IA.</string>
+    <string name="ai_disclaimer">Consejo de IA (%1$s): puede equivocarse. Confírmalo con un taller antes de cualquier reparación.</string>
+    <string name="ai_details_parked">Los detalles se leen con el coche parado. Puedes seguir haciendo tu pregunta en voz alta.</string>
+    <string name="ai_check_first">Revisa primero: %1$s</string>
+    <string name="ai_details">Detalles</string>
+    <string name="ai_close">Cerrar</string>
+    <string name="ai_detail_overview">Resumen</string>
+    <string name="ai_detail_meaning">Qué significa</string>
+    <string name="ai_detail_symptoms">Qué puedes notar</string>
+    <string name="ai_detail_causes">Causas probables</string>
+    <string name="ai_detail_check_first">Revisa primero</string>
+    <string name="ai_detail_checks">Paso a paso</string>
+    <string name="ai_detail_repair">Reparación habitual</string>
+    <string name="ai_detail_cost">Coste estimado</string>
+    <string name="ai_detail_diy">¿Lo puedes hacer tú?</string>
+    <string name="ai_detail_driving">¿Se puede seguir conduciendo?</string>
+    <string name="ai_ask">Hacer una pregunta</string>
+    <string name="ai_ask_send">Enviar</string>
+    <string name="ai_ask_listening">Te escucho… haz tu pregunta; se envía sola cuando termines.</string>
+    <string name="ai_ask_thinking">El mecánico está pensando…</string>
+    <string name="ai_ask_you_asked">Has preguntado: %1$s</string>
+    <string name="ai_ask_nothing_heard">No he oído ninguna pregunta. Toca y vuelve a preguntar.</string>
+    <string name="ai_ask_mic_denied">Permite el micrófono para preguntar por voz.</string>
+    <string name="ai_ask_mic_error">El micrófono no pudo arrancar.</string>
+    <string name="ai_ask_failed">Sin respuesta: %1$s</string>
+    <string name="ai_ask_replay">Volver a escuchar</string>
+
+    <!-- Fault codes tile: status -->
+    <string name="ai_no_codes">Sin códigos de avería</string>
+    <string name="ai_cleared">Borrados</string>
+    <string name="ai_scan_failed">Error al leer</string>
+    <string name="ai_clear_failed">Error al borrar</string>
+    <string name="ai_thinking">Consultando al mecánico IA…</string>
+    <string name="ai_retry">Reintentar</string>
+    <string name="ai_note_no_key">Añade una clave gratuita de Gemini en Ajustes → Coche → Mecánico IA para recibir consejos claros.</string>
+    <string name="ai_note_unavailable">IA no disponible: %1$s</string>
+
+    <!-- Why asking Gemini failed (follows "AI unavailable: " / "Didn't work: ") -->
+    <string name="ai_error_quota">la cuota gratuita de hoy se ha agotado</string>
+    <string name="ai_error_key_refused">la clave ha sido rechazada</string>
+    <string name="ai_error_gemini">error de Gemini %1$d</string>
+    <string name="ai_error_empty">Gemini ha dado una respuesta vacía</string>
+    <string name="ai_error_unreadable">la respuesta de Gemini era ilegible</string>
+    <string name="ai_error_offline">sin conexión a internet</string>
+    <string name="ai_error_no_dns">sin internet: no se encuentra Google (revisa el wifi o el punto de acceso de la radio)</string>
+    <string name="ai_error_no_access">el wifi está conectado pero sin internet (puede pedir inicio de sesión o el móvil no tiene datos)</string>
+    <string name="ai_error_timeout">Google no respondió a tiempo: la conexión es demasiado lenta o no tiene internet</string>
+    <string name="ai_error_gemini_busy">la IA de Google está saturada en este momento; inténtalo de nuevo en unos minutos</string>
+    <string name="ai_error_tls">conexión segura rechazada: revisa la fecha y la hora de la radio</string>
+    <string name="ai_error_connect">no se puede conectar con Google</string>
+    <string name="ai_error_unknown">error desconocido</string>
+    <string name="ai_say_overcharging">La tensión de la batería es demasiado alta: %1$s voltios con el motor en marcha. El regulador de carga puede estar averiado: revísalo pronto.</string>
+    <!-- Asking the mechanic about the car as it is now (fault codes tile microphone, hands-free) -->
+    <string name="ai_ask_wheel_action">Preguntar al mecánico IA</string>
+    <!-- Spoken, in the mechanic's language -->
+    <string name="ai_ask_say_listening">Te escucho.</string>
+    <string name="ai_ask_say_nothing_heard">No he oído ninguna pregunta.</string>
+    <string name="ai_ask_say_no_key">El mecánico IA necesita una clave de Gemini. Añádela en los ajustes de Coche, en Mecánico IA.</string>
+    <string name="ai_ask_say_mic">El micrófono aún no está permitido. Toca una vez el micrófono del panel Códigos de avería para permitirlo.</string>
+    <string name="ai_gemini_live_missing">Gemini no está instalado en esta unidad.</string>
+    <string name="ai_gemini_live_end">Finalizar</string>
+    <string name="ai_gemini_live_show">Mostrar Gemini Live</string>
+    <string name="ai_live_connecting">Conectando</string>
+    <string name="ai_live_listening">Escuchando</string>
+    <string name="ai_live_thinking">Pensando</string>
+    <string name="ai_live_speaking">Hablando</string>
+    <string name="ai_live_failed">Gemini no responde. Comprueba la conexión.</string>
+    <string name="ai_live_own">Gemini que conoce el coche</string>
+    <string name="ai_live_own_detail">Usa tu clave de Gemini: lee el coche, el viaje y el panel, y actúa sobre ellos. Desactivado: la app Gemini de Google</string>
+
+    <!-- Settings dialog: other providers (AiClient) -->
+    <string name="ai_provider">Responde</string>
+    <string name="ai_provider_detail">Los códigos de avería, datos del coche, fotos y sensores van a este servicio. Las preguntas habladas y el asistente en vivo usan siempre la clave de Gemini.</string>
+    <string name="ai_claude_key">Clave API de Claude</string>
+    <string name="ai_claude_key_hint">En platform.claude.com → API keys</string>
+    <string name="ai_openai_url">Dirección del servidor</string>
+    <string name="ai_openai_model">Modelo</string>
+    <string name="ai_openai_model_hint">p. ej. gpt-4o-mini, mistral-small-latest, llama3.2</string>
+    <string name="ai_openai_key">Clave API (vacía para un servidor local)</string>
+    <string name="ai_test_ok_provider">%1$s funciona: %2$s</string>
+    <string name="ai_github_token">Token de GitHub para los avisos</string>
+    <string name="ai_github_token_detail">Si ningún PC recoge un aviso en 10 minutos, tus palabras van a GitHub como issue (nunca los registros). Un token detallado con Issues: escritura en Astra.</string>
+</resources>

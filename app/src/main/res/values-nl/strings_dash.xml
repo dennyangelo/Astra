@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common buttons and labels -->
+    <string name="dash_cancel">Annuleren</string>
+    <string name="dash_done">Klaar</string>
+    <string name="dash_close">Sluiten</string>
+    <string name="dash_add">Toevoegen</string>
+    <string name="dash_selected">Geselecteerd</string>
+    <string name="dash_dismiss">Sluiten</string>
+    <string name="dash_safe_mode">Veilige modus. Kaarten, 3D-auto en Android-widgets staan uit na twee mislukte starts.</string>
+    <string name="dash_got_it">Begrepen</string>
+
+    <!-- Top bar -->
+    <string name="dash_all_apps">Alle apps</string>
+    <string name="dash_screen_layout">Positie van Google Maps: %1$s</string>
+    <string name="dash_more">Meer</string>
+    <string name="dash_obd_connected">OBD verbonden</string>
+    <string name="dash_obd_connecting">OBD maakt verbinding</string>
+    <string name="dash_obd_error">OBD-fout, tik om opnieuw te verbinden</string>
+    <string name="dash_obd_off">OBD uit, tik om te verbinden</string>
+    <string name="dash_alert_battery">Accu %1$.1fV</string>
+    <string name="dash_alert_coolant">Koelvloeistof %1$d°C</string>
+
+    <!-- Top bar menu -->
+    <string name="dash_menu_edit_dashboards">Dashboards bewerken</string>
+    <string name="dash_menu_done_editing">Klaar met bewerken</string>
+    <string name="dash_menu_theme">Thema</string>
+
+    <!-- Edit bar (arranging a dashboard) -->
+    <string name="dash_arranging_dashboard">%1$s indelen</string>
+    <string name="dash_arranging_hint">Tik op een tegel voor de opties, houd vast om te verplaatsen, sleep de hoek om de grootte te wijzigen.</string>
+    <string name="dash_undo">Ongedaan maken</string>
+    <string name="dash_reset_page">Dashboard verwijderen…</string>
+
+    <!-- Update banner -->
+    <string name="dash_update_downloading">Update downloaden… %1$d %%</string>
+    <string name="dash_update_installing">Installatie starten…</string>
+    <string name="dash_menu_check_updates">Zoeken naar updates</string>
+    <string name="dash_update_checking">Zoeken naar updates…</string>
+    <string name="dash_update_up_to_date">Astra is up-to-date, v%1$s</string>
+    <string name="dash_update">Bijwerken</string>
+
+    <!-- Tiles while arranging -->
+    <string name="dash_resize_tile">Formaat wijzigen: %1$s</string>
+    <string name="dash_app_window">%1$s-venster</string>
+    <string name="dash_app_inside">%1$s ingebouwd</string>
+    <string name="dash_describe_split_pair">app-paar</string>
+    <string name="dash_describe_launch_bar">startbalk</string>
+    <string name="dash_describe_widget">widget</string>
+    <string name="dash_app_widget">App-widget</string>
+    <string name="dash_shown_while_arranging">Getoond tijdens indelen</string>
+    <string name="dash_map_needs_gpu">Kaart heeft een echte GPU nodig</string>
+    <string name="dash_not_on_emulator">Niet beschikbaar op de emulator</string>
+
+    <!-- Layout notices -->
+    <string name="dash_notice_title">Onvoldoende ruimte</string>
+    <string name="dash_notice_no_space">Dit dashboard heeft geen ruimte voor die tegel. Verwijder of verklein tegels, of gebruik een ander dashboard.</string>
+    <string name="dash_notice_no_room_to_move">Geen ruimte om de andere tegels opzij te schuiven. Maak eerst wat ruimte vrij.</string>
+    <string name="dash_notice_resize_overlap">Dit formaat overlapt een andere tegel. Maak eerst ruimte vrij.</string>
+    <string name="dash_notice_no_grid_spot">Geen vrije plek in het raster voor deze tegel. Maak ruimte vrij, of laat hem over de andere liggen.</string>
+    <string name="dash_full_title">Dit dashboard is vol</string>
+    <string name="dash_full_body">Verwijder een tegel of maak er een kleiner om er nog een toe te voegen.</string>
+
+    <!-- Add to dashboard -->
+
+    <!-- Split screen -->
+    <string name="dash_swap_split">Gesplitste apps links/rechts wisselen</string>
+    <string name="dash_split_with">Gesplitst scherm met…</string>
+    <string name="dash_enable_split_title">Gesplitst scherm inschakelen</string>
+    <string name="dash_enable_split_body">Astra gebruikt het gesplitste scherm van het systeem, dat van recente apps. Zet Astra eenmalig aan onder Instellingen, Toegankelijkheid.</string>
+    <string name="dash_open_settings">Instellingen openen</string>
+
+    <!-- System app install (root) -->
+    <string name="dash_system_app_title">Systeem-app</string>
+    <string name="dash_system_app_body">Installeert Astra als systeem-app: Android-widgets worden toegevoegd zonder elke keer toestemming. Vereist root of de interne ADB op poort %1$d, daarna opnieuw starten.</string>
+    <string name="dash_root_checking">Root controleren…</string>
+    <string name="dash_root_available">Root beschikbaar. Installeert als Magisk-module wanneer Magisk aanwezig is.</string>
+    <string name="dash_root_missing">Geen root. Probeert de interne ADB op poort %1$d.</string>
+    <string name="dash_install_system_app">Installeren als systeem-app</string>
+    <string name="dash_reboot_now">Nu herstarten</string>
+    <string name="dash_system_installed">Geïnstalleerd. Start opnieuw om af te ronden.</string>
+    <string name="dash_system_failed">Mislukt: %1$s</string>
+
+    <!-- System app-widget picker -->
+    <string name="dash_widget_unavailable">Widget ontbreekt. De app ervan is verwijderd of gewijzigd.</string>
+    <string name="dash_choose_widget">Kies een widget</string>
+    <string name="dash_no_widgets_found">Geen widgets gevonden.</string>
+
+    <!-- Theme picker -->
+    <string name="dash_theme_picker_title">Dashboardthema</string>
+    <string name="dash_appearance_auto">Auto</string>
+    <string name="dash_appearance_dark">Donker</string>
+    <string name="dash_appearance_light">Licht</string>
+    <string name="dash_appearance_auto_hint">Elk thema volgt de dag-/nachtmodus van de auto</string>
+    <string name="dash_appearance_dark_hint">Elk thema gebruikt zijn donkere versie</string>
+    <string name="dash_appearance_light_hint">Elk thema gebruikt zijn lichte versie</string>
+    <string name="dash_auto_by_car">Auto</string>
+    <string name="dash_auto_by_sun">Zon</string>
+    <string name="dash_auto_by_times">Vaste tijden</string>
+    <string name="dash_auto_sun_today">Licht van %1$s tot %2$s vandaag, waar de auto is</string>
+    <string name="dash_auto_sun_no_place">Licht van %1$s tot %2$s tot de auto een GPS-positie heeft</string>
+    <string name="dash_auto_sun_polar">De zon blijft hier de hele dag op of onder</string>
+    <string name="dash_auto_light_from">Licht vanaf</string>
+    <string name="dash_auto_light_from_detail">Wanneer de lichte versie begint</string>
+    <string name="dash_auto_dark_from">Donker vanaf</string>
+    <string name="dash_auto_dark_from_detail">Wanneer de donkere versie begint</string>
+    <string name="dash_auto_earlier">Eerder</string>
+    <string name="dash_auto_later">Later</string>
+
+    <!-- Theme names and descriptions (the enum names are what gets saved) -->
+    <string name="dash_theme_standard">Standaard</string>
+    <string name="dash_theme_standard_desc">Eenvoudige kaarten met zacht gloeiende meters</string>
+    <string name="dash_theme_original">Origineel</string>
+    <string name="dash_theme_original_desc">De eerste launcher-look: platte kaarten, twee wijzermeters</string>
+    <string name="dash_theme_aurora">Auroraglas</string>
+    <string name="dash_theme_aurora_desc">Glazen panelen, gloeiende meters, bediening met kleurverloop</string>
+    <string name="dash_theme_neon">Neon</string>
+    <string name="dash_theme_neon_desc">Futuristische cockpit in blauw en violet</string>
+    <string name="dash_theme_clean">Strak</string>
+    <string name="dash_theme_clean_desc">Minimaal, hoog contrast en goed leesbaar</string>
+    <string name="dash_theme_premium_glass">Premium glas</string>
+    <string name="dash_theme_premium_glass_desc">Rookglas \'s nachts, matglas overdag</string>
+    <string name="dash_theme_sporty">Sportief</string>
+    <string name="dash_theme_sporty_desc">Rode sportcockpit</string>
+    <string name="dash_theme_floating">Zwevend</string>
+    <string name="dash_theme_floating_desc">Geen tegelachtergrond: widgets en pictogrammen staan op de achtergrond</string>
+    <string name="dash_theme_open">Open</string>
+    <string name="dash_theme_open_desc">Elke widget opnieuw getekend zonder achtergrond en zonder rand, direct op de achtergrond</string>
+    <string name="dash_theme_heads_up">Head-up</string>
+    <string name="dash_theme_heads_up_desc">De kaart vult het scherm en elke widget ligt erop zonder paneel, als een display in de voorruit. Muziek wordt een plaat.</string>
+    <string name="dash_theme_orbit">Orbit</string>
+    <string name="dash_theme_orbit_desc">Alles rond: een draaiende plaat, ringmeters, bellen</string>
+    <string name="dash_theme_cockpit">Cockpit</string>
+    <string name="dash_theme_cockpit_desc">Analoge meters met chroomringen en tuimelschakelaars op gestikt leer</string>
+    <string name="dash_theme_horizon">Horizon</string>
+    <string name="dash_theme_horizon_desc">Geen widgets, alleen de lucht en de weg vooruit</string>
+    <string name="dash_theme_tape_deck">Cassettedeck</string>
+    <string name="dash_theme_tape_deck_desc">Synthwave-autoradio uit de jaren 80: cassette, neonraster, ledcijfers</string>
+
+    <!-- Screen layouts (the enum names are what gets saved) -->
+    <string name="dash_layout_grid">Alleen dashboards</string>
+    <string name="dash_layout_grid_desc">Veegbare dashboards vullen het scherm</string>
+    <string name="dash_layout_maps_left">Google Maps links</string>
+    <string name="dash_layout_maps_left_desc">Google Maps vast op de linkerhelft, dashboards vegen rechts</string>
+    <string name="dash_layout_maps_right">Google Maps rechts</string>
+    <string name="dash_layout_maps_right_desc">Google Maps vast op de rechterhelft, dashboards vegen links</string>
+    <string name="dash_layout_maps_top">Google Maps bovenaan</string>
+    <string name="dash_layout_maps_bottom">Google Maps onderaan</string>
+    <string name="dash_layout_button">Indeling</string>
+    <string name="dash_layout_another_app">Een andere app naast de dashboards…</string>
+    <string name="dash_layout_dock_dropped">Dit toestel opent Google Maps schermvullend, niet in een venster. Terug naar Alleen dashboards.</string>
+    <string name="dash_update_dot_hint">Er wacht een update in het menu</string>
+    <string name="dash_update_dot_menu">De stip op de menuknop is deze update</string>
+
+    <!-- The pages' places in the cross, and an empty page -->
+    <string name="dash_page_home">Start</string>
+    <string name="dash_page_left">Links van Start</string>
+    <string name="dash_page_right">Rechts van Start</string>
+    <string name="dash_page_above">Boven Start</string>
+    <string name="dash_page_above2">Twee boven Start</string>
+    <string name="dash_page_below">Onder Start</string>
+    <string name="dash_page_below2">Twee onder Start</string>
+    <string name="dash_empty_title">Hier staat nog niets</string>
+    <string name="dash_empty_body">Vul het vanuit een sjabloon, of voeg tegels een voor een toe.</string>
+    <string name="dash_effects_title">Leesbaarheid</string>
+    <string name="dash_effects_none">Sober, voor zonlicht</string>
+    <string name="dash_effects_reduced">Zacht</string>
+    <string name="dash_effects_full">Volle gloed</string>
+    <string name="dash_effects_none_hint">Dekkende kaarten, sobere cijfers, geen gloed: leesbaar in volle zon</string>
+    <string name="dash_effects_reduced_hint">Zachtere gloed, glas blijft</string>
+    <string name="dash_effects_full_hint">Elk thema met al zijn gloed en glas</string>
+    <string name="dash_motion_driving">Animaties tijdens het rijden</string>
+    <string name="dash_motion_driving_detail">De animaties van het uiterlijk lopen door als de auto rijdt; anders staan ze stil</string>
+    <string name="dash_bar_title">Onderste balk</string>
+    <string name="dash_bar_auto_hide">Balk automatisch verbergen</string>
+    <string name="dash_bar_auto_hide_detail">Schuift weg als hij niet wordt gebruikt, voor meer ruimte op de dashboards</string>
+    <string name="dash_bar_nav_keys">Terug en Recente apps</string>
+    <string name="dash_bar_nav_keys_detail">Twee extra knoppen aan de uiteinden van de balk, voor een scherm zonder die toetsen</string>
+    <string name="dash_bar_page_name">Naam van het dashboard</string>
+    <string name="dash_bar_page_name_detail">In de balk en bij het wisselen van dashboard</string>
+    <string name="dash_bar_hide_after">Verbergen na %1$d s</string>
+    <string name="dash_bar_hide_now">Meteen verbergen</string>
+    <string name="dash_bar_swipe_up_detail">Verborgen: veeg omhoog vanaf de onderrand om hem terug te halen</string>
+    <string name="dash_bar_swipe_up_hint">Veeg omhoog voor de balk</string>
+    <string name="dash_bar_show">Balk tonen</string>
+    <string name="dash_drive_lock_notice">Parkeer om wijzigingen te maken</string>
+    <string name="dash_theme_night">Nacht</string>
+    <string name="dash_theme_day">Dag</string>
+    <string name="dash_theme_mistral">Mistral</string>
+    <string name="dash_theme_mistral_desc">Het centrale display van de C4 Picasso: koudwitte cijfers op rookgrafiet, amberkleurige waarschuwingen</string>
+    <string name="dash_theme_zenith">Zénith</string>
+    <string name="dash_theme_zenith_desc">De lounge-cabine: parelgrijs, witte panelen, één diepblauw accent</string>
+    <string name="dash_theme_luxury">Luxe klassiek</string>
+    <string name="dash_theme_luxury_desc">Nachtblauw glas, champagnegouden lijntjes, dunne cijfers</string>
+    <string name="dash_theme_eco_leaf">Eco blad</string>
+    <string name="dash_theme_eco_leaf_desc">Mat saliegroen, mintkleurige metingen, rustig en licht</string>
+    <string name="dash_theme_cyber">Cyber sport</string>
+    <string name="dash_theme_cyber_desc">Carbonzwart, van rood naar magenta, een racedisplay in de balk</string>
+    <string name="dash_theme_nordic">Noords minimaal</string>
+    <string name="dash_theme_nordic_desc">Grafiet en ijsblauw, dunne lijnen, niets schreeuwerigs</string>
+    <string name="dash_theme_canvas">Canvas</string>
+    <string name="dash_theme_canvas_desc">De kaart vult het scherm, je rit op één regel. Standaard met zijbalk; te wijzigen bij Weergave.</string>
+    <!-- Updates without a strip (⋮ dot, Settings row, ready prompt); edit-mode confirms; tile options; theme gallery -->
+    <string name="dash_update_to">Bijwerken naar %1$s</string>
+    <string name="dash_update_available_detail">Nieuwer dan v%1$s. Installeren herstart Astra.</string>
+    <string name="dash_update_ready_detail">Gedownload en klaar om te installeren</string>
+    <string name="dash_update_ready_title">Update klaar</string>
+    <string name="dash_update_ready_body">%1$s is gedownload. Installeren duurt een halve minuut en herstart Astra.</string>
+    <string name="dash_update_now">Nu bijwerken</string>
+    <string name="dash_update_not_this_version">Niet deze versie</string>
+    <string name="dash_update_allow_installs">Sta Astra toe updates te installeren en tik dan opnieuw op Bijwerken</string>
+    <string name="dash_dashboard_options">Dashboardopties</string>
+    <string name="dash_remove_dashboard_title">%1$s verwijderen?</string>
+    <string name="dash_remove_dashboard_body">Leegmaken, of uit het vegen halen met de tegels. Ongedaan maken brengt ze terug.</string>
+    <string name="dash_tile_remove">Verwijderen</string>
+    <string name="dash_tile_restart_app">App opnieuw starten</string>
+    <string name="dash_apps">Apps</string>
+    <string name="dash_rootless_title">Root-toegang nodig</string>
+    <plurals name="dash_rootless_body">
+        <item quantity="one">%1$s heeft root-toegang nodig, die Astra op deze radio niet heeft. De tegel wordt van het dashboard verwijderd.</item>
+        <item quantity="other">%1$s hebben root-toegang nodig, die Astra op deze radio niet heeft. De tegels worden van het dashboard verwijderd.</item>
+    </plurals>
+    <!-- The bar's position chip (PagePosition.kt) -->
+    <string name="dash_position_chip">Dashboard: %1$s</string>
+    <string name="dash_position_title">Naar een dashboard gaan</string>
+    <!-- Every dashboard at once, with + and - (DashboardsOverview.kt) -->
+    <string name="dash_dashboards">Dashboards</string>
+    <string name="dash_dashboards_hint">Tik erop om te openen</string>
+    <string name="dash_dashboard_add">Hier een dashboard toevoegen</string>
+    <string name="dash_dashboard_removed">%1$s verwijderd</string>
+    <string name="dash_remove_empty">Leegmaken</string>
+    <string name="dash_remove_take_out">Uit het vegen halen</string>
+    <string name="dash_way_home_up">Veeg omhoog voor Start</string>
+    <string name="dash_way_home_down">Veeg omlaag voor Start</string>
+    <string name="dash_add_tile">Tegel toevoegen</string>
+    <string name="dash_theme_futuristic">Futuristisch</string>
+    <string name="dash_theme_futuristic_desc">Je auto als hologram boven een bewegend lichtraster, de waarden erop aangewezen.</string>
+    <string name="dash_theme_simple">Eenvoudig</string>
+    <string name="dash_theme_simple_desc">Grote, goed leesbare cijfers, je auto verlicht als in een showroom, een paar grote knoppen.</string>
+    <string name="dash_theme_modern">Modern</string>
+    <string name="dash_theme_modern_desc">Matglazen kaarten boven een stad in 3D, de route oplichtend.</string>
+    <string name="dash_theme_motorsport">Motorsport</string>
+    <string name="dash_theme_motorsport_desc">Het scherm van een raceauto: schakellampjes, sectortijden, een rand in de kleur van de vlag.</string>
+    <string name="dash_theme_anime">Anime</string>
+    <string name="dash_theme_anime_desc">Stripvakken in een avondlucht, je auto als pratende sticker.</string>
+    <string name="dash_theme_racing">Racen</string>
+    <string name="dash_theme_racing_desc">Een neonnacht: gestreepte zon, meters en minikaart als in een racegame.</string>
+    <string name="dash_theme_panorama">Panorama</string>
+    <string name="dash_theme_panorama_desc">Een gebogen glazen band met oplichtende segmenten, je auto op een verlicht podium en een stuurwieldock.</string>
+    <string name="dash_theme_liquid">Vloeibaar</string>
+    <string name="dash_theme_liquid_desc">Glas dat het licht buigt over een felle achtergrond, je auto draait in het midden.</string>
+    <string name="dash_theme_expressive">Expressief</string>
+    <string name="dash_theme_expressive_desc">Krachtige vormen en de kleuren van de muziek die speelt; elke widget heeft zijn eigen vorm.</string>
+    <string name="dash_theme_kinetic">Kinetisch</string>
+    <string name="dash_theme_kinetic_desc">Eerst de woorden: de volgende afslag in grote bewegende letters, de rest schuift eronder voorbij.</string>
+    <string name="dash_theme_glyph">Glyph</string>
+    <string name="dash_theme_glyph_desc">Cijfers in puntjes op een licht paneel, echt ogende knoppen en lichtstrips langs de randen.</string>
+    <string name="dash_theme_windshield">Voorruit</string>
+    <string name="dash_theme_windshield_desc">Eén band bovenaan met alles waar je even naar kijkt, boven een getekende weg bij nacht.</string>
+    <string name="dash_theme_terrain">Terrein</string>
+    <string name="dash_theme_terrain_desc">Je auto op een landschap van hoogtelijnen, een probleem vastgepind op het onderdeel zelf.</string>
+    <string name="dash_theme_ambient">Sfeer</string>
+    <string name="dash_theme_ambient_desc">Een veld van licht met weinig woorden: een warme gloed komt op aan de kant van de volgende afslag.</string>
+    <string name="dash_theme_brutal">Brutaal</string>
+    <string name="dash_theme_brutal_desc">Felle vlakke kleuren, dikke randen en enorme letters, leesbaar in de volle zon.</string>
+    <string name="dash_theme_clay">Klei</string>
+    <string name="dash_theme_clay_desc">Zachte pastelvormen als klei, grote ronde knoppen en een bolle 3D-afslagpijl.</string>
+    <string name="dash_theme_chrome">Chroom</string>
+    <string name="dash_theme_chrome_desc">Letters van vloeibaar chroom, holografische chips en een metalen druppel die met de muziek beweegt.</string>
+    <string name="dash_theme_spatial">Ruimtelijk</string>
+    <string name="dash_theme_spatial_desc">Glazen vensters zweven op verschillende diepten boven een 3D-stad bij nacht.</string>
+    <string name="dash_theme_paper">Papier</string>
+    <string name="dash_theme_paper_desc">Inkt op grijs zoals e-papier: een kaart van puntjes, gewone feiten en niets dat beweegt.</string>
+    <string name="look_layout_applied">Start ingedeeld als %1$s</string>
+    <string name="dash_bar_size">Balkgrootte</string>
+    <string name="dash_bar_size_normal">Normaal</string>
+    <string name="dash_bar_size_large">Groot</string>
+    <string name="dash_bar_size_larger">Groter</string>
+</resources>

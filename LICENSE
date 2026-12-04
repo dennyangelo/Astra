@@ -1,0 +1,54 @@
+Dashwheel License
+
+Copyright (C) 2026 Alexandre Leblanc (deviloufr-ai). All rights reserved.
+
+This applies to everything in this repository: the Dashwheel launcher, the
+Companion app, the second-screen software, the tools, the artwork and the
+documentation ("the Software").
+
+1. Using the app is free
+   You may download, install and use the official Dashwheel and Companion
+   apps, as published by the author (GitHub releases, Google Play), at no
+   cost, on as many devices as you own, for personal use.
+
+2. The code is not open source
+   The source code is published so people can read it, learn from it, report
+   problems and suggest fixes. Being able to see it does not give you any
+   right to reuse it. Without the author's written permission you may NOT:
+   a. copy the source code, or any part of it, into another project;
+   b. modify the Software and distribute, publish or share the result
+      (forks published outside GitHub's own fork button, rebuilt APKs,
+      modded or re-signed builds);
+   c. sell, rent, bundle or pre-install the Software or any build of it,
+      including on head units, car screens or devices you sell;
+   d. remove or change the name, logo, copyright notices or this license;
+   e. use the Software or its code to make a competing product.
+
+3. Building for yourself
+   You may build the Software from source on your own computer to test it
+   or to prepare a fix you send back to the author. Such builds must stay
+   on your own devices and must not be shared.
+
+4. Contributions
+   If you send a contribution (pull request, patch, issue with code), you
+   give the author a permanent, worldwide, royalty-free right to use,
+   change, relicense and distribute it as part of the Software.
+
+5. Commercial use
+   Branded builds, pre-installation on devices you sell and other licences
+   are available on request:
+   https://deviloufr-ai.github.io/alexandreleblanc.github.io/
+
+6. Third-party parts
+   Libraries and files made by others keep their own licences, listed in
+   the app and in their own folders. This license does not change them.
+
+7. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED. THE AUTHOR IS NOT LIABLE FOR ANY DAMAGE OR LOSS COMING FROM
+   ITS USE, INCLUDING TO YOUR VEHICLE OR HEAD UNIT. DO NOT OPERATE THE
+   SOFTWARE IN A WAY THAT DISTRACTS YOU FROM DRIVING.
+
+Versions published before this license (up to and including commit
+fed7d976) were released under the GNU GPL v3 and stay under it. This license
+applies from the next version on.

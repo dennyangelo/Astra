@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_family_new">Новые</string>
+    <string name="look_family_scenes">Сцены</string>
+    <string name="look_family_dials">Приборы</string>
+    <string name="look_family_calm">Спокойные</string>
+    <string name="look_family_colours">Только цвета</string>
+    <string name="look_arrange_home">Главный экран как в теме</string>
+    <string name="look_arrange_home_detail">Тема со своим главным экраном расставит на нём свои виджеты, с отменой</string>
+    <string name="look_home_own">Со своим главным экраном</string>
+    <string name="look_home_own_off">Есть свой главный экран. Расстановка выключена.</string>
+    <string name="look_home_keeps">Главный экран не меняется</string>
+    <string name="look_font_title">Шрифт</string>
+    <string name="look_font_own">Как в теме</string>
+    <string name="look_font_sans">Sans</string>
+    <string name="look_font_condensed">Узкий</string>
+    <string name="look_font_serif">Serif</string>
+    <string name="look_font_mono">Mono</string>
+    <string name="look_font_casual">Небрежный</string>
+    <string name="look_font_light">Тонкий</string>
+    <string name="start_anim_title">Анимация запуска</string>
+    <string name="start_anim_detail">Показывается, пока запускаются панель и её приложения. Выберите, чтобы посмотреть.</string>
+    <string name="start_anim_still">Неподвижный кадр</string>
+    <string name="start_anim_welcome">Приветственные огни</string>
+    <string name="start_anim_assemble">Сборка</string>
+    <string name="start_anim_ignition">Зажигание</string>
+    <string name="start_anim_road">Ночная дорога</string>
+    <string name="start_anim_blueprint">Чертёж</string>
+    <string name="start_anim_aurora">Северное сияние</string>
+    <string name="start_greet_morning">Доброе утро</string>
+    <string name="start_greet_afternoon">Добрый день</string>
+    <string name="start_greet_evening">Добрый вечер</string>
+</resources>

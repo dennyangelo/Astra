@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common buttons and labels -->
+    <string name="dash_cancel">Cancelar</string>
+    <string name="dash_done">Listo</string>
+    <string name="dash_close">Cerrar</string>
+    <string name="dash_add">Añadir</string>
+    <string name="dash_selected">Seleccionado</string>
+    <string name="dash_dismiss">Descartar</string>
+    <string name="dash_safe_mode">Modo seguro. Mapas, coche 3D y widgets de Android desactivados tras dos inicios fallidos.</string>
+    <string name="dash_got_it">Entendido</string>
+
+    <!-- Top bar -->
+    <string name="dash_all_apps">Todas las apps</string>
+    <string name="dash_screen_layout">Posición de Google Maps: %1$s</string>
+    <string name="dash_more">Más</string>
+    <string name="dash_obd_connected">OBD conectado</string>
+    <string name="dash_obd_connecting">Conectando OBD</string>
+    <string name="dash_obd_error">Error de OBD, toca para reconectar</string>
+    <string name="dash_obd_off">OBD desactivado, toca para conectar</string>
+    <string name="dash_alert_battery">Batería %1$.1fV</string>
+    <string name="dash_alert_coolant">Refrigerante %1$d°C</string>
+
+    <!-- Top bar menu -->
+    <string name="dash_menu_edit_dashboards">Editar paneles</string>
+    <string name="dash_menu_done_editing">Terminar edición</string>
+    <string name="dash_menu_theme">Tema</string>
+
+    <!-- Edit bar (arranging a dashboard) -->
+    <string name="dash_arranging_dashboard">Organizando: %1$s</string>
+    <string name="dash_arranging_hint">Toca una ficha para sus opciones, mantén para moverla, arrastra su esquina para cambiar el tamaño.</string>
+    <string name="dash_undo">Deshacer</string>
+    <string name="dash_reset_page">Quitar panel…</string>
+
+    <!-- Update banner -->
+    <string name="dash_update_downloading">Descargando actualización… %1$d %%</string>
+    <string name="dash_update_installing">Iniciando el instalador…</string>
+    <string name="dash_menu_check_updates">Buscar actualizaciones</string>
+    <string name="dash_update_checking">Buscando actualizaciones…</string>
+    <string name="dash_update_up_to_date">Astra está actualizado, v%1$s</string>
+    <string name="dash_update">Actualizar</string>
+
+    <!-- Tiles while arranging -->
+    <string name="dash_resize_tile">Cambiar tamaño: %1$s</string>
+    <string name="dash_app_window">Ventana de %1$s</string>
+    <string name="dash_app_inside">%1$s integrado</string>
+    <string name="dash_describe_split_pair">par de apps</string>
+    <string name="dash_describe_launch_bar">barra de inicio</string>
+    <string name="dash_describe_widget">widget</string>
+    <string name="dash_app_widget">Widget de app</string>
+    <string name="dash_shown_while_arranging">Se muestra al organizar</string>
+    <string name="dash_map_needs_gpu">El mapa necesita una GPU real</string>
+    <string name="dash_not_on_emulator">No disponible en el emulador</string>
+
+    <!-- Layout notices -->
+    <string name="dash_notice_title">Falta espacio</string>
+    <string name="dash_notice_no_space">Este panel no tiene espacio para esa tarjeta. Quita o redimensiona tarjetas, o usa otro panel.</string>
+    <string name="dash_notice_no_room_to_move">No hay sitio para apartar las otras tarjetas. Libera espacio primero.</string>
+    <string name="dash_notice_resize_overlap">Ese tamaño se superpone a otra tarjeta. Haz sitio antes de cambiar el tamaño.</string>
+    <string name="dash_notice_no_grid_spot">No hay sitio libre en la cuadrícula para esta tarjeta. Haz sitio, o déjala sobre las demás.</string>
+    <string name="dash_full_title">Este panel está lleno</string>
+    <string name="dash_full_body">Quita una tarjeta o reduce una para añadir otra.</string>
+
+    <!-- Add to dashboard -->
+
+    <!-- Split screen -->
+    <string name="dash_swap_split">Intercambiar apps izquierda/derecha</string>
+    <string name="dash_split_with">Pantalla dividida con…</string>
+    <string name="dash_enable_split_title">Activar pantalla dividida</string>
+    <string name="dash_enable_split_body">Astra usa la pantalla dividida del sistema, la de las aplicaciones recientes. Activa Astra una vez en Ajustes, Accesibilidad.</string>
+    <string name="dash_open_settings">Abrir ajustes</string>
+
+    <!-- System app install (root) -->
+    <string name="dash_system_app_title">Aplicación del sistema</string>
+    <string name="dash_system_app_body">Instala Astra como app del sistema: los widgets de Android se añaden sin preguntar cada vez. Necesita root o el ADB interno en el puerto %1$d, y reiniciar después.</string>
+    <string name="dash_root_checking">Comprobando root…</string>
+    <string name="dash_root_available">Root disponible. Se instala como módulo Magisk si Magisk está presente.</string>
+    <string name="dash_root_missing">Sin root. Se probará el ADB interno en el puerto %1$d.</string>
+    <string name="dash_install_system_app">Instalar como app del sistema</string>
+    <string name="dash_reboot_now">Reiniciar ahora</string>
+    <string name="dash_system_installed">Instalado. Reinicia para terminar.</string>
+    <string name="dash_system_failed">Error: %1$s</string>
+
+    <!-- System app-widget picker -->
+    <string name="dash_widget_unavailable">Falta el widget. Su app se eliminó o cambió.</string>
+    <string name="dash_choose_widget">Elige un widget</string>
+    <string name="dash_no_widgets_found">No se han encontrado widgets.</string>
+
+    <!-- Theme picker -->
+    <string name="dash_theme_picker_title">Tema del panel</string>
+    <string name="dash_appearance_auto">Auto</string>
+    <string name="dash_appearance_dark">Oscuro</string>
+    <string name="dash_appearance_light">Claro</string>
+    <string name="dash_appearance_auto_hint">Cada tema sigue el modo día/noche del coche</string>
+    <string name="dash_appearance_dark_hint">Cada tema usa su versión oscura</string>
+    <string name="dash_appearance_light_hint">Cada tema usa su versión clara</string>
+    <string name="dash_auto_by_car">Coche</string>
+    <string name="dash_auto_by_sun">Sol</string>
+    <string name="dash_auto_by_times">Horas fijas</string>
+    <string name="dash_auto_sun_today">Claro de %1$s a %2$s hoy, donde está el coche</string>
+    <string name="dash_auto_sun_no_place">Claro de %1$s a %2$s hasta que el coche tenga posición GPS</string>
+    <string name="dash_auto_sun_polar">Aquí el sol no sale o no se pone en todo el día</string>
+    <string name="dash_auto_light_from">Claro desde</string>
+    <string name="dash_auto_light_from_detail">Cuándo empieza la versión clara</string>
+    <string name="dash_auto_dark_from">Oscuro desde</string>
+    <string name="dash_auto_dark_from_detail">Cuándo empieza la versión oscura</string>
+    <string name="dash_auto_earlier">Antes</string>
+    <string name="dash_auto_later">Después</string>
+
+    <!-- Theme names and descriptions (the enum names are what gets saved) -->
+    <string name="dash_theme_standard">Estándar</string>
+    <string name="dash_theme_standard_desc">Tarjetas sencillas con indicadores de brillo suave</string>
+    <string name="dash_theme_original">Original</string>
+    <string name="dash_theme_original_desc">El aspecto original: tarjetas planas, dos indicadores de aguja</string>
+    <string name="dash_theme_aurora">Cristal Aurora</string>
+    <string name="dash_theme_aurora_desc">Paneles de cristal, indicadores luminosos, controles con degradado</string>
+    <string name="dash_theme_neon">Neón</string>
+    <string name="dash_theme_neon_desc">Cabina futurista azul y violeta</string>
+    <string name="dash_theme_clean">Limpio</string>
+    <string name="dash_theme_clean_desc">Minimalista, de alto contraste y fácil de leer</string>
+    <string name="dash_theme_premium_glass">Cristal Premium</string>
+    <string name="dash_theme_premium_glass_desc">Cristal ahumado de noche, esmerilado de día</string>
+    <string name="dash_theme_sporty">Deportivo</string>
+    <string name="dash_theme_sporty_desc">Cabina deportiva roja</string>
+    <string name="dash_theme_floating">Flotante</string>
+    <string name="dash_theme_floating_desc">Sin fondo en las tarjetas: widgets e iconos sobre el fondo</string>
+    <string name="dash_theme_open">Abierto</string>
+    <string name="dash_theme_open_desc">Cada widget redibujado sin fondo ni borde, directamente sobre el fondo</string>
+    <string name="dash_theme_heads_up">Head-up</string>
+    <string name="dash_theme_heads_up_desc">El mapa llena la pantalla y cada widget va encima sin panel, como un visor en el parabrisas. La música se convierte en un disco.</string>
+    <string name="dash_theme_orbit">Órbita</string>
+    <string name="dash_theme_orbit_desc">Todo redondo: un disco girando, indicadores en anillo, burbujas</string>
+    <string name="dash_theme_cockpit">Cabina</string>
+    <string name="dash_theme_cockpit_desc">Esferas analógicas con aros cromados e interruptores sobre cuero pespunteado</string>
+    <string name="dash_theme_horizon">Horizonte</string>
+    <string name="dash_theme_horizon_desc">Sin widgets, solo el cielo y la carretera por delante</string>
+    <string name="dash_theme_tape_deck">Casete</string>
+    <string name="dash_theme_tape_deck_desc">Radio synthwave de los 80: casete, cuadrícula de neón, dígitos LED</string>
+
+    <!-- Screen layouts (the enum names are what gets saved) -->
+    <string name="dash_layout_grid">Solo paneles</string>
+    <string name="dash_layout_grid_desc">Paneles deslizables a pantalla completa</string>
+    <string name="dash_layout_maps_left">Google Maps a la izquierda</string>
+    <string name="dash_layout_maps_left_desc">Google Maps fijo en la mitad izquierda, paneles deslizables a la derecha</string>
+    <string name="dash_layout_maps_right">Google Maps a la derecha</string>
+    <string name="dash_layout_maps_right_desc">Google Maps fijo en la mitad derecha, paneles deslizables a la izquierda</string>
+    <string name="dash_layout_maps_top">Google Maps arriba</string>
+    <string name="dash_layout_maps_bottom">Google Maps abajo</string>
+    <string name="dash_layout_button">Diseño</string>
+    <string name="dash_layout_another_app">Otra app junto a los paneles…</string>
+    <string name="dash_layout_dock_dropped">Esta unidad abre Google Maps a pantalla completa, no en una ventana. Vuelta a Solo paneles.</string>
+    <string name="dash_update_dot_hint">Una actualización espera en el menú</string>
+    <string name="dash_update_dot_menu">El punto del botón del menú es esta actualización</string>
+
+    <!-- The pages' places in the cross, and an empty page -->
+    <string name="dash_page_home">Inicio</string>
+    <string name="dash_page_left">A la izquierda de Inicio</string>
+    <string name="dash_page_right">A la derecha de Inicio</string>
+    <string name="dash_page_above">Encima de Inicio</string>
+    <string name="dash_page_above2">Dos encima de Inicio</string>
+    <string name="dash_page_below">Debajo de Inicio</string>
+    <string name="dash_page_below2">Dos debajo de Inicio</string>
+    <string name="dash_empty_title">Aún no hay nada aquí</string>
+    <string name="dash_empty_body">Llénalo con una plantilla, o añade fichas una a una.</string>
+    <string name="dash_effects_title">Legibilidad</string>
+    <string name="dash_effects_none">Sencillo, para el sol</string>
+    <string name="dash_effects_reduced">Suave</string>
+    <string name="dash_effects_full">Brillo completo</string>
+    <string name="dash_effects_none_hint">Tarjetas opacas, números sencillos, sin brillo: se lee a pleno sol</string>
+    <string name="dash_effects_reduced_hint">Halos suavizados, cristal conservado</string>
+    <string name="dash_effects_full_hint">Cada tema con todos sus halos y su cristal</string>
+    <string name="dash_motion_driving">Animaciones al conducir</string>
+    <string name="dash_motion_driving_detail">Las animaciones del aspecto siguen cuando el coche se mueve; si no, se detienen</string>
+    <string name="dash_bar_title">Barra inferior</string>
+    <string name="dash_bar_auto_hide">Ocultar la barra automáticamente</string>
+    <string name="dash_bar_auto_hide_detail">Se retira cuando no se usa, para dejar más espacio a los paneles</string>
+    <string name="dash_bar_nav_keys">Atrás y Apps recientes</string>
+    <string name="dash_bar_nav_keys_detail">Dos botones más en los extremos de la barra, para pantallas sin esas teclas</string>
+    <string name="dash_bar_page_name">Nombre del panel</string>
+    <string name="dash_bar_page_name_detail">En la barra y al pasar a otro panel</string>
+    <string name="dash_bar_hide_after">Ocultar tras %1$d s</string>
+    <string name="dash_bar_hide_now">Ocultar enseguida</string>
+    <string name="dash_bar_swipe_up_detail">Cuando esté oculta, desliza hacia arriba desde el borde inferior para que vuelva</string>
+    <string name="dash_bar_swipe_up_hint">Desliza hacia arriba para la barra</string>
+    <string name="dash_bar_show">Mostrar la barra</string>
+    <string name="dash_drive_lock_notice">Aparca para hacer cambios</string>
+    <string name="dash_theme_night">Noche</string>
+    <string name="dash_theme_day">Día</string>
+    <string name="dash_theme_mistral">Mistral</string>
+    <string name="dash_theme_mistral_desc">El cuadro central del C4 Picasso: cifras blanco frío sobre grafito ahumado, avisos ámbar</string>
+    <string name="dash_theme_zenith">Zénith</string>
+    <string name="dash_theme_zenith_desc">El habitáculo lounge: gris perla, paneles blancos, un solo acento azul profundo</string>
+    <string name="dash_theme_luxury">Lujo clásico</string>
+    <string name="dash_theme_luxury_desc">Cristal azul noche, filetes oro champán, cifras finas</string>
+    <string name="dash_theme_eco_leaf">Eco hoja</string>
+    <string name="dash_theme_eco_leaf_desc">Verde salvia esmerilado, lecturas menta, sereno y claro</string>
+    <string name="dash_theme_cyber">Cyber sport</string>
+    <string name="dash_theme_cyber_desc">Negro carbono, del rojo al magenta, un cuadro de carreras en la barra</string>
+    <string name="dash_theme_nordic">Nórdico mínimo</string>
+    <string name="dash_theme_nordic_desc">Grafito y azul hielo, líneas finas, nada estridente</string>
+    <string name="dash_theme_canvas">Canvas</string>
+    <string name="dash_theme_canvas_desc">El mapa llena la pantalla, tu viaje en una línea. Barra lateral por defecto; cámbiala en Pantalla.</string>
+    <!-- Updates without a strip (⋮ dot, Settings row, ready prompt); edit-mode confirms; tile options; theme gallery -->
+    <string name="dash_update_to">Actualizar a %1$s</string>
+    <string name="dash_update_available_detail">Más reciente que la v%1$s. Instalar reinicia Astra.</string>
+    <string name="dash_update_ready_detail">Descargada y lista para instalar</string>
+    <string name="dash_update_ready_title">Actualización lista</string>
+    <string name="dash_update_ready_body">%1$s está descargada. Instalar tarda medio minuto y reinicia Astra.</string>
+    <string name="dash_update_now">Actualizar ahora</string>
+    <string name="dash_update_not_this_version">Esta versión no</string>
+    <string name="dash_update_allow_installs">Permite que Astra instale actualizaciones y vuelve a tocar Actualizar</string>
+    <string name="dash_dashboard_options">Opciones del panel</string>
+    <string name="dash_remove_dashboard_title">¿Quitar %1$s?</string>
+    <string name="dash_remove_dashboard_body">Vaciarlo, o quitarlo de los deslizamientos con sus fichas. Deshacer las recupera.</string>
+    <string name="dash_tile_remove">Quitar</string>
+    <string name="dash_tile_restart_app">Reiniciar la app</string>
+    <string name="dash_apps">Apps</string>
+    <string name="dash_rootless_title">Se necesita acceso root</string>
+    <plurals name="dash_rootless_body">
+        <item quantity="one">%1$s necesita acceso root, que Astra no tiene en esta radio. La tarjeta se quitará del panel.</item>
+        <item quantity="many">%1$s necesitan acceso root, que Astra no tiene en esta radio. Las tarjetas se quitarán del panel.</item>
+        <item quantity="other">%1$s necesitan acceso root, que Astra no tiene en esta radio. Las tarjetas se quitarán del panel.</item>
+    </plurals>
+    <!-- The bar's position chip (PagePosition.kt) -->
+    <string name="dash_position_chip">Panel: %1$s</string>
+    <string name="dash_position_title">Ir a un panel</string>
+    <!-- Every dashboard at once, with + and - (DashboardsOverview.kt) -->
+    <string name="dash_dashboards">Paneles</string>
+    <string name="dash_dashboards_hint">Toca uno para abrirlo</string>
+    <string name="dash_dashboard_add">Añadir un panel aquí</string>
+    <string name="dash_dashboard_removed">%1$s quitado</string>
+    <string name="dash_remove_empty">Vaciarlo</string>
+    <string name="dash_remove_take_out">Quitarlo de los deslizamientos</string>
+    <string name="dash_way_home_up">Desliza hacia arriba para Inicio</string>
+    <string name="dash_way_home_down">Desliza hacia abajo para Inicio</string>
+    <string name="dash_add_tile">Añadir una ficha</string>
+    <string name="dash_theme_futuristic">Futurista</string>
+    <string name="dash_theme_futuristic_desc">Tu coche como holograma sobre una rejilla de luz en movimiento, con sus datos señalados.</string>
+    <string name="dash_theme_simple">Sencillo</string>
+    <string name="dash_theme_simple_desc">Cifras grandes y legibles, tu coche iluminado como en un salón, pocos botones grandes.</string>
+    <string name="dash_theme_modern">Moderno</string>
+    <string name="dash_theme_modern_desc">Tarjetas de cristal esmerilado sobre una ciudad en 3D, la ruta iluminada.</string>
+    <string name="dash_theme_motorsport">Motor</string>
+    <string name="dash_theme_motorsport_desc">La pantalla de un coche de carreras: luces de cambio, tiempos por sector, marco del color de la bandera.</string>
+    <string name="dash_theme_anime">Anime</string>
+    <string name="dash_theme_anime_desc">Viñetas de cómic en un cielo de atardecer, tu coche como pegatina que habla.</string>
+    <string name="dash_theme_racing">Carreras</string>
+    <string name="dash_theme_racing_desc">Una noche de neón: sol a rayas, esferas y minimapa de juego de carreras.</string>
+    <string name="dash_theme_panorama">Panorama</string>
+    <string name="dash_theme_panorama_desc">Una banda de cristal curva con segmentos iluminados, tu coche sobre un pedestal iluminado y un dock de volante.</string>
+    <string name="dash_theme_liquid">Líquido</string>
+    <string name="dash_theme_liquid_desc">Cristal que curva la luz sobre un fondo vivo, tu coche girando en el centro.</string>
+    <string name="dash_theme_expressive">Expresivo</string>
+    <string name="dash_theme_expressive_desc">Formas rotundas y los colores de la música que suena; cada widget tiene su forma.</string>
+    <string name="dash_theme_kinetic">Cinético</string>
+    <string name="dash_theme_kinetic_desc">Primero las palabras: el próximo giro en letras grandes en movimiento, el resto pasando debajo.</string>
+    <string name="dash_theme_glyph">Glifo</string>
+    <string name="dash_theme_glyph_desc">Cifras de puntos sobre un panel claro, teclas que parecen reales y franjas de luz en los bordes.</string>
+    <string name="dash_theme_windshield">Parabrisas</string>
+    <string name="dash_theme_windshield_desc">Una franja arriba con todo lo que miras de un vistazo, sobre una carretera dibujada de noche.</string>
+    <string name="dash_theme_terrain">Terreno</string>
+    <string name="dash_theme_terrain_desc">Tu coche sobre un paisaje de curvas de nivel, un problema señalado en la pieza misma.</string>
+    <string name="dash_theme_ambient">Ambiente</string>
+    <string name="dash_theme_ambient_desc">Un campo de luz con pocas palabras: un brillo cálido sube por el lado del próximo giro.</string>
+    <string name="dash_theme_brutal">Brutal</string>
+    <string name="dash_theme_brutal_desc">Colores planos y vivos, contornos gruesos y letras enormes, legible a pleno sol.</string>
+    <string name="dash_theme_clay">Arcilla</string>
+    <string name="dash_theme_clay_desc">Formas pastel suaves como plastilina, teclas redondas grandes y una flecha 3D mullida.</string>
+    <string name="dash_theme_chrome">Cromo</string>
+    <string name="dash_theme_chrome_desc">Letras de cromo líquido, fichas holográficas y una gota de metal que se mueve con la música.</string>
+    <string name="dash_theme_spatial">Espacial</string>
+    <string name="dash_theme_spatial_desc">Ventanas de cristal flotando a distintas profundidades sobre una ciudad en 3D de noche.</string>
+    <string name="dash_theme_paper">Papel</string>
+    <string name="dash_theme_paper_desc">Tinta sobre gris como el papel electrónico: un mapa de puntos, datos sencillos y nada que se mueva.</string>
+    <string name="look_layout_applied">Inicio dispuesto como %1$s</string>
+    <string name="dash_bar_size">Tamaño de la barra</string>
+    <string name="dash_bar_size_normal">Normal</string>
+    <string name="dash_bar_size_large">Grande</string>
+    <string name="dash_bar_size_larger">Más grande</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dashboard templates: ready-made widget sets for all 7 dashboards -->
+    <string name="templates_button">Szablony</string>
+    <string name="templates_daily">Codzienny</string>
+    <string name="templates_daily_blurb">Mapa i muzyka na wierzchu, auto i twój dzień o jedno przesunięcie</string>
+    <string name="templates_road_trip">Podróż</string>
+    <string name="templates_road_trip_blurb">Duża mapa, zasięg, pogoda i postoje na długie trasy</string>
+    <string name="templates_car_health">Stan auta</string>
+    <string name="templates_car_health_blurb">Dane samochodu i kody błędów na ekranie głównym</string>
+    <string name="templates_no_car_data">Brak jeszcze źródła danych auta, więc widżety danych auta są pominięte.</string>
+    <string name="templates_fill_this">Wypełnij ten pulpit</string>
+    <string name="templates_fill_this_hint">Trafia na niego tylko strona szablonu dla %1$s.</string>
+    <string name="templates_fill">Wypełnij</string>
+    <string name="templates_all_dashboards">Wszystkie pulpity…</string>
+    <string name="templates_none_empty">Brak pustego pulpitu w przesuwaniu</string>
+    <string name="templates_pick_title">Wybierz punkt wyjścia</string>
+    <string name="templates_pick_hint">Przesuń, aby wypróbować każdy na swoim ekranie</string>
+    <string name="templates_reach_home">Główny</string>
+    <string name="templates_reach_row">Główny i obok</string>
+    <string name="templates_reach_all">Wszystkie siedem</string>
+    <string name="templates_reach_all_note">Główny i pulpity wokół niego</string>
+    <string name="templates_use">Użyj: %1$s</string>
+    <string name="templates_undo_note">Cofnij zostaje na ekranie przez chwilę</string>
+    <string name="templates_applied">%1$s jest na Twoich pulpitach</string>
+    <string name="templates_calm">Spokojny</string>
+    <string name="templates_calm_blurb">Mapa i prędkość, nic więcej</string>
+    <string name="templates_previous">Poprzedni szablon</string>
+    <string name="templates_next">Następny szablon</string>
+    <string name="share_button">Udostępnij</string>
+    <string name="share_title">Udostępnij: %1$s</string>
+    <string name="share_this">Przekaż ten pulpit</string>
+    <string name="share_with_look">Z wyglądem</string>
+    <string name="share_with_look_detail">Motyw, dzień i noc oraz pasek</string>
+    <string name="share_scan">Zeskanuj telefonem lub przekaż kod jako tekst</string>
+    <string name="share_save_file">Zapisz jako plik</string>
+    <string name="share_widgets_left_out">Widżety Androida zostają na tym radiu: nie są dołączone.</string>
+    <string name="share_use">Użyj udostępnionego pulpitu</string>
+    <string name="share_paste_hint">Kod DW1:</string>
+    <string name="share_open_file">Otwórz plik</string>
+    <string name="share_use_hint">Wpisz lub wklej kod, otwórz plik albo zeskanuj kod QR aplikacją Astra Link.</string>
+    <string name="share_missing_apps">Brakujące aplikacje: %1$d. Ich kafelki zostaną, dopóki ich nie zmienisz.</string>
+    <string name="share_take_look">Użyj też wyglądu</string>
+    <string name="share_replace">Wstaw tutaj</string>
+</resources>

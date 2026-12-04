@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A USB TPMS receiver of the driver's own (UsbTpms.kt, UsbTpmsSheet.kt). -->
+    <string name="tpms_usb_title">USB-bandensensoren</string>
+    <string name="tpms_usb_detail">Een 433 MHz TPMS-ontvanger op de radio</string>
+    <string name="tpms_usb_explanation">Een TPMS-ontvanger aan een USB-kabel, met een CH340-chip op 19200 baud, en zijn vier sensoren. Kies hem hieronder: de spanning en temperatuur verschijnen dan op de tegel Banden en in de bandenwaarschuwingen.</string>
+    <string name="tpms_usb_unit_app">De TPMS-app van de radio kan een ontvanger die Astra gebruikt niet lezen.</string>
+    <string name="tpms_usb_devices">USB-seriële apparaten</string>
+    <string name="tpms_usb_none_plugged">Geen USB-serieel apparaat aangesloten</string>
+    <string name="tpms_usb_use">Gebruiken</string>
+    <string name="tpms_usb_forget">Vergeten</string>
+    <string name="tpms_usb_look_again">Opnieuw zoeken</string>
+    <string name="tpms_usb_denied">Niet toegestaan: Android vraagt het bij de volgende poging opnieuw</string>
+    <string name="tpms_usb_allow">Toestaan</string>
+    <string name="tpms_usb_busy_hint">Een andere app of de OBD-verbinding gebruikt hem. Sluit die app of kies een ander apparaat.</string>
+    <string name="tpms_usb_repeat_hint">De ontvanger herhaalt de laatste waarde van elke sensor: een gestopte sensor houdt zijn oude waarde.</string>
+    <string name="tpms_usb_unit">Drukeenheid</string>
+    <string name="tpms_usb_state_off">Niet ingesteld</string>
+    <string name="tpms_usb_state_unplugged">Ontvanger niet aangesloten</string>
+    <string name="tpms_usb_state_not_allowed">Astra mag hem nog niet gebruiken</string>
+    <string name="tpms_usb_state_busy">Ontvanger elders in gebruik</string>
+    <string name="tpms_usb_state_listening">Luistert, wacht op de sensoren</string>
+    <string name="tpms_usb_state_receiving">Banden worden ontvangen</string>
+    <!-- The alarm limits (Tyres.limits) and the receiver's status byte, in the USB tyre sensors sheet. -->
+    <string name="tpms_usb_status">status %1$s</string>
+    <string name="tpms_limits">Alarmgrenzen</string>
+    <string name="tpms_limits_hint">De bandenwaarschuwing en haar stem gaan af voorbij deze grenzen, wat de banden ook meldt.</string>
+    <string name="tpms_limit_low">Lage druk</string>
+    <string name="tpms_limit_low_detail">Op deze waarde of lager is een band te zacht. Zijn de drukken van de auto ingevuld, dan geldt 80 procent ervan.</string>
+    <string name="tpms_limit_high">Hoge druk</string>
+    <string name="tpms_limit_high_detail">Op deze waarde of hoger is een band te hard</string>
+    <string name="tpms_limit_hot">Hete band</string>
+    <string name="tpms_limit_hot_detail">Op deze waarde of hoger is een band te heet</string>
+</resources>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Add-widget catalogue: section headings -->
+    <string name="apps_category_driving">Fahren</string>
+    <string name="apps_category_navigation">Navigation</string>
+    <string name="apps_category_vehicle">Fahrzeug</string>
+    <string name="apps_category_info">Info &amp; Kommunikation</string>
+    <string name="apps_category_apps">Medien</string>
+
+    <!-- Add-widget catalogue: built-in tiles (name, then one-line description) -->
+    <string name="apps_kind_navmap">Karte</string>
+    <string name="apps_kind_navmap_blurb">Kostenlose 3D-Karte mit Suche und Routen</string>
+    <string name="apps_kind_navigation">Route</string>
+    <string name="apps_kind_navigation_blurb">Nächste Abbiegung aus Google Maps / Waze</string>
+    <string name="apps_kind_pip_anchor">Maps-Fenster</string>
+    <string name="apps_kind_pip_anchor_blurb">Dockt das schwebende Maps-Fenster hier an</string>
+    <string name="apps_kind_media">Musikplayer</string>
+    <string name="apps_kind_media_blurb">Aktuelle Wiedergabe mit Steuerung</string>
+    <string name="apps_kind_telemetry">Motoranzeigen</string>
+    <string name="apps_kind_telemetry_blurb">Tacho, Drehzahl, Kühlmittel, Last, Batterie</string>
+    <string name="apps_kind_obd_dtc">Fahrzeugprobleme</string>
+    <string name="apps_kind_obd_dtc_blurb">Die Warnungen des Autos und die Fehlercodes des Motors, erklärt</string>
+    <string name="apps_kind_obd_all">Alle Fahrzeugdaten</string>
+    <string name="apps_kind_obd_all_blurb">Alle OBD-Live-Werte</string>
+    <string name="apps_kind_range">Kraftstoff &amp; Reichweite</string>
+    <string name="apps_kind_range_blurb">Tankfüllung und Rest-km</string>
+    <string name="apps_kind_doors">Türen</string>
+    <string name="apps_kind_doors_blurb">Tür- und Kofferraumstatus vom Auto</string>
+    <string name="apps_kind_can_mon">CAN-Monitor</string>
+    <string name="apps_kind_can_mon_blurb">Rohe CAN-Frames, zum Finden von Signalen</string>
+    <string name="apps_kind_speed_hud">Tempo</string>
+    <string name="apps_kind_speed_hud_blurb">Große Digitalanzeige per OBD oder GPS</string>
+    <string name="apps_kind_compass">Kompass</string>
+    <string name="apps_kind_compass_blurb">Kurs, Höhe und GPS-Tempo</string>
+    <string name="apps_kind_trip">Bordcomputer</string>
+    <string name="apps_kind_trip_blurb">Diese Fahrt und seit dem letzten Tanken, mit Kraftstoff und Kosten</string>
+    <string name="apps_kind_gforce">G-Kraft</string>
+    <string name="apps_kind_gforce_blurb">g in Kurven und beim Bremsen</string>
+    <string name="apps_kind_parking">Parkplatz</string>
+    <string name="apps_kind_parking_blurb">Parkort speichern und zu Fuß zurückfinden</string>
+    <string name="apps_kind_clock">Uhr</string>
+    <string name="apps_kind_clock_blurb">Uhrzeit und Datum, groß</string>
+    <string name="apps_kind_weather">Wetter</string>
+    <string name="apps_kind_weather_blurb">Wetter am Auto, ohne Konto</string>
+    <string name="apps_kind_calendar">Termine</string>
+    <string name="apps_kind_calendar_blurb">Nächste Kalendertermine</string>
+    <string name="apps_kind_quick_dial">Kurzwahl</string>
+    <string name="apps_kind_quick_dial_blurb">Favoriten, mit einem Tippen anrufen</string>
+    <string name="apps_kind_notifications">Mitteilungen</string>
+    <string name="apps_kind_notifications_blurb">Nachrichten und Hinweise der Apps</string>
+    <string name="apps_kind_audio">Audio</string>
+    <string name="apps_kind_audio_blurb">Lautstärke, Stumm, Klang und Bluetooth</string>
+
+    <!-- Add-widget catalogue: dialog -->
+    <string name="apps_pick_launch_bar">App-Leiste</string>
+    <string name="apps_pick_launch_bar_blurb">Lieblings-Apps in einer Reihe</string>
+    <string name="apps_pick_system_widget">System-Widget…</string>
+    <string name="apps_pick_system_widget_blurb">Beliebiges App-Widget</string>
+    <string name="apps_cancel">Abbrechen</string>
+    <string name="apps_save">Speichern</string>
+
+    <!-- Launch bar tile and its editor -->
+    <string name="apps_launch_bar_empty">App-Leiste: Stift antippen, um Apps hinzuzufügen</string>
+    <string name="apps_launch_bar_edit">App-Leiste bearbeiten</string>
+    <string name="apps_launch_bar_editor_title">Apps der Leiste</string>
+    <string name="apps_launch_bar_editor_empty">Noch keine Apps. Die meistgenutzten hinzufügen.</string>
+    <string name="apps_move_left">Nach links</string>
+    <string name="apps_move_right">Nach rechts</string>
+    <string name="apps_remove">Entfernen</string>
+    <string name="apps_add_app">App hinzufügen</string>
+    <plurals name="apps_launch_bar_full">
+        <item quantity="one">Leiste voll (%1$d App)</item>
+        <item quantity="other">Leiste voll (%1$d Apps)</item>
+    </plurals>
+    <string name="apps_launch_bar_add_title">Zur Leiste hinzufügen</string>
+
+    <!-- App picker and all-apps drawer -->
+    <string name="apps_choose_app">App auswählen</string>
+    <string name="apps_all_apps">Alle Apps</string>
+    <string name="apps_close_drawer">App-Übersicht schließen</string>
+    <string name="apps_no_apps_found">Keine Apps gefunden</string>
+
+    <!-- Docked app window tile (%1$s is the app name; the tile title is ALL CAPS) -->
+    <string name="apps_window_title">%1$s-FENSTER</string>
+    <string name="apps_window_maps_docked_beside">Maps ist neben dem Dashboard angedockt.</string>
+    <string name="apps_window_docked">Angedockt: %1$s (%2$s)</string>
+    <string name="apps_window_tap_to_raise">Fenster verdeckt? Hier tippen, um es wieder nach vorn zu holen.</string>
+    <string name="apps_window_gave_up">Das System lässt %1$s, wo es ist</string>
+    <string name="apps_window_moving">%1$s wird hierher verschoben…</string>
+    <string name="apps_window_opening">%1$s wird hier geöffnet…</string>
+    <string name="apps_window_maps_hint">Google Maps dockt hier an.\nUnten öffnen oder die Navigation starten und Home drücken.</string>
+    <string name="apps_window_app_hint">%1$s läuft hier, in einem Fenster in Kachelgröße.</string>
+    <string name="apps_window_open">%1$s hier öffnen</string>
+    <string name="apps_window_open_full">%1$s komplett hier öffnen</string>
+    <string name="apps_window_error_gave_up">Konnte nicht als Fenster offen bleiben</string>
+    <string name="apps_window_error_no_shell">Kein Root (Magisk) und der ADB-Socket an Port %1$d lauscht nicht</string>
+
+    <!-- Docked app window tile: diagnostics (%1$s / %2$s are pixel rectangles or system output) -->
+    <string name="apps_window_diag_position">Fenster %1$s → Ziel %2$s</string>
+    <string name="apps_window_diag_last">Zuletzt: %1$s</string>
+    <string name="apps_window_diag_seen">Fenster: %1$s</string>
+
+    <!-- Floating split-screen swap button (accessibility label) -->
+    <string name="apps_swap_split_panes">Apps im geteilten Bildschirm tauschen</string>
+    <!-- The add sheet (AddSheet.kt): widgets, apps and windows in one place -->
+    <string name="apps_add_title">Zu %1$s hinzufügen</string>
+    <string name="apps_tab_widgets">Widgets</string>
+    <string name="apps_tab_apps">Apps</string>
+    <string name="apps_search">Suchen</string>
+    <string name="apps_category_all">Alle</string>
+    <string name="apps_embed_app_starting">%1$s wird geöffnet</string>
+    <string name="apps_embed_app_missing">%1$s ist nicht installiert</string>
+    <string name="apps_embed_app_blocked">%1$s läuft auf diesem Gerät nicht in einer Kachel. Füge es stattdessen als Fenster hinzu.</string>
+    <string name="apps_embed_under_dashboard">Schon unter dem Dashboard</string>
+    <string name="apps_pair_pick_first">Tippe auf die App für die linke Seite.</string>
+    <string name="apps_pair_pick_second">%1$s links. Jetzt die App für die rechte Seite antippen.</string>
+    <string name="apps_pair_change">Ändern</string>
+    <string name="apps_kind_maps_inside">Google Maps eingebettet</string>
+    <string name="apps_kind_maps_inside_blurb">Die echte Google-Maps-App in dieser Kachel</string>
+    <string name="apps_kind_dash_bar">Dashboard-Leiste</string>
+    <string name="apps_kind_dash_bar_blurb">Deine Dashboards und Apps, je ein Tipp, auf diesem Dashboard</string>
+    <string name="apps_most_used">Am meisten genutzt</string>
+    <string name="apps_kind_screen_light">Helligkeit Pi-Bildschirm</string>
+    <string name="apps_kind_screen_light_blurb">Die Hintergrundbeleuchtung des zweiten Bildschirms, bei Tag und bei Nacht</string>
+    <string name="apps_kind_radios">WLAN und Bluetooth</string>
+    <string name="apps_kind_radios_blurb">WLAN und Bluetooth des Radios ein- und ausschalten</string>
+    <string name="apps_radio_wifi">WLAN</string>
+    <string name="apps_radio_bluetooth">Bluetooth</string>
+    <string name="apps_radio_on">An</string>
+    <string name="apps_radio_off">Aus</string>
+    <string name="apps_radio_switching">Schaltet</string>
+
+    <string name="apps_needs_obd">Braucht den OBD-Adapter</string>
+    <string name="apps_needs_phone">Braucht das Telefon</string>
+    <string name="apps_needs_internet">Braucht Internet</string>
+    <string name="apps_needs_root">Braucht Root</string>
+    <string name="apps_needs_carbox">Braucht die Fahrzeugbox</string>
+    <string name="apps_on_dashboard">Schon auf einem Dashboard</string>
+    <string name="apps_as_icon">Symbol</string>
+    <string name="apps_as_icon_detail">Öffnet die App</string>
+    <string name="apps_in_tile">In einer Kachel</string>
+    <string name="apps_in_tile_inside">Läuft in der Kachel, auf diesem Dashboard</string>
+    <string name="apps_in_tile_window">Bleibt in einem Fenster von Kachelgröße offen</string>
+    <string name="apps_side_by_side">Nebeneinander</string>
+    <string name="apps_side_by_side_detail">Zwei Apps zugleich, im geteilten Bildschirm</string>
+    <string name="apps_icon_size">Symbolgröße</string>
+</resources>

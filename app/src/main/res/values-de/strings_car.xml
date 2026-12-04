@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Car profile and car-care tiles (CarProfile.kt, CarCare.kt, CarCareTiles.kt, CarSettingsDialog.kt) -->
+
+    <!-- Widget picker -->
+    <string name="car_kind_filter">Partikelfilter</string>
+    <string name="car_kind_filter_blurb">Kurzstrecken und Filterreinigung</string>
+    <string name="car_kind_warmup">Warmlauf</string>
+    <string name="car_kind_warmup_blurb">Kühlmitteltemperatur, kalt schonend fahren</string>
+    <string name="car_kind_battery">Batterie</string>
+    <string name="car_kind_battery_blurb">Spannung und Ladung</string>
+    <string name="car_kind_my_car">Mein Auto</string>
+    <string name="car_kind_my_car_blurb">Öl, Reifen, Wartung und weitere Daten</string>
+    <string name="car_kind_eco">Sparsam fahren</string>
+    <string name="car_kind_eco_blurb">Fahrnote, Verbrauch und Kosten</string>
+    <string name="car_kind_break">Pausenerinnerung</string>
+    <string name="car_kind_break_blurb">Fahrzeit, Sprachhinweis nach 2 h</string>
+    <string name="car_kind_fuel_dest">Kraftstoff bis zum Ziel</string>
+    <string name="car_kind_fuel_dest_blurb">Reicht die Reichweite für die Route?</string>
+
+    <!-- Shared -->
+    <string name="car_waiting_obd">Warte auf den OBD-Adapter…</string>
+    <string name="car_unknown">Unbekannt</string>
+    <string name="car_running_for">Motor läuft seit %1$s</string>
+    <string name="car_gears">%1$d Gänge</string>
+    <string name="car_months">%1$d Monate</string>
+
+    <!-- Particle filter -->
+    <string name="car_filter_title">PARTIKELFILTER</string>
+    <string name="car_filter_none">Dieses Auto hat keinen Partikelfilter. Ändern unter Einstellungen → Auto → Mein Auto.</string>
+    <string name="car_filter_unknown">Ihr Auto unter Einstellungen → Auto → Mein Auto angeben.</string>
+    <plurals name="car_filter_short_unit">
+        <item quantity="one">Kurzstrecke</item>
+        <item quantity="other">Kurzstrecken in Folge</item>
+    </plurals>
+    <string name="car_filter_ok">Filter reinigt sich normal</string>
+    <string name="car_filter_needs_drive">20 Min. über 60 km/h einplanen</string>
+    <string name="car_filter_needs_drive_now">Filter braucht bald eine lange Fahrt</string>
+    <string name="car_filter_this_drive">Diese Fahrt: %1$d von %2$d Min. zügig bei warmem Motor</string>
+    <string name="car_filter_last_long">Letzte lange Fahrt: %1$s</string>
+    <string name="car_filter_last_long_never">Noch keine lange Fahrt erfasst</string>
+    <string name="car_filter_additive">Nutzt ein Kraftstoffadditiv: Füllstand bei jeder Wartung prüfen lassen</string>
+    <string name="car_filter_regen">Reinigung läuft</string>
+    <string name="car_filter_additive_low">Additiv niedrig bei %1$d %%. Bei der nächsten Wartung auffüllen</string>
+
+    <!-- Warm-up -->
+    <string name="car_warmup_title">WARMLAUF</string>
+    <string name="car_warmup_cold">Kalt: unter %1$d U/min bleiben</string>
+    <string name="car_warmup_warming">Wärmt auf</string>
+    <string name="car_warmup_warm">Warm: volle Leistung OK</string>
+
+    <!-- Battery -->
+    <string name="car_battery_title">BATTERIE</string>
+    <string name="car_battery_charging">Lädt normal</string>
+    <string name="car_battery_charging_low">Lädt etwas schwach</string>
+    <string name="car_battery_not_charging">Lädt nicht: Lichtmaschine prüfen</string>
+    <string name="car_battery_full">Voll geladen</string>
+    <string name="car_battery_good">Gut geladen</string>
+    <string name="car_battery_low">Schwach: eine Fahrt lädt sie auf</string>
+    <string name="car_battery_weak">Batterie schwach</string>
+    <string name="car_battery_hint_running">Motor an: 13,2–14,8 V sind normal</string>
+    <string name="car_battery_hint_off">Motor aus: ab 12,4 V ist sie gesund</string>
+    <string name="car_battery_capacity">%1$d-Ah-Batterie</string>
+
+    <!-- Eco driving -->
+    <string name="car_eco_title">SPARSAM FAHREN</string>
+    <string name="car_eco_title_last">LETZTE FAHRT</string>
+    <string name="car_eco_empty">Startet mit der nächsten Fahrt</string>
+    <string name="car_eco_too_early">Noch zu früh</string>
+    <string name="car_eco_smooth">Ruhige Fahrweise</string>
+    <string name="car_eco_fair">Mittel: etwas ruppig</string>
+    <string name="car_eco_harsh">Ruppig: sanfter fahren</string>
+    <string name="car_eco_band">Drehzahl %1$d–%2$d U/min</string>
+    <string name="car_eco_hard">Starkes Beschleunigen / Bremsen</string>
+    <string name="car_eco_hard_value">%1$d / %2$d</string>
+    <string name="car_eco_clutch">Am Hang mit Gas gehalten</string>
+    <string name="car_eco_fuel">Kraftstoff für %1$s km</string>
+    <string name="car_eco_fuel_value">≈ %1$s L · %2$s %3$s</string>
+
+    <!-- Fuel to destination -->
+    <string name="car_fuel_dest_title">KRAFTSTOFF BIS ZIEL</string>
+    <string name="car_fuel_dest_no_range">Reichweite noch unbekannt: Kachel „Kraftstoff &amp; Reichweite“ einrichten</string>
+    <string name="car_fuel_dest_no_nav">Restreichweite. Navigation in Maps oder Waze starten, um zu vergleichen.</string>
+    <string name="car_fuel_dest_spare_unit">km Reserve</string>
+    <string name="car_fuel_dest_enough">Kraftstoff reicht</string>
+    <string name="car_fuel_dest_tight">Knapp: wenig Reserve</string>
+    <string name="car_fuel_dest_short">Unterwegs tanken</string>
+    <string name="car_fuel_dest_detail">%1$d km Reichweite · noch %2$d km</string>
+
+    <!-- Break reminder -->
+    <string name="car_break_title">FAHRZEIT</string>
+    <string name="car_break_ok">Alle 2 Stunden eine Pause</string>
+    <string name="car_break_due">Zeit für eine Pause</string>
+    <string name="car_break_hint">15 Min. Halt setzt sie zurück</string>
+
+    <!-- My car tile -->
+    <string name="car_my_car_title">MEIN AUTO</string>
+    <string name="car_my_car_fetch_hint">Tippen, um alle Daten per KI zu holen</string>
+    <string name="car_my_car_name_hint">Tippen, um dein Auto einzutragen</string>
+    <string name="car_source_preset">Vorgabe</string>
+    <string name="car_source_ai">Von KI</string>
+    <string name="car_source_user">Bearbeitet</string>
+    <string name="car_spec_engine">Motor</string>
+    <string name="car_spec_gearbox">Getriebe</string>
+    <string name="car_spec_oil">Öl</string>
+    <string name="car_spec_tyres">Reifen</string>
+    <string name="car_spec_service">Wartung</string>
+    <string name="car_gearbox_manual">Schaltung</string>
+    <string name="car_gearbox_robotised">Automatisiert</string>
+    <string name="car_gearbox_automatic">Automatik</string>
+    <string name="car_gearbox_dual_clutch">Doppelkupplung</string>
+    <string name="car_gearbox_cvt">CVT</string>
+    <string name="car_fuel_diesel">Diesel</string>
+    <string name="car_fuel_petrol">Benzin</string>
+    <string name="car_fuel_hybrid">Hybrid</string>
+    <string name="car_fuel_lpg">Autogas</string>
+    <string name="car_fuel_electric">Elektrisch</string>
+
+    <!-- My car settings -->
+    <string name="car_menu">Mein Auto</string>
+    <string name="car_my_car_title_dialog">Mein Auto</string>
+    <string name="car_settings_explanation">Das Auto genau benennen, dann die Daten von der KI ausfüllen lassen. Vor dem Speichern prüfen.</string>
+    <string name="car_name">Auto</string>
+    <string name="car_name_hint">Marke, Modell, Motor und Baujahr</string>
+    <string name="car_fetch">Daten per KI holen</string>
+    <string name="car_fetch_ok">Daten ausgefüllt: prüfen, dann Speichern</string>
+    <string name="car_fetch_failed">Daten konnten nicht geholt werden: %1$s</string>
+    <string name="car_fetch_no_key">zuerst einen Gemini-Schlüssel unter Einstellungen → Auto → KI-Mechaniker eintragen</string>
+    <string name="car_fetch_needs_key">Trage unter Einstellungen, Diagnose, KI-Mechaniker einen Gemini-Schlüssel ein, um die Daten zu füllen</string>
+    <string name="car_section_engine">Motor</string>
+    <string name="car_section_gearbox">Getriebe</string>
+    <string name="car_section_upkeep">Wartung</string>
+    <string name="car_section_fuel_price">Kraftstoffpreis</string>
+    <string name="car_section_notes">Bekannte Schwachstellen</string>
+    <string name="car_spec_power">Leistung (PS)</string>
+    <string name="car_spec_torque">Drehmoment (Nm)</string>
+    <string name="car_spec_torque_rpm">Drehmoment ab (U/min)</string>
+    <string name="car_spec_redline">Roter Bereich (U/min)</string>
+    <string name="car_spec_operating_temp">Betriebstemp. (°C)</string>
+    <string name="car_spec_battery">Batterie (Ah)</string>
+    <string name="car_spec_filter">Partikelfilter</string>
+    <string name="car_spec_filter_detail">Dieselpartikelfilter (DPF / FAP)</string>
+    <string name="car_spec_additive">Filteradditiv</string>
+    <string name="car_spec_additive_detail">Der Filter nutzt ein Kraftstoffadditiv (z. B. Eolys)</string>
+    <string name="car_spec_gearbox_name">Getriebename</string>
+    <string name="car_spec_gears">Gänge</string>
+    <string name="car_spec_tank">Tank (L)</string>
+    <string name="car_spec_consumption">Verbrauch (L/100 km)</string>
+    <string name="car_spec_oil_capacity">Öl (L)</string>
+    <string name="car_spec_oil_spec">Ölsorte</string>
+    <string name="car_service_interval">Wartung alle %1$s km oder %2$d Monate</string>
+    <string name="car_service_interval_km">Wartung alle %1$s km</string>
+    <string name="car_service_interval_months">Wartung alle %1$d Monate</string>
+    <string name="car_service_interval_unknown">Wartungsintervall nicht festgelegt</string>
+    <string name="car_service_from_servicing">Unter Wartung ändern</string>
+    <string name="car_spec_timing">Zahnriemen / Steuerkette</string>
+    <string name="car_spec_tyre_size">Reifengröße</string>
+    <string name="car_spec_tyre_front">Vorne (bar)</string>
+    <string name="car_spec_tyre_rear">Hinten (bar)</string>
+    <string name="car_spec_fuel_price">Preis pro Liter</string>
+    <string name="car_spec_currency">Währung</string>
+    <string name="car_reset_preset">Auf die Vorgabe zurücksetzen: C4 Picasso 1.6 HDi BMP6</string>
+    <string name="car_save">Speichern</string>
+
+    <!-- AI mechanic settings -->
+    <string name="car_ai_car">Auto</string>
+    <string name="car_ai_car_detail">%1$s. Ändern unter Einstellungen → Auto → Mein Auto.</string>
+
+    <!-- Spoken by CarCare, in the mechanic's language -->
+    <string name="car_say_cold_revs">Der Motor ist noch kalt. Bitte noch ein paar Minuten unter %1$d Umdrehungen bleiben.</string>
+    <string name="car_say_clutch_hold">Das Auto mit der Bremse halten, nicht mit dem Gaspedal. Das verschleißt die Kupplung dieses Getriebes.</string>
+    <string name="car_say_lights_on">Das Licht ist noch an.</string>
+    <string name="car_say_filter">Die letzten %1$d Fahrten waren kurz. Wenn möglich 15 bis 20 Minuten über 60 Kilometer pro Stunde fahren, damit sich der Partikelfilter reinigen kann.</string>
+    <string name="car_say_filter_regen">Der Partikelfilter reinigt sich gerade. Wenn möglich noch etwa 10 Minuten gleichmäßig weiterfahren.</string>
+    <string name="car_say_filter_regen_standing">Der Partikelfilter reinigt sich noch. Wenn möglich noch ein paar Minuten fahren, bevor der Motor abgestellt wird.</string>
+    <string name="car_say_filter_soot">Der Partikelfilter ist zu %1$d Prozent voll. Bald eine Fahrt von 20 Minuten auf einer Schnellstraße einplanen.</string>
+    <string name="car_say_filter_soot_short">Die letzten %1$d Fahrten waren kurz und der Partikelfilter ist zu %2$d Prozent voll. Bald eine Fahrt von 20 Minuten auf einer Schnellstraße einplanen.</string>
+    <string name="car_say_filter_additive">Das Additiv für den Partikelfilter ist niedrig, bei %1$d Prozent. Bei der nächsten Wartung auffüllen lassen.</string>
+    <string name="car_say_break">Du fährst seit %1$s. Zeit für eine Pause.</string>
+    <string name="car_say_fuel_short">Deine Reichweite von %1$d Kilometern reicht nicht bis zum Ziel in %2$d Kilometern. Bitte einen Tankstopp einplanen.</string>
+    <string name="car_hours_minutes">%1$s und %2$s</string>
+    <plurals name="car_hours">
+        <item quantity="one">%1$d Stunde</item>
+        <item quantity="other">%1$d Stunden</item>
+    </plurals>
+    <plurals name="car_minutes">
+        <item quantity="one">%1$d Minute</item>
+        <item quantity="other">%1$d Minuten</item>
+    </plurals>
+
+    <!-- Which side the driver sits on (templates) -->
+    <string name="car_spec_driver_side">Fahrer rechts</string>
+    <string name="car_spec_driver_side_detail">Rechtslenker: Vorlagen legen die wichtigsten Kacheln nach rechts</string>
+    <string name="car_battery_trip_range">Diese Fahrt: %1$s bis %2$s V</string>
+    <string name="car_kind_status">Fahrzeugstatus</string>
+    <string name="car_kind_status_blurb">Reichweite, Verbrauch, Fahrten, Kilometerstand und Licht, vom Auto gezählt</string>
+    <string name="car_status_title">FAHRZEUGSTATUS</string>
+    <string name="car_status_waiting">Warte auf die Daten des Autos</string>
+    <string name="car_status_lights">Licht</string>
+    <string name="car_status_lights_off">Aus</string>
+    <string name="car_status_hazard">Warnblinker</string>
+    <string name="car_status_main_beam">Fernlicht</string>
+    <string name="car_status_dipped">Abblendlicht</string>
+    <string name="car_status_sidelights">Standlicht</string>
+    <string name="car_status_front_fog">Nebelscheinwerfer</string>
+    <string name="car_status_rear_fog">Nebelschlussleuchte</string>
+    <string name="car_status_odometer">Kilometerstand</string>
+    <string name="car_status_trip">Fahrt</string>
+    <string name="car_status_consumption">Verbrauch</string>
+    <string name="car_status_range">Reichweite</string>
+    <string name="car_status_parking_brake">Parkbremse</string>
+    <string name="car_status_on">Angezogen</string>
+    <string name="car_status_off">Gelöst</string>
+    <string name="car_status_km">km</string>
+    <string name="car_status_trip_n">Fahrt %1$d</string>
+    <string name="car_status_message">Meldung des Autos</string>
+    <string name="car_warn_code">Meldung %1$s</string>
+    <string name="car_say_car_warning">Das Auto meldet: %1$s</string>
+    <string name="car_warn_engine_temp">Motor zu heiß, Auto anhalten</string>
+    <string name="car_warn_oil_pressure">Öldruckfehler, Auto anhalten</string>
+    <string name="car_warn_brakes">Bremsenfehler</string>
+    <string name="car_warn_engine_stop">Motorfehler, Auto anhalten</string>
+    <string name="car_warn_coolant">Kühlmittelstand niedrig</string>
+    <string name="car_warn_oil_level">Motorölstand niedrig</string>
+    <string name="car_warn_dpf">Partikelfilter droht zu verstopfen</string>
+    <string name="car_warn_steering">Servolenkungsfehler</string>
+    <string name="car_warn_abs">ABS-Fehler</string>
+    <string name="car_warn_esp">ESP-Fehler</string>
+    <string name="car_warn_gearbox">Getriebefehler, bitte reparieren lassen</string>
+    <string name="car_warn_additive">Partikelfilter-Additiv niedrig</string>
+    <string name="car_warn_battery">Fehler beim Laden der Batterie</string>
+    <string name="car_warn_airbag">Airbag- oder Gurtfehler</string>
+    <string name="car_warn_water_diesel">Wasser im Dieselfilter</string>
+    <string name="car_warn_engine_repair">Motorfehler, bitte reparieren lassen</string>
+    <string name="car_warn_pollution">Fehler im Abgassystem</string>
+    <string name="car_warn_open">Eine Tür, der Kofferraum, die Motorhaube oder die Tankklappe ist offen</string>
+    <string name="car_warn_tyres">Reifendruck niedrig</string>
+    <string name="car_warn_washer">Waschwasser niedrig</string>
+    <string name="car_warn_fuel">Kraftstoff niedrig</string>
+    <string name="car_warn_ice">Glättegefahr</string>
+    <string name="car_kind_tyres">Reifen</string>
+    <string name="car_kind_tyres_blurb">Druck und Temperatur jedes Reifens, von den Reifensensoren</string>
+    <string name="car_tyres_title">REIFEN</string>
+    <string name="car_tyres_waiting">Warte auf die Reifensensoren</string>
+    <string name="car_tyres_spare">Reserverad</string>
+    <string name="car_tyres_leak">Leck</string>
+    <string name="car_tyres_low">Druck zu niedrig</string>
+    <string name="car_tyres_high">Druck zu hoch</string>
+    <string name="car_tyres_hot">Zu heiß</string>
+    <string name="car_tyres_no_signal">Kein Signal</string>
+    <string name="car_tyres_sensor_battery">Sensorbatterie schwach</string>
+    <string name="car_tyres_alert">Reifenwarnung</string>
+    <string name="car_tyres_ok">Alle Reifen in Ordnung</string>
+    <string name="car_belt_fasten">Bitte anschnallen</string>
+
+    <!-- Registration certificate (CarProfile.withRegistration, CarSettingsDialog). -->
+    <string name="car_section_registration">Zulassung</string>
+    <string name="car_spec_plate">Kennzeichen</string>
+    <string name="car_spec_first_registration">Erstzulassung</string>
+    <string name="car_spec_vin">FIN</string>
+    <string name="car_crit_air">Crit\'Air %1$d</string>
+    <string name="car_crit_air_unclassed">Keine Crit\'Air-Plakette: zu alt für eine Einstufung</string>
+    <string name="car_inspection_due">Nächste HU vor dem %1$s</string>
+    <string name="car_inspection_unknown">Nächste HU: noch nicht bekannt</string>
+    <string name="car_registration_from_phone">Scanne den Fahrzeugschein in der Handy-App im Tab Auto, um das auszufüllen.</string>
+    <string name="car_registration_saved_plate">Zulassung von %1$s gespeichert</string>
+    <string name="car_registration_saved">Zulassung gespeichert</string>
+    <string name="car_warn_puncture">Reifenpanne, Auto anhalten</string>
+    <string name="car_warn_suspension">Fahrwerksfehler</string>
+    <string name="car_warn_brake_pads">Bremsbeläge abgenutzt</string>
+    <string name="car_warn_parking_brake">Fehler der Feststellbremse</string>
+    <string name="car_warn_cruise">Tempomat-Fehler</string>
+    <string name="car_warn_immobiliser">Wegfahrsperre-Fehler</string>
+    <string name="car_warn_steering_lock">Lenkradschloss-Fehler</string>
+    <string name="car_warn_hybrid">Fehler im Hybridsystem</string>
+    <string name="car_warn_headlight_levelling">Fehler der Scheinwerfereinstellung</string>
+    <string name="car_warn_driving_aid">Fehler eines Fahrassistenten</string>
+    <string name="car_warn_pollution_start">Abgasfehler: Der Motor springt eventuell nicht wieder an</string>
+    <string name="car_warn_bulb_dipped">Abblendlicht-Lampe defekt</string>
+    <string name="car_warn_bulb_main">Fernlicht-Lampe defekt</string>
+    <string name="car_warn_bulb_brake">Bremslicht-Lampe defekt</string>
+    <string name="car_warn_bulb_brake_middle">Dritte Bremsleuchte defekt</string>
+    <string name="car_warn_bulb_brake_right_rear">Bremslicht hinten rechts defekt</string>
+    <string name="car_warn_bulb_brake_left_rear">Bremslicht hinten links defekt</string>
+    <string name="car_warn_bulb_fog">Nebelleuchte defekt</string>
+    <string name="car_warn_bulb_indicator">Blinker-Lampe defekt</string>
+    <string name="car_warn_bulb_reversing">Rückfahrlicht-Lampe defekt</string>
+    <string name="car_warn_bulb_sidelight">Standlicht-Lampe defekt</string>
+    <string name="car_warn_tpms">Reifendruck wird nicht überwacht</string>
+    <string name="tpms_box_reset">Die Reifen meldeten nichts mehr: die TPMS-Box wurde neu verbunden</string>
+    <string name="car_warn_key_battery">Schlüsselbatterie schwach</string>
+    <string name="car_warn_more">und %1$d weitere</string>
+    <string name="car_map_back">Hinten</string>
+    <string name="car_map_front">Vorne</string>
+    <string name="car_map_top">Oben</string>
+    <string name="car3d_problem">Problem %1$d</string>
+    <string name="car3d_whole_car">Ganzes Auto</string>
+    <string name="car3d_drag_hint">Ziehen, um das Auto zu drehen</string>
+    <string name="car3d_details">Details</string>
+    <string name="car3d_kind">3D-Fahrzeugstatus</string>
+    <string name="car3d_kind_blurb">Ihr Auto in 3D mit seinen Problemen</string>
+    <string name="car3d_tile_no_model">Fügen Sie unter %1$s ein Autopaket mit 3D-Modell hinzu, um Ihr Auto hier zu sehen.</string>
+    <string name="mycar_view_back">hinten</string>
+    <string name="mycar_view_front">vorne</string>
+    <string name="mycar_ends_hint">Fotos von hinten und vorne, freigestellt: Die Kachel Fahrzeugprobleme zeigt darauf eine defekte Lampe</string>
+    <string name="mycar_add_back">Hinten</string>
+    <string name="mycar_add_front">Vorne</string>
+    <string name="car_verdict_stop">Sobald möglich anhalten</string>
+    <string name="car_verdict_drive">Sie können weiterfahren</string>
+    <string name="car_verdict_fine">Nichts zu melden</string>
+    <string name="car_verdict_unread">Noch nicht ausgelesen</string>
+    <string name="car_verdict_stop_hint">Ein Fehler verlangt, das Auto anzuhalten</string>
+    <string name="car_verdict_soon_hint">Bald reparieren lassen</string>
+    <string name="car_verdict_fine_hint">Kein Fehlercode und keine Warnung vom Auto</string>
+    <string name="car_verdict_unread_hint">OBD-Adapter verbinden, um den Motor auszulesen</string>
+    <string name="car_problem_from_car">DAS AUTO</string>
+    <string name="car_problem_from_code">MOTORCODE</string>
+    <string name="car_problem_with_ai">+ KI</string>
+</resources>

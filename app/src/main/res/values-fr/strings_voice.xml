@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What the car says by itself: Settings -> Alerts -> Voice (HandsFreeSettings.kt) -->
+    <string name="voice_section">Ce que dit la voiture</string>
+    <string name="voice_warnings">Alertes et conseils</string>
+    <string name="voice_warnings_detail">Moteur, batterie, filtre à particules, pauses, carburant, chaleur de l\'autoradio</string>
+    <string name="voice_messages">Messages</string>
+    <string name="voice_messages_detail">Affiche et annonce de qui vient un message.</string>
+    <string name="voice_faults">Nouveaux codes défaut</string>
+    <string name="voice_faults_detail">Dits par leur nom quand l\'analyse les trouve, une fois</string>
+    <string name="voice_limit_detail">Dit quand vous restez au-dessus de la limite, une fois par limite</string>
+    <string name="voice_weather">Alertes météo</string>
+    <string name="voice_weather_detail">Vigilances orange et rouge là où vous êtes et où vous allez</string>
+    <string name="voice_lpg">GPL bas</string>
+    <string name="voice_lpg_detail">Dit quand le second réservoir est presque vide</string>
+    <string name="voice_menu_quiet">Silence</string>
+    <string name="voice_menu_back">Voix de retour</string>
+    <string name="voice_where">Ce que la voiture dit d\'elle-même se règle dans Réglages, Alertes.</string>
+
+    <!-- Spoken -->
+    <string name="voice_say_message">Message de %1$s</string>
+    <string name="voice_no_message">Aucun message.</string>
+    <string name="voice_status_range">Il reste environ %1$d kilomètres de carburant.</string>
+    <string name="voice_status_no_faults">Aucun code défaut.</string>
+    <string name="voice_status_nothing">Rien à signaler.</string>
+    <string name="voice_quiet_on">Silence jusqu\'au prochain démarrage. Les alertes urgentes restent dites.</string>
+    <string name="voice_quiet_off">La voix est de retour.</string>
+    <string name="voice_no_position">La position n\'est pas encore connue.</string>
+    <string name="voice_no_fuel_prices">Pas de prix de carburant par ici.</string>
+    <plurals name="voice_fuel_station">
+        <item quantity="one">La station la moins chère près d\'ici est %1$s, à %2$d kilomètre.</item>
+        <item quantity="other">La station la moins chère près d\'ici est %1$s, à %2$d kilomètres.</item>
+    </plurals>
+    <string name="voice_guidance_stopped">Navigation arrêtée.</string>
+    <string name="voice_guidance_none">Aucune navigation en cours.</string>
+</resources>

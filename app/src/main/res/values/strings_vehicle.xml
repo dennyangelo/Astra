@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- OBD tiles: shared -->
+    <string name="vehicle_obd_not_connected">OBD not connected</string>
+    <string name="vehicle_connect">Connect</string>
+    <string name="vehicle_speed">Speed</string>
+    <string name="vehicle_rpm">RPM</string>
+    <string name="vehicle_coolant">Coolant</string>
+    <string name="vehicle_battery">Battery</string>
+    <string name="vehicle_fuel">Fuel</string>
+    <string name="vehicle_close">Close</string>
+    <string name="vehicle_cancel">Cancel</string>
+    <string name="vehicle_reset">Reset</string>
+    <string name="vehicle_capture_a">Capture A</string>
+    <string name="vehicle_capture_b">Capture B</string>
+
+    <!-- Telemetry tile -->
+    <string name="vehicle_telemetry_title">ENGINE GAUGES</string>
+    <string name="vehicle_live">Live</string>
+    <string name="vehicle_speed_caps">SPEED</string>
+    <string name="vehicle_rpm_caps">RPM</string>
+    <string name="vehicle_load">Load</string>
+
+    <!-- Fault codes tile -->
+    <string name="vehicle_fault_codes_title">CAR PROBLEMS</string>
+    <string name="vehicle_scan">Scan</string>
+    <string name="vehicle_clear">Erase codes</string>
+
+    <!-- OBD data tile -->
+    <string name="vehicle_obd_data_title">CAR DATA</string>
+    <string name="vehicle_intake_air">Intake air</string>
+    <string name="vehicle_throttle">Throttle</string>
+    <string name="vehicle_engine_load">Engine load</string>
+    <string name="vehicle_fuel_level">Fuel level</string>
+
+    <!-- Fuel & range tile -->
+    <string name="vehicle_fuel_range_title">FUEL &amp; RANGE</string>
+    <string name="vehicle_via_canbox">via car box</string>
+    <string name="vehicle_via_obd">via OBD</string>
+    <string name="vehicle_fuel_no_obd">This car\'s OBD doesn\'t report fuel. Learn it from the car box instead: needs root.</string>
+    <string name="vehicle_fuel_none">No fuel level yet. Connect the OBD adapter: not every car reports it.</string>
+    <string name="vehicle_find_fuel_signal">Find fuel signal</string>
+    <string name="vehicle_try_obd_fuel_pid">Try OBD fuel PID</string>
+    <string name="vehicle_km_to_empty">KM TO EMPTY</string>
+    <string name="vehicle_range_approx">≈ range</string>
+    <string name="vehicle_in_tank">In tank</string>
+    <string name="vehicle_avg_use">Avg consumption</string>
+    <string name="vehicle_learn_fuel">Learn fuel from the car box</string>
+    <string name="vehicle_recalibrate_fuel">Recalibrate fuel</string>
+    <string name="vehicle_find_range_signal">Read range from the car box</string>
+    <string name="vehicle_learn_range">Range from the car box</string>
+    <string name="vehicle_change_range">Change range signal</string>
+    <string name="vehicle_range_from_car">trip computer</string>
+
+    <!-- Fuel signal finder dialog -->
+    <string name="vehicle_finder_help">Set the level your dash gauge shows, tap Capture A, then close this and use the car normally. Days later, once the gauge has dropped a little, reopen, set the new value and tap Capture B. Capture A is saved across restarts. Only bytes that moved with the fuel are offered.</string>
+    <string name="vehicle_dash_reads">Dash reads</string>
+    <string name="vehicle_waiting_canbox">Waiting for car box data: needs root</string>
+    <string name="vehicle_finder_step_a">Set the fuel level your dash shows, then tap Capture A.</string>
+    <string name="vehicle_finder_step_b">Captured A at %1$d %%, saved. You can close this and drive normally, come back once the gauge drops a few %%, set the new value, then Capture B.</string>
+    <string name="vehicle_finder_same">A and B are at the same level. Capture B at a different fuel level.</string>
+    <string name="vehicle_finder_none">No byte tracked the change. Recapture B after a bigger drop.</string>
+    <string name="vehicle_finder_candidates">Bytes that moved with the fuel</string>
+    <string name="vehicle_finder_frame">frame %1$s · byte %2$d</string>
+    <string name="vehicle_finder_raw">%1$d → %2$d · full≈%3$d</string>
+    <string name="vehicle_forget_current">Forget current</string>
+
+    <!-- Range signal finder dialog -->
+    <string name="vehicle_range_finder_help">Open the head unit\'s trip computer and type the range (km to empty) it shows, then tap Search. Pick the signal whose live value keeps matching the trip computer.</string>
+    <string name="vehicle_range_car_shows">Trip computer shows</string>
+    <string name="vehicle_range_search">Search</string>
+    <string name="vehicle_range_none">No signal holds that value. Check the number, leave the trip computer open a few seconds and search again.</string>
+    <string name="vehicle_range_candidates">Signals holding that value: pick the one that follows the trip computer</string>
+    <string name="vehicle_range_frame">frame %1$s · bytes %2$d–%3$d</string>
+
+    <!-- OBD adapter picker -->
+    <string name="vehicle_select_adapter">Select OBD adapter</string>
+    <string name="vehicle_no_paired">No paired Bluetooth device and no USB adapter. Pair your OBD adapter in Bluetooth settings, or plug in a USB one.</string>
+    <string name="vehicle_bt_settings">Bluetooth settings</string>
+
+    <!-- OBD adapter status messages -->
+    <string name="vehicle_unknown_device">Unknown device</string>
+    <string name="vehicle_no_response">No response from adapter</string>
+    <string name="vehicle_no_dtc_answer">The engine computer didn\'t answer the fault-code request. Try again in a moment.</string>
+    <string name="vehicle_lamp_no_codes">The engine lamp is on but no code came through. Try again with the engine running.</string>
+    <string name="vehicle_pending">Pending</string>
+    <string name="vehicle_lamp_on">Engine lamp on</string>
+    <string name="vehicle_lamp_off">Engine lamp off</string>
+    <string name="vehicle_engine_off_hint">Engine off: with the ignition on, the engine lamp lights up as a self-test and goes out once the engine runs. The scan repeats by itself once the engine is running.</string>
+    <string name="vehicle_obd_scope">Standard OBD only sees engine and emissions faults; ABS, airbag and body warnings need Citroën\'s diagnostic tool.</string>
+    <string name="vehicle_clear_rejected">Adapter replied \"%1$s\". Turn ignition ON (engine off) and retry.</string>
+
+    <!-- Doors tile -->
+    <string name="vehicle_doors_title">DOORS</string>
+    <string name="vehicle_waiting_mcu">Waiting for car box data</string>
+    <string name="vehicle_waiting_mcu_root">Waiting for car box data: needs root</string>
+    <string name="vehicle_door_front_left">Front left</string>
+    <string name="vehicle_door_front_right">Front right</string>
+    <string name="vehicle_door_rear_left">Rear left</string>
+    <string name="vehicle_door_rear_right">Rear right</string>
+    <string name="vehicle_door_tailgate">Tailgate</string>
+    <string name="vehicle_door_bonnet">Bonnet</string>
+    <string name="vehicle_door_any_open">A door is open</string>
+    <string name="vehicle_doors_all_closed">All closed</string>
+    <string name="vehicle_door_open_caps">OPEN</string>
+    <string name="vehicle_door_closed">closed</string>
+
+    <!-- CAN monitor (debug tile) -->
+    <string name="vehicle_can_monitor_title">CAN MONITOR: find a signal</string>
+    <string name="vehicle_can_monitor_help">Doors CLOSED → Capture A. Then OPEN the door → Capture B. Only discrete signals that differ are shown.</string>
+    <string name="vehicle_can_a_closed">A ✓ closed</string>
+    <string name="vehicle_can_b_open">B ✓ open</string>
+    <string name="vehicle_can_prompt">Capture A (closed), then B (open) to compare.</string>
+    <string name="vehicle_can_no_diff">No clean discrete difference. Do it with the engine OFF so sensors don\'t drift, and keep the door open during Capture B.</string>
+    <string name="vehicle_can_row_closed">closed: %1$s</string>
+    <string name="vehicle_can_row_open">open: %1$s</string>
+
+    <!-- Fault code (DTC) descriptions: title + what to check -->
+    <string name="vehicle_dtc_p0300_title">Random/multiple cylinder misfire</string>
+    <string name="vehicle_dtc_p0300_fix">Check spark plugs &amp; coils (THP: coils are a known weak point), fuel injectors, and for vacuum leaks. Do plugs/coils as a set.</string>
+    <string name="vehicle_dtc_p0301_title">Cylinder 1 misfire</string>
+    <string name="vehicle_dtc_p0301_fix">Swap coil/plug from cyl 1 to another cyl; if the misfire follows, replace that coil/plug. Also check injector 1.</string>
+    <string name="vehicle_dtc_p0302_title">Cylinder 2 misfire</string>
+    <string name="vehicle_dtc_p0302_fix">Swap coil/plug to isolate; check injector 2 and compression.</string>
+    <string name="vehicle_dtc_p0303_title">Cylinder 3 misfire</string>
+    <string name="vehicle_dtc_p0303_fix">Swap coil/plug to isolate; check injector 3 and compression.</string>
+    <string name="vehicle_dtc_p0304_title">Cylinder 4 misfire</string>
+    <string name="vehicle_dtc_p0304_fix">Swap coil/plug to isolate; check injector 4 and compression.</string>
+    <string name="vehicle_dtc_p0016_title">Crankshaft/camshaft correlation (bank1 sensor A)</string>
+    <string name="vehicle_dtc_p0016_fix">Classic 1.6 THP stretched timing chain. Check chain, tensioner and cam/crank sensors. Often needs a timing chain kit.</string>
+    <string name="vehicle_dtc_p0017_title">Crank/cam correlation (bank1 sensor B)</string>
+    <string name="vehicle_dtc_p0017_fix">Likely stretched timing chain / tensioner (1.6 THP). Inspect chain &amp; sprockets.</string>
+    <string name="vehicle_dtc_p0011_title">Intake camshaft timing over-advanced (bank1)</string>
+    <string name="vehicle_dtc_p0011_fix">VVT/cam phaser or oil control valve. Check oil level/quality, VVT solenoid, and timing chain wear.</string>
+    <string name="vehicle_dtc_p0341_title">Camshaft position sensor range</string>
+    <string name="vehicle_dtc_p0341_fix">Check the cam sensor and its wiring; verify timing (chain) is correct.</string>
+    <string name="vehicle_dtc_p0340_title">Camshaft position sensor circuit</string>
+    <string name="vehicle_dtc_p0340_fix">Test/replace cam sensor; inspect connector and wiring.</string>
+    <string name="vehicle_dtc_p0299_title">Turbocharger underboost</string>
+    <string name="vehicle_dtc_p0299_fix">Common on THP/HDi. Check for boost leaks (hoses/intercooler), wastegate/turbo actuator, and the diverter valve.</string>
+    <string name="vehicle_dtc_p0234_title">Turbo overboost</string>
+    <string name="vehicle_dtc_p0234_fix">Check wastegate actuator sticking, boost solenoid, and for a stuck VNT (HDi).</string>
+    <string name="vehicle_dtc_p0087_title">Fuel rail pressure too low</string>
+    <string name="vehicle_dtc_p0087_fix">HDi: check fuel filter, low-pressure supply, high-pressure pump and rail pressure regulator; look for air/leaks.</string>
+    <string name="vehicle_dtc_p0089_title">Fuel pressure regulator performance</string>
+    <string name="vehicle_dtc_p0089_fix">Check the rail pressure regulator/metering valve and pump; inspect fuel filter.</string>
+    <string name="vehicle_dtc_p0093_title">Large fuel leak detected</string>
+    <string name="vehicle_dtc_p0093_fix">HDi: inspect injector leak-off, high-pressure pipes and pump seals for diesel leaks.</string>
+    <string name="vehicle_dtc_p0420_title">Catalyst efficiency below threshold (bank1)</string>
+    <string name="vehicle_dtc_p0420_fix">Often a worn catalytic converter or a lazy rear O2 sensor. Rule out exhaust leaks and misfires first.</string>
+    <string name="vehicle_dtc_p0401_title">EGR flow insufficient</string>
+    <string name="vehicle_dtc_p0401_fix">Clean or replace the EGR valve; check EGR cooler and passages for carbon (common on HDi).</string>
+    <string name="vehicle_dtc_p0402_title">EGR flow excessive</string>
+    <string name="vehicle_dtc_p0402_fix">Check EGR valve stuck open and its control; clean carbon build-up.</string>
+    <string name="vehicle_dtc_p2463_title">DPF soot accumulation too high</string>
+    <string name="vehicle_dtc_p2463_fix">HDi diesel: do a long highway run for regeneration; check DPF pressure sensor and additive (Eolys) level. May need forced regen.</string>
+    <string name="vehicle_dtc_p242f_title">DPF restriction (ash accumulation)</string>
+    <string name="vehicle_dtc_p242f_fix">DPF near end of life or blocked; may need forced regen or DPF cleaning/replacement.</string>
+    <string name="vehicle_dtc_p0113_title">Intake air temperature sensor high</string>
+    <string name="vehicle_dtc_p0113_fix">Check IAT sensor and wiring/connector; clean or replace the sensor (often in the MAF/intake).</string>
+    <string name="vehicle_dtc_p0128_title">Coolant below thermostat regulating temp</string>
+    <string name="vehicle_dtc_p0128_fix">Usually a stuck-open thermostat. Replace thermostat; verify coolant level and sensor.</string>
+    <string name="vehicle_dtc_p0135_title">O2 sensor heater (bank1 sensor1)</string>
+    <string name="vehicle_dtc_p0135_fix">Check the upstream O2 sensor heater circuit and fuse; replace the sensor if the heater is open.</string>
+    <string name="vehicle_dtc_p0130_title">O2 sensor circuit (bank1 sensor1)</string>
+    <string name="vehicle_dtc_p0130_fix">Inspect upstream O2 sensor and wiring; replace if lazy/faulty.</string>
+    <string name="vehicle_dtc_p0171_title">System too lean (bank1)</string>
+    <string name="vehicle_dtc_p0171_fix">Check for intake/vacuum leaks (common), dirty MAF, weak fuel pump/injectors.</string>
+    <string name="vehicle_dtc_p0172_title">System too rich (bank1)</string>
+    <string name="vehicle_dtc_p0172_fix">Check for leaking injectors, high fuel pressure, dirty MAF or faulty O2 sensor.</string>
+    <string name="vehicle_dtc_p0505_title">Idle air control system</string>
+    <string name="vehicle_dtc_p0505_fix">Clean throttle body; check for intake leaks and throttle motor operation.</string>
+    <string name="vehicle_dtc_p2100_title">Throttle actuator motor circuit</string>
+    <string name="vehicle_dtc_p2100_fix">Check throttle body motor and wiring; may need throttle body replacement.</string>
+
+    <!-- Fault codes not in the table: described from the code's structure -->
+    <string name="vehicle_dtc_unknown_code">Unknown code</string>
+    <string name="vehicle_dtc_fallback_title">%1$s %2$s fault: %3$s</string>
+    <string name="vehicle_dtc_fallback_fix">No stored description. Scan for related codes, check the affected circuit\'s sensor/wiring, and search \"%1$s Citroën C4 Picasso\" for model-specific advice.</string>
+    <string name="vehicle_dtc_system_powertrain">Powertrain</string>
+    <string name="vehicle_dtc_system_chassis">Chassis</string>
+    <string name="vehicle_dtc_system_body">Body</string>
+    <string name="vehicle_dtc_system_network">Network</string>
+    <string name="vehicle_dtc_system_unknown">Unknown</string>
+    <string name="vehicle_dtc_scope_generic">generic</string>
+    <string name="vehicle_dtc_scope_manufacturer">manufacturer-specific</string>
+    <string name="vehicle_dtc_area_fuel_air">fuel &amp; air metering</string>
+    <string name="vehicle_dtc_area_ignition">ignition / misfire</string>
+    <string name="vehicle_dtc_area_emissions">emissions / auxiliary</string>
+    <string name="vehicle_dtc_area_idle">speed / idle control</string>
+    <string name="vehicle_dtc_area_computer">computer / outputs</string>
+    <string name="vehicle_dtc_area_transmission">transmission</string>
+    <string name="vehicle_dtc_area_system">system</string>
+
+    <!-- Why the adapter is not connected -->
+    <string name="vehicle_obd_connecting_to">Connecting to %1$s…</string>
+    <string name="vehicle_obd_pairing_pin">Pairing: enter the adapter\'s PIN in the dialog</string>
+    <string name="vehicle_obd_switching_bt_on">Switching on the head unit\'s Bluetooth…</string>
+    <string name="vehicle_obd_adapter">Adapter: %1$s</string>
+    <string name="vehicle_choose_adapter">Choose adapter</string>
+    <string name="vehicle_err_bt_off">Bluetooth is off on the head unit</string>
+    <string name="vehicle_err_not_paired">%1$s is not paired with the head unit: tap OBD to pair it again</string>
+    <string name="vehicle_err_pairing_failed">Pairing with %1$s did not finish: tap OBD and enter its PIN</string>
+    <string name="vehicle_err_bt_still_off">The head unit\'s Bluetooth is off and won\'t switch on: restart the head unit, then tap OBD</string>
+    <string name="vehicle_err_bt_stuck">Android\'s Bluetooth on the head unit is stuck: restart the head unit, then tap OBD</string>
+    <string name="vehicle_err_refused">%1$s refused the connection: taken by a phone or another app, unpowered, or out of range</string>
+    <string name="vehicle_err_silent">%1$s connected but never answered: switch the ignition on, then tap OBD</string>
+    <string name="vehicle_usb_cable">USB cable</string>
+    <string name="vehicle_obd_usb_allow">Allow Astra to use the adapter in the dialog</string>
+    <string name="vehicle_err_usb_none">No USB adapter plugged in</string>
+    <string name="vehicle_err_usb_tap">Tap OBD to let Astra use %1$s</string>
+    <string name="vehicle_err_usb_denied">Astra was not allowed to use %1$s</string>
+    <string name="vehicle_err_usb_open">%1$s could not be opened: unplug it and plug it in again</string>
+    <string name="vehicle_err_usb_silent">%1$s never answered like an OBD adapter</string>
+    <string name="vehicle_err_phone_not_linked">OBD goes through the phone: connect the phone first</string>
+    <string name="vehicle_err_phone_no_adapter">OBD goes through the phone: choose the adapter in the companion</string>
+    <string name="vehicle_obd_asking_phone">Asking the phone for the adapter</string>
+    <string name="vehicle_err_phone_relay">The phone could not reach %1$s: check it is plugged in and paired with the phone</string>
+    <string name="vehicle_err_in_call">OBD is paused during the call and comes back when it ends</string>
+    <string name="vehicle_err_phone_aa">Android Auto on %1$s is blocking the OBD adapter</string>
+    <string name="vehicle_phone_aa_fix">How to fix</string>
+    <string name="vehicle_phone_aa_title">Android Auto is blocking OBD</string>
+    <string name="vehicle_phone_aa_body">The phone and the OBD adapter share the head unit\'s Bluetooth. Android Auto on the phone keeps trying to start without a cable and takes it over.</string>
+    <string name="vehicle_phone_aa_step1">On the phone, open Settings, then Apps, then Android Auto.</string>
+    <string name="vehicle_phone_aa_step2">Tap Permissions, then Nearby devices, and choose Don\'t allow.</string>
+    <string name="vehicle_phone_aa_step3">Turn the car off and on again.</string>
+    <string name="vehicle_phone_aa_note">Calls, music and Android Auto with a USB cable keep working.</string>
+    <string name="vehicle_phone_aa_say">Android Auto on %1$s is blocking OBD. The steps to fix it are on the screen.</string>
+    <string name="vehicle_err_permission">Bluetooth permission not granted</string>
+    <string name="vehicle_obd_connect_from_bar">Connect with the OBD button in the bar</string>
+    <string name="vehicle_recent_alerts">Recent alerts</string>
+    <string name="vehicle_speed_fix">Speed correction</string>
+    <string name="vehicle_speed_fix_detail">Added to the speed shown, from the car or from the GPS above 15 km/h, to match the speedometer</string>
+    <string name="vehicle_speed_fix_less">Lower the correction</string>
+    <string name="vehicle_speed_fix_more">Raise the correction</string>
+    <string name="vehicle_speed_fix_now">Speed now: %1$d km/h. Adjust until it matches your speedometer.</string>
+    <string name="vehicle_speed_fix_not_connected">Connect the OBD adapter to see the corrected speed live.</string>
+    <string name="vehicle_clear_confirm_title">Erase the fault codes?</string>
+    <string name="vehicle_clear_confirm_body">They are erased from the car for good. A garage needs them to find a fault.</string>
+    <string name="vehicle_err_unit_bt_aa">A phone\'s wireless Android Auto keeps the unit\'s Bluetooth busy, so %1$s can\'t connect: turn wireless Android Auto off on the phone</string>
+    <string name="vehicle_err_unit_bt_restarted">The unit\'s Bluetooth was stuck and has been restarted: %1$s connects again in a minute</string>
+    <string name="vehicle_fuel_no_obd_bus">This car\'s OBD doesn\'t report fuel. Learn it from the car box instead.</string>
+</resources>

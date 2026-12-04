@@ -1,0 +1,39 @@
+# Gradle
+.gradle/
+build/
+app/build/
+
+# Android build outputs
+*.apk
+# The firmware volume overlay, built by tools/volume-overlay/build.sh and shipped in the GitHub edition.
+!app/src/github/assets/volume_overlay.apk
+*.aab
+*.ap_
+*.dex
+
+# Local machine config (contains the local SDK path)
+local.properties
+
+# Signing keys: the repository is public
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+captures/
+
+# Keep the Gradle wrapper jar tracked
+!gradle/wrapper/gradle-wrapper.jar
+
+# GLB edit backups
+*.glb.bak
+
+# Kotlin 2 compiler session files
+.kotlin/
+
+# detect.py fetches the vehicle model itself, checked against its fingerprint.
+tools/roadwatch-replay/efficientdet_*.tflite
