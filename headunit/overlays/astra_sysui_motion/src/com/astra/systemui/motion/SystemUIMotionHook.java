@@ -67,7 +67,8 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
 
     private String lastLoggedState = "";
     private boolean qsClosingAnim = false;
-    private View trackedPanel = null;
+    private long lastOpenAnimAt = 0L;
+    private View trackedQs = null;
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable {
@@ -264,38 +265,30 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
 
     private void hookQuickSettingsMotion(ClassLoader cl) {
         try {
+            Class<?> qsCls = XposedHelpers.findClass(
+                    "com.android.systemui.qs.QSContainerImpl", cl);
+            XposedBridge.hookAllMethods(qsCls, "onFinishInflate", new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    trackedQs = (View) param.thisObject;
+                    XposedBridge.log("AstraSystemUIMotion: QSContainerImpl ready");
+                }
+            });
+
             Class<?> npvCls = XposedHelpers.findClass(
                     "com.android.systemui.statusbar.phone.NotificationPanelView", cl);
 
             XposedBridge.hookAllMethods(npvCls, "onFinishInflate", new XC_MethodHook() {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
-                    final View panel = (View) param.thisObject;
-                    trackedPanel = panel;
                     XposedBridge.log("AstraSystemUIMotion: NotificationPanelView.onFinishInflate");
-                    View parent = (View) panel.getParent();
-                    if (parent != null) {
-                        parent.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
-                            private int lastParentH = 0;
-                            @Override
-                            public void onLayoutChange(View v, int l, int t, int r, int b,
-                                                       int ol, int ot, int or, int ob) {
-                                int curH = b - t;
-                                if (lastParentH > 0 && lastParentH <= 180 && curH > 300) {
-                                    XposedBridge.log("AstraSystemUIMotion: shade expanded " + lastParentH + "->" + curH);
-                                    slideOpenPanel(panel);
-                                }
-                                lastParentH = curH;
-                            }
-                        });
-                    }
                 }
             });
 
             XposedBridge.hookAllMethods(npvCls, "expandWithQs", new XC_MethodHook() {
                 @Override
                 protected void beforeHookedMethod(MethodHookParam param) {
-                    slideOpenPanel((View) param.thisObject);
+                    slideOpenQs((View) param.thisObject);
                 }
             });
 
@@ -303,7 +296,7 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
                     if (param.args != null && param.args.length > 0 && Boolean.TRUE.equals(param.args[0])) {
-                        slideOpenPanel((View) param.thisObject);
+                        slideOpenQs((View) param.thisObject);
                     }
                 }
             });
@@ -314,9 +307,24 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                     if (param.args != null && param.args.length >= 2 && param.args[1] instanceof Integer) {
                         int type = (Integer) param.args[1];
                         if (type == 0) {
-                            slideOpenPanel((View) param.thisObject);
+                            slideOpenQs((View) param.thisObject);
                         }
                     }
+                }
+            });
+
+            Class<?> sbCls = XposedHelpers.findClass(
+                    "com.android.systemui.statusbar.phone.StatusBar", cl);
+            XposedBridge.hookAllMethods(sbCls, "animateExpandSettingsPanel", new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    slideOpenQs(trackedQs);
+                }
+            });
+            XposedBridge.hookAllMethods(sbCls, "animateExpandNotificationsPanel", new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    slideOpenQs(trackedQs);
                 }
             });
 
@@ -325,21 +333,22 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
             XposedBridge.hookAllMethods(panelCls, "collapse", new XC_MethodHook() {
                 @Override
                 protected void beforeHookedMethod(final MethodHookParam param) {
-                    final View panel = (View) param.thisObject;
-                    if (qsClosingAnim || !panel.isShown() || panel.getHeight() <= 100) return;
+                    final View target = trackedQs != null ? trackedQs : (View) param.thisObject;
+                    if (qsClosingAnim || !target.isShown()) return;
                     qsClosingAnim = true;
                     param.setResult(null);
-                    panel.animate().cancel();
-                    panel.setLayerType(View.LAYER_TYPE_HARDWARE, null);
-                    panel.animate()
-                            .translationY(-panel.getHeight())
-                            .setDuration(260L)
+                    target.animate().cancel();
+                    target.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+                    float dist = target.getHeight() > 100 ? -target.getHeight() : -720f;
+                    target.animate()
+                            .translationY(dist)
+                            .setDuration(420L)
                             .setInterpolator(new PathInterpolator(0.4f, 0f, 0.2f, 1f))
                             .withEndAction(new Runnable() {
                                 @Override
                                 public void run() {
-                                    panel.setTranslationY(0f);
-                                    panel.setLayerType(View.LAYER_TYPE_NONE, null);
+                                    target.setTranslationY(0f);
+                                    target.setLayerType(View.LAYER_TYPE_NONE, null);
                                     try {
                                         XposedBridge.invokeOriginalMethod(param.method, param.thisObject, param.args);
                                     } catch (Throwable ignored) {
@@ -355,22 +364,25 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
         }
     }
 
-    private void slideOpenPanel(final View panel) {
-        if (panel == null) return;
-        trackedPanel = panel;
+    private void slideOpenQs(final View fallbackView) {
+        final View target = trackedQs != null ? trackedQs : fallbackView;
+        if (target == null) return;
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - lastOpenAnimAt < 250L) return;
+        lastOpenAnimAt = now;
         qsClosingAnim = false;
-        panel.animate().cancel();
-        float h = panel.getHeight() > 100 ? panel.getHeight() : 900f;
-        panel.setLayerType(View.LAYER_TYPE_HARDWARE, null);
-        panel.setTranslationY(-h * 0.65f);
-        panel.animate()
+        target.animate().cancel();
+        float h = target.getHeight() > 100 ? target.getHeight() : 720f;
+        target.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        target.setTranslationY(-h * 0.75f);
+        target.animate()
                 .translationY(0f)
-                .setDuration(300L)
+                .setDuration(520L)
                 .setInterpolator(EASE_OUT)
                 .withEndAction(new Runnable() {
                     @Override
                     public void run() {
-                        panel.setLayerType(View.LAYER_TYPE_NONE, null);
+                        target.setLayerType(View.LAYER_TYPE_NONE, null);
                     }
                 })
                 .start();
