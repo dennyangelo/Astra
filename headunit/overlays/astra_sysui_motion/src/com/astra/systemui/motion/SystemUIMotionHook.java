@@ -41,8 +41,8 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
 
     private static final String SYSUI_PKG = "com.android.systemui";
     private static final int SLOT_DP = 64;
-    private static final int EDGE_DP = 18;
-    private static final int RIGHT_PAD_DP = 64;
+    private static final int EDGE_DP = 8;
+    private static final int RIGHT_PAD_DP = 68;
     private static final int WIFI_INK_HALF_PX = 9;
     private static final int BT_INK_HALF_PX = 7;
     private static final int CAPTION_GAP_PX = 6;
@@ -105,6 +105,15 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
         float density = ctx.getResources().getDisplayMetrics().density;
         int widthPx = ctx.getResources().getDisplayMetrics().widthPixels;
         int edge = Math.round(EDGE_DP * density);
+        // Align left/right status bar contents flush to edges (8dp)
+        try {
+            int contentsId = ctx.getResources().getIdentifier("status_bar_contents", "id", SYSUI_PKG);
+            View contents = contentsId != 0 ? bar.findViewById(contentsId) : null;
+            if (contents != null) {
+                contents.setPadding(edge, contents.getPaddingTop(), edge, contents.getPaddingBottom());
+            }
+        } catch (Throwable ignored) {
+        }
         int slot = Math.round(SLOT_DP * density);
         int rightPad = Math.round(RIGHT_PAD_DP * density);
         int wifiC = widthPx - edge - rightPad - slot / 2;
