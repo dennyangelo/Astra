@@ -7,9 +7,11 @@ import android.graphics.BlendMode;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
+import android.media.AudioManager;
 import android.os.SystemClock;
 import android.util.Log;
 import android.view.Choreographer;
@@ -149,6 +151,14 @@ public class GlowView extends View {
     private final Paint mTubeBlit = new Paint();
     private final Paint mGlowBlit = new Paint();
     private final RectF mGlowDst = new RectF();
+    private final Paint mWaveBloomPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mWaveMidPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mWaveCorePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mTipPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path mWavePath = new Path();
+    private final AudioManager mAudioMgr;
+    private float mVol = 0.5f;
+    private int mVolTick = 0;
 
     private AudioMeter mMeter;
     private boolean mProbe;      // solid rect: proves the window sits on top
@@ -203,6 +213,34 @@ public class GlowView extends View {
         mTubeBlit.setBlendMode(BlendMode.PLUS);
         mGlowBlit.setFilterBitmap(true);
         mGlowBlit.setBlendMode(BlendMode.PLUS);
+
+        mAudioMgr = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+
+        mWaveBloomPaint.setStyle(Paint.Style.STROKE);
+        mWaveBloomPaint.setStrokeCap(Paint.Cap.ROUND);
+        mWaveBloomPaint.setStrokeJoin(Paint.Join.ROUND);
+        mWaveBloomPaint.setStrokeWidth(11f);
+        mWaveBloomPaint.setColor(0x88FF0000);
+        mWaveBloomPaint.setBlendMode(BlendMode.PLUS);
+
+        mWaveMidPaint.setStyle(Paint.Style.STROKE);
+        mWaveMidPaint.setStrokeCap(Paint.Cap.ROUND);
+        mWaveMidPaint.setStrokeJoin(Paint.Join.ROUND);
+        mWaveMidPaint.setStrokeWidth(4.2f);
+        mWaveMidPaint.setColor(0xFFFF1A1A);
+        mWaveMidPaint.setBlendMode(BlendMode.PLUS);
+
+        mWaveCorePaint.setStyle(Paint.Style.STROKE);
+        mWaveCorePaint.setStrokeCap(Paint.Cap.ROUND);
+        mWaveCorePaint.setStrokeJoin(Paint.Join.ROUND);
+        mWaveCorePaint.setStrokeWidth(1.6f);
+        mWaveCorePaint.setColor(0xFFFFE8D0);
+        mWaveCorePaint.setBlendMode(BlendMode.PLUS);
+
+        mTipPaint.setShader(new RadialGradient(0f, 0f, 36f,
+                new int[]{0xFFFFFFFF, 0xCCFF2200, 0x44FF0000, 0x00FF0000},
+                new float[]{0f, 0.25f, 0.6f, 1f}, Shader.TileMode.CLAMP));
+        mTipPaint.setBlendMode(BlendMode.PLUS);
     }
 
     /**
@@ -344,8 +382,16 @@ public class GlowView extends View {
         mPhase += dt * (0.34f + 0.62f * mEnergy);
         if (mPhase > 10000f) mPhase -= 10000f;
 
-        float want = (mProbe || quietFor < SILENCE_MS) ? 1f : 0f;
+        float want = (mProbe || quietFor < SILENCE_MS) ? 1f : 0.28f;
         mAlpha += (want - mAlpha) * (1f - (float) Math.exp(-FADE_RATE * dt));
+
+        // Smoothly track STREAM_MUSIC volume so the waveform & glow fill up to the exact volume level
+        if (mAudioMgr != null && (++mVolTick % 3 == 0)) {
+            int maxV = mAudioMgr.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+            int curV = mAudioMgr.getStreamVolume(AudioManager.STREAM_MUSIC);
+            float targetVol = maxV > 0 ? Math.max(0.06f, Math.min(1f, curV / (float) maxV)) : 0.5f;
+            mVol += (targetVol - mVol) * (1f - (float) Math.exp(-14f * dt));
+        }
     }
 
     /** Clamped paint alpha: no layer can overflow the 0..255 range. */
@@ -378,32 +424,63 @@ public class GlowView extends View {
         final float cy = mCap.centerY();
         final float halfH = (mCap.bottom - mCap.top) * 0.5f;
         final float w = mCap.right - mCap.left;
+        final float activeRight = mCap.left + w * mVol;
 
-        /* light centre: two slow sines, kept well away from the capsule ends so
-           it can never be read as a volume marker */
-        final float hx = mCap.left + w * (0.5f
-                + DRIFT_X * (float) Math.sin(mPhase)
-                + DRIFT_X * 0.4f * (float) Math.sin(mPhase * 2.3f + 1.1f));
-        final float hy = cy + halfH * DRIFT_Y * (float) Math.sin(mPhase * 1.7f + 0.4f)
-                * (0.3f + 0.7f * e);
+        // Clip intense glow + 60fps waveform strictly up to the current volume level
+        c.save();
+        c.clipRect(mCap.left - 8f, 0f, activeRight + 4f, getHeight());
 
-        /* 1. tube rim: baked, only its alpha follows the energy */
-        mTubeBlit.setAlpha(alpha(255f * a * (8f + 34f * e) / TUBE_MAX));
+        /* 1. tube rim up to volume level */
+        mTubeBlit.setAlpha(alpha(255f * a * (14f + 36f * e) / TUBE_MAX));
         c.drawBitmap(mTubeBmp, 0f, 0f, mTubeBlit);
 
-        /* 2. glow: one scaled, alpha-modulated blit of the baked composite
-              (ambient + spill + halo + core). Louder means bigger and brighter,
-              which is exactly what the baked falloff renders as. */
-        final float s = GLOW_SCALE_MIN + GLOW_SCALE_RANGE * (e + 0.35f * f);
+        /* 2. intense reactive glow sweeping inside the volume bar */
+        final float hx = mCap.left + (activeRight - mCap.left) * (0.55f + 0.35f * (float) Math.sin(mPhase * 1.4f));
+        final float hy = cy + halfH * DRIFT_Y * (float) Math.sin(mPhase * 1.7f + 0.4f) * (0.3f + 0.7f * e);
+        final float s = GLOW_SCALE_MIN + GLOW_SCALE_RANGE * (e + 0.45f * f);
         final float dw = mTubeBmp.getWidth() * s * 0.5f;
         final float dh = mTubeBmp.getHeight() * s * 0.5f;
         mGlowDst.set(hx - dw, hy - dh, hx + dw, hy + dh);
-        mGlowBlit.setAlpha(alpha(255f * a * (88f + 120f * e + 46f * f) / GLOW_MAX));
+        mGlowBlit.setAlpha(alpha(255f * a * (110f + 130f * e + 55f * f) / GLOW_MAX));
         c.drawBitmap(mGlowBmp, null, mGlowDst, mGlowBlit);
 
-        /* 3. soft border: dissolve whatever ran into the window edge
-              (clamped to the mask size, so a shrunken window can never repeat
-              the fully-erasing last row/column of the BitmapShader) */
+        /* 3. 60fps reactive multi-harmonic waveform inside the active volume region */
+        float span = activeRight - mCap.left - 6f;
+        if (span > 12f) {
+            mWavePath.rewind();
+            final int pts = 28;
+            final float amp = halfH * (0.18f + 0.68f * Math.min(1f, e + 0.4f * f));
+            final float p = mPhase * 11f;
+            for (int i = 0; i <= pts; i++) {
+                float u = i / (float) pts;
+                float x = mCap.left + 3f + span * u;
+                float env = (float) Math.sin(u * Math.PI);
+                float wave = 0.55f * (float) Math.sin(u * 14f - p)
+                        + 0.30f * (float) Math.sin(u * 27f + p * 1.3f)
+                        + 0.15f * (float) Math.cos(u * 41f - p * 0.7f);
+                float y = cy + wave * amp * env;
+                if (i == 0) mWavePath.moveTo(x, y);
+                else mWavePath.lineTo(x, y);
+            }
+            mWaveBloomPaint.setAlpha(alpha(255f * a * (0.45f + 0.55f * e)));
+            mWaveMidPaint.setAlpha(alpha(255f * a * (0.65f + 0.35f * e)));
+            mWaveCorePaint.setAlpha(alpha(255f * a * (0.40f + 0.60f * Math.min(1f, e + f))));
+            c.drawPath(mWavePath, mWaveBloomPaint);
+            c.drawPath(mWavePath, mWaveMidPaint);
+            c.drawPath(mWavePath, mWaveCorePaint);
+        }
+        c.restore();
+
+        /* 4. glowing volume-level tip orb */
+        c.save();
+        c.translate(activeRight, cy);
+        float tipScale = 0.65f + 0.45f * Math.min(1f, e + f);
+        c.scale(tipScale, tipScale);
+        mTipPaint.setAlpha(alpha(255f * Math.max(0.45f, a)));
+        c.drawCircle(0f, 0f, 36f, mTipPaint);
+        c.restore();
+
+        /* 5. soft border fade */
         c.drawRect(0f, 0f, Math.min(getWidth(), WIN_W), Math.min(getHeight(), WIN_H),
                 mFadePaint);
 

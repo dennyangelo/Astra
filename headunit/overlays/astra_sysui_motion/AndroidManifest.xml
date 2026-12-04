@@ -12,6 +12,6 @@
         <meta-data android:name="xposedmodule" android:value="true" />
         <meta-data android:name="xposeddescription" android:value="60fps Quick Settings slide motion and zero-lag Wi-Fi/BT labels in SystemUI" />
         <meta-data android:name="xposedminversion" android:value="82" />
-        <meta-data android:name="xposedscope" android:value="com.android.systemui" />
+        <meta-data android:name="xposedscope" android:value="com.android.systemui,com.qf.navigationbar" />
     </application>
 </manifest>

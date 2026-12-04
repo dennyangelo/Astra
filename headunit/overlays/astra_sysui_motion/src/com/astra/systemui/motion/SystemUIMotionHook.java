@@ -40,6 +40,7 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
 public class SystemUIMotionHook implements IXposedHookLoadPackage {
 
     private static final String SYSUI_PKG = "com.android.systemui";
+    private static final String NAVBAR_PKG = "com.qf.navigationbar";
     private static final int SLOT_DP = 64;
     private static final int EDGE_DP = 8;
     private static final int RIGHT_PAD_DP = 68;
@@ -72,12 +73,94 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable {
+        if (NAVBAR_PKG.equals(lpparam.packageName)) {
+            XposedBridge.log("AstraSystemUIMotion: hooking com.qf.navigationbar");
+            hookNavBarButtons();
+            return;
+        }
         if (!SYSUI_PKG.equals(lpparam.packageName)) return;
         XposedBridge.log("AstraSystemUIMotion: hooking com.android.systemui");
 
         hookStatusBarLabels(lpparam.classLoader);
         hookQuickSettingsMotion(lpparam.classLoader);
         hookQsTileColorAndProfile(lpparam.classLoader);
+    }
+
+    private void hookNavBarButtons() {
+        try {
+            XposedBridge.hookAllMethods(ViewGroup.class, "onAttachedToWindow", new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    try {
+                        attachNavTouchRecursive((View) param.thisObject);
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+        } catch (Throwable t) {
+            XposedBridge.log("AstraSystemUIMotion nav hook err: " + t);
+        }
+    }
+
+    private void attachNavTouchRecursive(View v) {
+        if (v == null) return;
+        if (v.isClickable() && v.getTag(TAG_ATTACHED) == null) {
+            v.setTag(TAG_ATTACHED, Boolean.TRUE);
+            v.setOnTouchListener(new View.OnTouchListener() {
+                @Override
+                public boolean onTouch(View view, MotionEvent ev) {
+                    int act = ev.getActionMasked();
+                    if (act == MotionEvent.ACTION_DOWN) {
+                        view.animate().cancel();
+                        view.animate().scaleX(0.88f).scaleY(0.88f)
+                                .setDuration(100L).setInterpolator(EASE_OUT).start();
+                        sweepRedLight(view);
+                    } else if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) {
+                        view.animate().cancel();
+                        view.animate().scaleX(1f).scaleY(1f)
+                                .setDuration(240L).setInterpolator(EASE_OUT).start();
+                    }
+                    return false;
+                }
+            });
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) v;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                attachNavTouchRecursive(vg.getChildAt(i));
+            }
+        }
+    }
+
+    private void sweepRedLight(final View target) {
+        if (target == null) return;
+        final int w = target.getWidth();
+        final int h = target.getHeight();
+        if (w <= 0 || h <= 0) return;
+        final android.graphics.drawable.GradientDrawable sweep = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+                new int[]{0xCCFF0000, 0x55FF3333, 0x00FF0000});
+        sweep.setCornerRadius(14f * target.getResources().getDisplayMetrics().density);
+        sweep.setBounds(0, 0, w, h);
+        target.getOverlay().add(sweep);
+        ValueAnimator va = ValueAnimator.ofInt(220, 0);
+        va.setDuration(320L);
+        va.setInterpolator(EASE_OUT);
+        va.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(ValueAnimator anim) {
+                int a = (Integer) anim.getAnimatedValue();
+                sweep.setAlpha(a);
+                target.invalidate();
+            }
+        });
+        va.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                target.getOverlay().remove(sweep);
+            }
+        });
+        va.start();
     }
 
     private void hookStatusBarLabels(ClassLoader cl) {
