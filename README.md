@@ -1,4 +1,4 @@
-# Astra — Custom 3D Launcher & Link Suite (QF001 K706 / UIS7862A)
+# Astra — Custom 3D Launcher & Link Suite (QF001 K706 (Vertical) / UIS7862A)
 
 Custom **Opel Astra** Android headunit launcher, 3D vehicle modal system, and wireless phone companion (**Astra Link**) built specifically for portrait **QF001 K706 (UIS7862A, 768×1024)** Android 10 headunits.
 
