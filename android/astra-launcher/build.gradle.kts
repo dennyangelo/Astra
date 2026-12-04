@@ -23,8 +23,8 @@ android {
         targetSdk = 36
         // Version is driven by CI (the Actions run number) so each build is
         // newer than the last; defaults keep local builds working.
-        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "1.0"
+        versionCode = (System.getenv("VERSION_CODE") ?: "205").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "1.0.205"
 
         // Where the in-app updater looks for new releases.
         buildConfigField("String", "GITHUB_OWNER", "\"dennyangelo\"")

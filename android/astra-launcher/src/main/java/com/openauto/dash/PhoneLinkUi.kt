@@ -324,6 +324,48 @@ internal fun PhonePane() {
         "Active: ${CarSyncConfig.activeProfileLabel(context)}"
     ) { CarSyncConfig.openChooseProfile(context) }
 
+    val activeProfile = CarSyncConfig.activeProfileLabel(context)
+    var linkedGoogle by remember(activeProfile) { mutableStateOf(CarSyncConfig.googleAccountForProfile(context, activeProfile)) }
+    var pickingGoogle by remember { mutableStateOf(false) }
+    SettingsRow(
+        Icons.Filled.PhoneAndroid,
+        "YouTube Google Account",
+        if (linkedGoogle.isNotBlank()) "$activeProfile -> $linkedGoogle" else "Link a Google account to $activeProfile"
+    ) { pickingGoogle = true }
+    if (pickingGoogle) {
+        val accounts = remember { CarSyncConfig.googleAccountsOnUnit(context) }
+        AlertDialog(
+            onDismissRequest = { pickingGoogle = false },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = { Text("YouTube account ($activeProfile)", color = MaterialTheme.colorScheme.onSurface) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (accounts.isEmpty()) {
+                        Text("No Google accounts found on this headunit. Add one in Android Settings -> Accounts.", color = DashColors.Muted)
+                    } else {
+                        accounts.forEach { email ->
+                            TextButton(
+                                onClick = {
+                                    CarSyncConfig.setGoogleAccountForProfile(context, activeProfile, email)
+                                    linkedGoogle = email
+                                    pickingGoogle = false
+                                },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(email, color = if (email == linkedGoogle) DashColors.AccentInk else MaterialTheme.colorScheme.onSurface)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { pickingGoogle = false }) {
+                    Text("Close", color = DashColors.Muted)
+                }
+            }
+        )
+    }
+
     Spacer(Modifier.height(8.dp))
     SettingsSection("Astra Link Sync")
     var ytCast by remember { mutableStateOf(CarSyncConfig.youtubeCastSync(context)) }

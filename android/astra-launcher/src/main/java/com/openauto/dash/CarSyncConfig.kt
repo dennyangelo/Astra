@@ -1,8 +1,12 @@
 package com.openauto.dash
 
+import android.accounts.AccountManager
 import android.content.Context
 import android.content.Intent
+import android.database.ContentObserver
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.widget.Toast
 import com.openauto.dash.link.Destination
@@ -32,6 +36,8 @@ object CarSyncConfig {
 
     private var lastMediaKey: String = ""
     private var lastMediaAt: Long = 0L
+    private var lastSwitchedAccount: String = ""
+    private var profileObserverStarted = false
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -95,8 +101,78 @@ object CarSyncConfig {
                 Settings.Global.putString(cr, "qf_active_profile_name", cleanName)
                 Settings.Global.putString(cr, "qf_active_profile_ip", cleanIp)
                 Settings.Global.putString(cr, "qf_pairing_mode", "0")
+                syncYouTubeAccountForProfile(context, cleanName)
+            } else {
+                syncYouTubeAccountForProfile(context, active)
             }
             context.sendBroadcast(Intent("com.qf.systemui.REFRESH_PROFILE_TILE"))
+        }
+    }
+
+    fun googleAccountsOnUnit(context: Context): List<String> {
+        val fromMgr = runCatching {
+            AccountManager.get(context).getAccountsByType("com.google").map { it.name }.distinct()
+        }.getOrDefault(emptyList())
+        return fromMgr
+    }
+
+    fun googleAccountForProfile(context: Context, profileName: String): String {
+        val key = "yt_google_acct_${profileName.trim().lowercase()}"
+        val saved = prefs(context).getString(key, "").orEmpty().trim()
+        if (saved.isNotBlank()) return saved
+        val firstWord = profileName.trim().split(' ', '_', '-').firstOrNull()?.lowercase().orEmpty()
+        if (firstWord.length >= 3) {
+            val matched = googleAccountsOnUnit(context).firstOrNull { it.lowercase().contains(firstWord) }
+            if (!matched.isNullOrBlank()) return matched
+        }
+        return ""
+    }
+
+    fun setGoogleAccountForProfile(context: Context, profileName: String, email: String) {
+        val key = "yt_google_acct_${profileName.trim().lowercase()}"
+        prefs(context).edit().putString(key, email.trim()).apply()
+        syncYouTubeAccountForProfile(context, profileName)
+    }
+
+    fun startProfileObserver(context: Context) {
+        if (profileObserverStarted) return
+        profileObserverStarted = true
+        val appCtx = context.applicationContext
+        runCatching {
+            val uri = Settings.Global.getUriFor("qf_active_profile_name")
+            appCtx.contentResolver.registerContentObserver(uri, false, object : ContentObserver(Handler(Looper.getMainLooper())) {
+                override fun onChange(selfChange: Boolean) {
+                    val active = activeProfileLabel(appCtx)
+                    if (active != "Any paired phone") {
+                        syncYouTubeAccountForProfile(appCtx, active)
+                    }
+                }
+            })
+        }
+    }
+
+    fun syncYouTubeAccountForProfile(context: Context, profileName: String) {
+        val email = googleAccountForProfile(context, profileName)
+        if (email.isBlank() || email == lastSwitchedAccount) return
+        if (!PrivilegedShell.access.value.shell) return
+        lastSwitchedAccount = email
+        val safeEmail = email.replace("'", "").replace("\"", "").replace("&", "")
+        syncScope.launch {
+            val cmd = """
+                for pkg in com.google.android.youtube com.google.android.apps.youtube.music; do
+                  f="/data/data/${'$'}pkg/shared_prefs/youtube.xml"
+                  if [ -f "${'$'}f" ]; then
+                    if grep -q 'name="user_account"' "${'$'}f"; then
+                      sed -i 's|<string name="user_account">[^<]*</string>|<string name="user_account">$safeEmail</string>|g' "${'$'}f"
+                    else
+                      sed -i 's|</map>|    <string name="user_account">$safeEmail</string>\n</map>|' "${'$'}f"
+                    fi
+                    sed -i 's|<boolean name="user_signed_out" value="true" />|<boolean name="user_signed_out" value="false" />|g' "${'$'}f"
+                    am force-stop "${'$'}pkg" >/dev/null 2>&1 || true
+                  fi
+                done
+            """.trimIndent()
+            runCatching { DockShell.shell(context, cmd, 8L) }
         }
     }
 
@@ -140,8 +216,14 @@ object CarSyncConfig {
         lastMediaAt = now
 
         val targetPkg = if (isYtMusic) YTM_PKG else YT_PKG
-        val launchIntent = if (msg.url.isNotBlank()) {
-            Intent(Intent.ACTION_VIEW, Uri.parse(msg.url)).apply {
+        val finalUrl = if (msg.url.isNotBlank() && msg.positionMs >= 3_000L && !msg.url.contains("t=")) {
+            val sep = if (msg.url.contains("?")) "&" else "?"
+            "${msg.url}${sep}t=${msg.positionMs / 1000L}s"
+        } else {
+            msg.url
+        }
+        val launchIntent = if (finalUrl.isNotBlank()) {
+            Intent(Intent.ACTION_VIEW, Uri.parse(finalUrl)).apply {
                 setPackage(targetPkg)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
@@ -160,6 +242,14 @@ object CarSyncConfig {
         }
 
         val launched = runCatching { context.startActivity(launchIntent); true }.getOrDefault(false)
+        if (launched) {
+            syncScope.launch {
+                delay(1400L)
+                val am = context.getSystemService(android.media.AudioManager::class.java) ?: return@launch
+                am.dispatchMediaKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_MEDIA_PLAY))
+                am.dispatchMediaKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, android.view.KeyEvent.KEYCODE_MEDIA_PLAY))
+            }
+        }
         if (!launched && query.isNotBlank()) {
             val webUrl = if (isYtMusic) {
                 "https://music.youtube.com/search?q=${Uri.encode(query)}"

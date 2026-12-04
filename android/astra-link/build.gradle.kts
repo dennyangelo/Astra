@@ -18,8 +18,8 @@ android {
         applicationId = "com.astra.dash.companion"
         minSdk = 29
         targetSdk = 36
-        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "1.0"
+        versionCode = (System.getenv("VERSION_CODE") ?: "205").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "1.0.205"
     }
 
     // Same two editions as the launcher (app/build.gradle.kts). "github" updates

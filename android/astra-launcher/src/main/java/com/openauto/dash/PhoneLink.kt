@@ -344,6 +344,7 @@ object PhoneLink {
         _phones.value = readPhones(app)
         _carrier.value = LinkCarrier.parse(app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_CARRIER, null))
         refreshIdleState()
+        CarSyncConfig.startProfileObserver(app)
         app.getSystemService(ConnectivityManager::class.java)?.registerDefaultNetworkCallback(
             object : ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: Network) = wake.update { it + 1 }

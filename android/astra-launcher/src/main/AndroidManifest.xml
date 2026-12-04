@@ -28,6 +28,7 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <!-- Internet for Maps and Media Streaming -->
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Phone link: finds the phone's hotspot gateway and redials when Wi-Fi changes. -->
