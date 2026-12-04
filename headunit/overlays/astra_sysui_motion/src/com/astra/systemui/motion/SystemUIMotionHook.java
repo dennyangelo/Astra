@@ -67,7 +67,7 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
 
     private String lastLoggedState = "";
     private boolean qsClosingAnim = false;
-    private long lastOpenAnimAt = 0L;
+    private boolean qsAnimOpenActive = false;
     private float lastPanelHeight = 0f;
     private View trackedQs = null;
 
@@ -297,6 +297,7 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
                     trackedQs = (View) param.thisObject;
+                    attachTouchScaleRecursive(trackedQs);
                     XposedBridge.log("AstraSystemUIMotion: QSContainerImpl ready");
                 }
             });
@@ -308,7 +309,10 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                 protected void beforeHookedMethod(MethodHookParam param) {
                     if (param.args != null && param.args.length > 0 && param.args[0] instanceof Float) {
                         float h = (Float) param.args[0];
-                        if (lastPanelHeight <= 20f && h > 20f) {
+                        if (h <= 1f && !qsClosingAnim) {
+                            qsAnimOpenActive = false;
+                        } else if (!qsAnimOpenActive && !qsClosingAnim && lastPanelHeight <= 20f && h > 20f) {
+                            qsAnimOpenActive = true;
                             XposedBridge.log("AstraSystemUIMotion: QS open (" + lastPanelHeight + " -> " + h + ")");
                             slideOpenQs((View) param.thisObject);
                         }
@@ -324,13 +328,14 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                     if (qsClosingAnim || !target.isShown()) return;
                     XposedBridge.log("AstraSystemUIMotion: QS close");
                     qsClosingAnim = true;
+                    qsAnimOpenActive = false;
                     param.setResult(null);
                     target.animate().cancel();
                     target.setLayerType(View.LAYER_TYPE_HARDWARE, null);
                     float dist = target.getHeight() > 100 ? -target.getHeight() : -720f;
                     target.animate()
                             .translationY(dist)
-                            .setDuration(420L)
+                            .setDuration(380L)
                             .setInterpolator(new PathInterpolator(0.4f, 0f, 0.2f, 1f))
                             .withEndAction(new Runnable() {
                                 @Override
@@ -341,6 +346,7 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                                         XposedBridge.invokeOriginalMethod(param.method, param.thisObject, param.args);
                                     } catch (Throwable ignored) {
                                     }
+                                    lastPanelHeight = 0f;
                                     qsClosingAnim = false;
                                 }
                             })
@@ -355,17 +361,14 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
     private void slideOpenQs(final View fallbackView) {
         final View target = trackedQs != null ? trackedQs : fallbackView;
         if (target == null) return;
-        long now = android.os.SystemClock.uptimeMillis();
-        if (now - lastOpenAnimAt < 250L) return;
-        lastOpenAnimAt = now;
         qsClosingAnim = false;
         target.animate().cancel();
         float h = target.getHeight() > 100 ? target.getHeight() : 720f;
         target.setLayerType(View.LAYER_TYPE_HARDWARE, null);
-        target.setTranslationY(-h * 0.75f);
+        target.setTranslationY(-h * 0.72f);
         target.animate()
                 .translationY(0f)
-                .setDuration(520L)
+                .setDuration(460L)
                 .setInterpolator(EASE_OUT)
                 .withEndAction(new Runnable() {
                     @Override
@@ -374,6 +377,35 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                     }
                 })
                 .start();
+    }
+
+    private void attachTouchScaleRecursive(View v) {
+        if (v == null) return;
+        if (v.isClickable() && v.getTag(TAG_ATTACHED) == null) {
+            v.setTag(TAG_ATTACHED, Boolean.TRUE);
+            v.setOnTouchListener(new View.OnTouchListener() {
+                @Override
+                public boolean onTouch(View view, MotionEvent ev) {
+                    int act = ev.getActionMasked();
+                    if (act == MotionEvent.ACTION_DOWN) {
+                        view.animate().cancel();
+                        view.animate().scaleX(0.93f).scaleY(0.93f)
+                                .setDuration(110L).setInterpolator(EASE_OUT).start();
+                    } else if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) {
+                        view.animate().cancel();
+                        view.animate().scaleX(1f).scaleY(1f)
+                                .setDuration(260L).setInterpolator(EASE_OUT).start();
+                    }
+                    return false;
+                }
+            });
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) v;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                attachTouchScaleRecursive(vg.getChildAt(i));
+            }
+        }
     }
 
     private void hookQsTileColorAndProfile(ClassLoader cl) {
@@ -461,6 +493,10 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
             Object oldAnim = tile.getTag(TAG_TILE_ANIM);
             if (oldAnim instanceof ValueAnimator) {
                 ((ValueAnimator) oldAnim).cancel();
+            }
+            Object oldSysAnim = XposedHelpers.getObjectField(tile, "mAnimator");
+            if (oldSysAnim instanceof ValueAnimator) {
+                ((ValueAnimator) oldSysAnim).cancel();
             }
             final ImageView bg = (ImageView) XposedHelpers.getObjectField(tile, "mBg");
             if (bg == null) return;
