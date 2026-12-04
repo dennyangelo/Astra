@@ -159,11 +159,10 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
 
     private void layoutOverlay(ViewGroup bar, FrameLayout overlay) {
         int w = bar.getWidth();
-        int h = bar.getHeight();
-        if (w <= 0 || h <= 0) {
+        if (w <= 0) {
             w = bar.getResources().getDisplayMetrics().widthPixels;
-            h = Math.round(65f * bar.getResources().getDisplayMetrics().density);
         }
+        int h = Math.round(65f * bar.getResources().getDisplayMetrics().density);
         overlay.measure(
                 View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
