@@ -51,6 +51,7 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
     };
 
     private boolean lastQsExpanded = false;
+    private String lastLoggedState = "";
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable {
@@ -69,7 +70,6 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
                     try {
-                        XposedBridge.log("AstraSystemUIMotion: PhoneStatusBarView.onFinishInflate");
                         attachLabelsToBar((ViewGroup) param.thisObject);
                     } catch (Throwable t) {
                         XposedBridge.log("AstraSystemUIMotion attachLabels err: " + t);
@@ -82,7 +82,8 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
     }
 
     private void attachLabelsToBar(final ViewGroup bar) {
-        if (bar.findViewWithTag("astra_bar_labels") != null) return;
+        if ("attached".equals(bar.getTag(0x7f0a9999))) return;
+        bar.setTag(0x7f0a9999, "attached");
         final Context ctx = bar.getContext();
         float density = ctx.getResources().getDisplayMetrics().density;
         int widthPx = ctx.getResources().getDisplayMetrics().widthPixels;
@@ -93,9 +94,6 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
         int btC = wifiC - slot;
 
         final FrameLayout overlay = new FrameLayout(ctx);
-        overlay.setTag("astra_bar_labels");
-        overlay.setElevation(100f);
-
         final TextView btLabel = makeCaption(ctx);
         final TextView wifiLabel = makeCaption(ctx);
 
@@ -106,24 +104,36 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
         int ssidLeft = wifiC + WIFI_INK_HALF_PX + CAPTION_GAP_PX;
         addCaption(overlay, wifiLabel, ssidLeft, Math.max(8, widthPx - edge - ssidLeft));
 
-        bar.addView(overlay, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT));
-        overlay.bringToFront();
+        // Use ViewGroupOverlay so orientation (LinearLayout/FrameLayout) never clips or shifts it offscreen
+        bar.getOverlay().add(overlay);
+        layoutOverlay(bar, overlay);
+
+        bar.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int l, int t, int r, int b,
+                                       int ol, int ot, int or, int ob) {
+                layoutOverlay(bar, overlay);
+            }
+        });
 
         final Handler handler = new Handler(Looper.getMainLooper());
         final Runnable updateTask = new Runnable() {
             @Override
             public void run() {
                 if (!bar.isAttachedToWindow()) {
-                    handler.postDelayed(this, 2000L);
+                    handler.postDelayed(this, 1500L);
                     return;
                 }
-                overlay.bringToFront();
                 String ssid = readSsid(ctx);
                 String bt = readBtName(ctx);
+                String st = ssid + "|" + bt + "|" + bar.getWidth() + "x" + bar.getHeight();
+                if (!st.equals(lastLoggedState)) {
+                    lastLoggedState = st;
+                    XposedBridge.log("AstraSystemUIMotion labels: " + st);
+                }
                 setCaption(wifiLabel, ssid, 7);
                 setCaption(btLabel, bt, 5);
+                layoutOverlay(bar, overlay);
                 handler.postDelayed(this, 1500L);
             }
         };
@@ -145,6 +155,19 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
         } catch (Throwable ignored) {
         }
         handler.post(updateTask);
+    }
+
+    private void layoutOverlay(ViewGroup bar, FrameLayout overlay) {
+        int w = bar.getWidth();
+        int h = bar.getHeight();
+        if (w <= 0 || h <= 0) {
+            w = bar.getResources().getDisplayMetrics().widthPixels;
+            h = Math.round(65f * bar.getResources().getDisplayMetrics().density);
+        }
+        overlay.measure(
+                View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+        overlay.layout(0, 0, w, h);
     }
 
     private TextView makeCaption(Context ctx) {
