@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    QF bar labels: companion app for the 4-cell status bar built by
+    build_topbar_rro.py.  The bar itself (icons, voltage, volume, clock) is a
+    SystemUI RRO; the two captions SystemUI cannot fill in (the live Wi-Fi SSID
+    and the live bluetooth device name) are drawn by this app.
+
+    Two carriers, in this order:
+
+      BarLabelsA11y     accessibility overlay (type 2032), i.e. ABOVE the status
+                        bar, which puts the captions in the icon row itself, 6px
+                        to the right of their own glyph - the normal mode;
+      BarLabelsService  foreground service with a plain APPLICATION_OVERLAY
+                        (2038) 20px strip under the bar - the fallback for a unit
+                        where the accessibility service is not enabled.
+
+    It also owns the bluetooth rune of the bar: the vendor bar draws it whether or
+    not the adapter is on, so BarLabelsA11y keeps `icon_blacklist` in step with the
+    adapter (BluetoothRune) - which is what WRITE_SECURE_SETTINGS is for.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.qf.barlabels"
+    android:versionCode="4"
+    android:versionName="1.3">
+
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="29" />
+
+    <!-- overlay window over the status bar -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- the overlay service is a foreground service so it survives reboots and
+         low-memory kills (and may be started from a boot receiver at all) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- SSID of the connected network (getConnectionInfo().getSSID()) -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Android 10 redacts WifiInfo.getSSID() for a caller in the background;
+         the caption strip has to read the SSID from exactly that state -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- name of the connected bluetooth device -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <!-- icon_blacklist: the vendor bar draws its bluetooth rune even while the
+         adapter is off, so the rune is hidden through that secure setting while
+         there is no adapter (see BluetoothRune).  A development permission, i.e.
+         the installer grants it with `pm grant com.qf.barlabels
+         android.permission.WRITE_SECURE_SETTINGS`; without the grant the rune
+         simply stays and everything else keeps working. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name">
+
+        <!-- invisible launcher: starts the service from the foreground, then
+             finishes (see MainActivity) -->
+        <activity
+            android:name=".MainActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- exported so it can be started from the shell during install
+             (adb shell am startservice); it only draws a window, so there is
+             nothing to protect. -->
+        <service
+            android:name=".BarLabelsService"
+            android:exported="true"
+            android:stopWithTask="false" />
+
+        <!-- Normal mode: an accessibility service may add a window of type
+             TYPE_ACCESSIBILITY_OVERLAY, and those are stacked *above* the status
+             bar - the only way a caption can be drawn in the icon row itself.
+             Nothing of the screen content is inspected (canRetrieveWindowContent
+             is false, no events are handled): the service exists purely for that
+             one window.  It is enabled with
+             `settings put secure enabled_accessibility_services ...`. -->
+        <service
+            android:name=".BarLabelsA11y"
+            android:exported="true"
+            android:label="@string/a11y_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/bar_labels_a11y" />
+        </service>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

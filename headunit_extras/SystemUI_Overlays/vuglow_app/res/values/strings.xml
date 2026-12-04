@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VuGlow</string>
+    <string name="a11y_description">Draws an audio-reactive glow on the volume track. No screen content is read.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bar Labels</string>
+    <string name="a11y_label">Bar Labels (Wi-Fi / Bluetooth captions)</string>
+    <string name="a11y_description">Draws the Wi-Fi network name and the bluetooth device name next to
+        their icons in the status bar.  It does not read anything from the screen.</string>
+</resources>

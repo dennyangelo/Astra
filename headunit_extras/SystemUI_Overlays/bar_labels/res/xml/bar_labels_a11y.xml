@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Accessibility service config of com.qf.barlabels.
+
+    The service exists for one reason: only an enabled accessibility service may
+    add a window of type TYPE_ACCESSIBILITY_OVERLAY (2032), and that is the only
+    window type on this ROM that is stacked *above* the status bar.  With it the
+    SSID / bluetooth captions can be drawn in the icon row itself, right of their
+    own glyph.
+
+    Nothing is inspected or reported: no window content, no events, no gestures.
+    `flagRetrieveInteractiveWindows` is only there for getWindows(), which tells
+    the service whether the notification shade covers the bar - see
+    BarLabelsA11y.isShadeOpen().
+
+    notificationTimeout is the throttle the system puts on the events delivered to
+    this service; at the stock 1000 ms a quick settings pull-down was only noticed
+    after the panel had already painted over the captions, so it is set to one
+    frame instead.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowsChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/a11y_description"
+    android:notificationTimeout="50" />
