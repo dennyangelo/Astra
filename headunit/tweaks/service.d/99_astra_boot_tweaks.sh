@@ -21,7 +21,7 @@
     settings put global wifi_on 1
 
     # Immersive / Fullscreen & Animations
-    settings delete global policy_control >/dev/null 2>&1 || true
+    settings put global policy_control "immersive.status=*" >/dev/null 2>&1 || true
     settings put secure icon_blacklist cast >/dev/null 2>&1 || true
     settings put global force_resizable_activities 1
     settings put secure immersive_mode_confirmations confirmed
