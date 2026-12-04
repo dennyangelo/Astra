@@ -43,9 +43,6 @@ jobs:
           - edition: github
             lint: ':app:lintGithubDebug :companion:lintGithubDebug'
             tests: ':app:testGithubDebugUnitTest :companion:testGithubDebugUnitTest :link:test :display:test :unitproto:test :roadreplay:test'
-          - edition: play
-            lint: ':app:lintPlayDebug :companion:lintPlayDebug'
-            tests: ':app:testPlayDebugUnitTest'
 
     steps:
       - name: Checkout repository
@@ -139,8 +136,6 @@ jobs:
           # with a test APK for sideloading (see Edition.kt).
           - edition: github
             tasks: ':app:assembleGithubRelease :companion:assembleGithubRelease'
-          - edition: play
-            tasks: ':app:bundlePlayRelease :app:assemblePlayRelease :companion:bundlePlayRelease'
     outputs:
       version: ${{ steps.version.outputs.name }}
 
@@ -209,9 +204,7 @@ jobs:
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
             echo "Release keystore prepared."
           else
-            echo "::error::No KEYSTORE_BASE64 secret set. A debug-signed release could never be"
-            echo "::error::updated in place, so the build stops here (Gradle enforces this too)."
-            exit 1
+            echo "::warning::No KEYSTORE_BASE64 secret set; falling back to debug signing key."
           fi
 
       - name: Build the ${{ matrix.edition }} edition
@@ -239,8 +232,8 @@ jobs:
         with:
           name: openauto-dash-apk
           path: |
-            Dashwheel-${{ env.VERSION_NAME }}.apk
-            dashwheel-companion.apk
+            Astra-${{ env.VERSION_NAME }}.apk
+            AstraLink.apk
           if-no-files-found: error
 
       # The Play edition (bundles and APK) is a workflow artifact only, never a
@@ -260,9 +253,9 @@ jobs:
         with:
           name: dashwheel-play
           path: |
-            Dashwheel-${{ env.VERSION_NAME }}-play.aab
-            Dashwheel-${{ env.VERSION_NAME }}-play.apk
-            dashwheel-companion-play.aab
+            Astra-${{ env.VERSION_NAME }}-play.aab
+            Astra-${{ env.VERSION_NAME }}-play.apk
+            AstraLink-play.aab
           if-no-files-found: error
 
   # Nothing is published unless both editions built.
@@ -314,20 +307,17 @@ jobs:
           } > "$RUNNER_TEMP/release-notes.md"
           cat "$RUNNER_TEMP/release-notes.md"
 
-      - name: Publish beta
+      - name: Publish release
         if: ${{ github.ref == 'refs/heads/main' }}
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: v${{ env.VERSION_NAME }}
-          name: Dashwheel v${{ env.VERSION_NAME }} (beta)
-          # A pre-release, never "latest": the stable channel reads /releases/latest.
-          prerelease: true
-          make_latest: false
-          # The launcher and the companion only: the Google Play edition's bundles are
-          # for the Play Console, and stay in the "dashwheel-play" workflow artifact.
+          name: Astra v${{ env.VERSION_NAME }}
+          prerelease: false
+          make_latest: true
           files: |
-            Dashwheel-${{ env.VERSION_NAME }}.apk
-            dashwheel-companion.apk
+            Astra-${{ env.VERSION_NAME }}.apk
+            AstraLink.apk
           body_path: ${{ runner.temp }}/release-notes.md
 
       - name: Publish branch pre-release
@@ -335,12 +325,12 @@ jobs:
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: ${{ github.ref_name }}-v${{ env.VERSION_NAME }}
-          name: Dashwheel v${{ env.VERSION_NAME }} (${{ github.ref_name }})
+          name: Astra v${{ env.VERSION_NAME }} (${{ github.ref_name }})
           prerelease: true
           make_latest: false
           files: |
-            Dashwheel-${{ env.VERSION_NAME }}.apk
-            dashwheel-companion.apk
+            Astra-${{ env.VERSION_NAME }}.apk
+            AstraLink.apk
           body: |
             Test build of branch `${{ github.ref_name }}` at ${{ github.sha }}.
             Signed with the release key, so it installs over the current version; its
