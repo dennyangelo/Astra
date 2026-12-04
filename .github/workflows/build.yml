@@ -216,6 +216,7 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          chmod +x ./gradlew
           ./gradlew :app:assembleGithubRelease --no-daemon --max-workers=1 --stacktrace
           ./gradlew :companion:assembleGithubRelease --no-daemon --max-workers=1 --stacktrace
 
