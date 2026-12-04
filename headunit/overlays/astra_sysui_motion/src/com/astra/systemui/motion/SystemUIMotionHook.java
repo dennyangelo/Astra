@@ -261,7 +261,25 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
             XposedBridge.hookAllMethods(npvCls, "onFinishInflate", new XC_MethodHook() {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
-                    trackedPanel = (View) param.thisObject;
+                    final View panel = (View) param.thisObject;
+                    trackedPanel = panel;
+                    XposedBridge.log("AstraSystemUIMotion: NotificationPanelView.onFinishInflate");
+                    View parent = (View) panel.getParent();
+                    if (parent != null) {
+                        parent.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                            private int lastParentH = 0;
+                            @Override
+                            public void onLayoutChange(View v, int l, int t, int r, int b,
+                                                       int ol, int ot, int or, int ob) {
+                                int curH = b - t;
+                                if (lastParentH > 0 && lastParentH <= 180 && curH > 300) {
+                                    XposedBridge.log("AstraSystemUIMotion: shade expanded " + lastParentH + "->" + curH);
+                                    slideOpenPanel(panel);
+                                }
+                                lastParentH = curH;
+                            }
+                        });
+                    }
                 }
             });
 
@@ -277,6 +295,18 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                 protected void afterHookedMethod(MethodHookParam param) {
                     if (param.args != null && param.args.length > 0 && Boolean.TRUE.equals(param.args[0])) {
                         slideOpenPanel((View) param.thisObject);
+                    }
+                }
+            });
+
+            XposedBridge.hookAllMethods(npvCls, "flingSettings", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) {
+                    if (param.args != null && param.args.length >= 2 && param.args[1] instanceof Integer) {
+                        int type = (Integer) param.args[1];
+                        if (type == 0) {
+                            slideOpenPanel((View) param.thisObject);
+                        }
                     }
                 }
             });
