@@ -230,8 +230,8 @@ jobs:
         if: ${{ matrix.edition == 'github' }}
         run: |
           v=$VERSION_NAME
-          cp app/build/outputs/apk/github/release/app-github-release.apk "Dashwheel-$v.apk"
-          cp companion/build/outputs/apk/github/release/companion-github-release.apk dashwheel-companion.apk
+          cp app/build/outputs/apk/github/release/app-github-release.apk "Astra-$v.apk"
+          cp companion/build/outputs/apk/github/release/companion-github-release.apk AstraLink.apk
 
       - name: Upload APK artifact
         if: ${{ matrix.edition == 'github' }}
