@@ -550,27 +550,35 @@ internal class StartSplashView(
             fill.shader = glow; fill.color = Color.BLACK; fill.alpha = (255 * glowAlpha * alpha).toInt()
             c.drawCircle(54f, 54f, 44f, fill); fill.shader = null; fill.alpha = 255
         }
-        // Opel Blitz ring in pure neon red
+        // Double segmented neon-red rings + chrome Opel Blitz matching Astra logo
         if (draw > 0) {
+            val sweep1 = 155f * draw
+            val sweep2 = 165f * draw
             stroke.color = alpha(RED, alpha)
-            stroke.strokeWidth = 5.5f
-            stroke.setShadowLayer(10f, 0f, 0f, alpha(RED, alpha))
-            c.drawArc(22f, 22f, 86f, 86f, -90f, 360f * draw, false, stroke)
+            stroke.strokeWidth = 4.6f
+            stroke.setShadowLayer(12f, 0f, 0f, alpha(RED, alpha))
+            c.drawArc(18f, 18f, 90f, 90f, -150f + (1f - draw) * 45f, sweep1, false, stroke)
+            c.drawArc(18f, 18f, 90f, 90f, 25f + (1f - draw) * 45f, sweep2, false, stroke)
+            stroke.strokeWidth = 2.0f
+            c.drawArc(25f, 25f, 83f, 83f, -110f, 320f * draw, false, stroke)
             stroke.clearShadowLayer()
         }
-        // Opel lightning bolt across the ring
+        // Chrome/silver Opel ring + lightning bolt
         val boltP = (drops?.get(0) ?: draw).coerceIn(0f, 1f)
         if (boltP > 0 && ring > 0) {
+            stroke.color = alpha(0xFFD0D4DC.toInt(), alpha * boltP)
+            stroke.strokeWidth = 4.2f
+            c.drawCircle(54f, 54f, 19f, stroke)
             path.reset()
-            path.moveTo(16f, 59f)
+            path.moveTo(18f, 58f)
             path.lineTo(50f, 46f)
-            path.lineTo(44f, 56f)
-            path.lineTo(92f, 49f)
+            path.lineTo(44f, 55f)
+            path.lineTo(90f, 50f)
             path.lineTo(58f, 62f)
-            path.lineTo(64f, 52f)
+            path.lineTo(64f, 53f)
             path.close()
-            fill.color = alpha(Color.WHITE, alpha * boltP)
-            fill.setShadowLayer(8f, 0f, 0f, alpha(RED, alpha * boltP))
+            fill.color = alpha(0xFFE8ECF2.toInt(), alpha * boltP)
+            fill.setShadowLayer(6f, 0f, 0f, alpha(RED, alpha * boltP))
             c.drawPath(path, fill)
             fill.clearShadowLayer()
         }
@@ -603,7 +611,7 @@ internal class StartSplashView(
     companion object {
         const val BRAND = AstraBrandConfig.SPLASH_WORDMARK
         const val EXIT_MS = 800f
-        private const val FRAME_MS = 33L
+        private const val FRAME_MS = 16L
         private const val HORIZON = 0.52f
         private const val TEAL = 0xFFFF2A2A.toInt()
         private const val BLUE = 0xFFFF0000.toInt()
