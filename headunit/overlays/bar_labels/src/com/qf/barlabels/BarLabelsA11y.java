@@ -93,22 +93,19 @@ public class BarLabelsA11y extends AccessibilityService {
     private static final int BT_INK_HALF_PX = 7;
     /** Gap between a caption and the ink of its glyph (px) - equal for both. */
     private static final int CAPTION_GAP_PX = 6;
-    /** Safety-net poll: catches a change whose event the system swallowed. */
-    private static final long POLL_MS = 1500L;
-    /**
-     * Minimum spacing between two window checks.  A window change is acted on
-     * <em>immediately</em> (leading edge), so a quick settings pull-down hides the
-     * captions as soon as its first event arrives; a burst of events during the
-     * panel animation is then collapsed into at most one check per interval, and
-     * the last event schedules one more check so the state can never stay stale.
-     */
-    private static final long REFRESH_MIN_INTERVAL_MS = 120L;
+    /** Fast poll while hidden/transient so the label never lags behind the bar. */
+    private static final long POLL_MS = 60L;
+    private static final long REFRESH_MIN_INTERVAL_MS = 0L;
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private WindowManager mWm;
     private FrameLayout mRoot;
+    private FrameLayout mContent;
+    private View mInsetProbe;
     private Labels.Caption mWifiLabel;
     private Labels.Caption mBtLabel;
+    private float mBarHeightPx;
+    private volatile boolean mInsetsBarVisible;
     /** uptimeMillis of the last window check (see REFRESH_MIN_INTERVAL_MS). */
     private long mLastRefreshAt;
     /** last written caption set ("ssid|bt"), logged only when it changes. */
@@ -237,6 +234,7 @@ public class BarLabelsA11y extends AccessibilityService {
             wm.addView(root, lp);
             mWm = wm;
             mRoot = root;
+            attachInsetProbe(wm);
             Labels.barOverlayUp = true;
             Labels.note(this, "bar overlay attached (type " + lp.type + ", "
                     + lp.width + "x" + lp.height + ")");
@@ -257,6 +255,14 @@ public class BarLabelsA11y extends AccessibilityService {
      */
     private FrameLayout buildRoot(float density) {
         FrameLayout root = new FrameLayout(this);
+        FrameLayout content = new FrameLayout(this);
+        mBarHeightPx = BAR_HEIGHT_DP * density;
+        content.setTranslationY(-mBarHeightPx);
+        content.setAlpha(0f);
+        mContent = content;
+        root.addView(content, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT));
 
         int widthPx = getResources().getDisplayMetrics().widthPixels;
         int edge = Math.round(EDGE_DP * density);
@@ -274,12 +280,12 @@ public class BarLabelsA11y extends AccessibilityService {
         // bluetooth device name: right of the rune's ink, up to the wifi ink
         int btLeft = btC + BT_INK_HALF_PX + CAPTION_GAP_PX;            // 603
         int btRight = wifiC - WIFI_INK_HALF_PX - CAPTION_GAP_PX;       // 639
-        addCaption(root, mBtLabel, btLeft, btRight - btLeft);
+        addCaption(content, mBtLabel, btLeft, btRight - btLeft);
 
         // SSID: right of the wifi ink, up to the bar's 18dp end padding -
         // 669..750, i.e. 81px, enough for a whole "LeeuwenLAN" at 12px
         int ssidLeft = wifiC + WIFI_INK_HALF_PX + CAPTION_GAP_PX;      // 669
-        addCaption(root, mWifiLabel, ssidLeft, widthPx - edge - ssidLeft);
+        addCaption(content, mWifiLabel, ssidLeft, widthPx - edge - ssidLeft);
 
         return root;
     }
@@ -323,6 +329,13 @@ public class BarLabelsA11y extends AccessibilityService {
             }
             mBtRegistered = false;
         }
+        if (mInsetProbe != null && mWm != null) {
+            try {
+                mWm.removeViewImmediate(mInsetProbe);
+            } catch (Throwable ignored) {
+            }
+        }
+        mInsetProbe = null;
         if (mRoot != null && mWm != null) {
             try {
                 mWm.removeViewImmediate(mRoot);
@@ -331,6 +344,7 @@ public class BarLabelsA11y extends AccessibilityService {
             }
         }
         mRoot = null;
+        mContent = null;
         mWifiLabel = null;
         mBtLabel = null;
         mLastState = null;
@@ -349,7 +363,44 @@ public class BarLabelsA11y extends AccessibilityService {
      * the 65px bar; the bar itself - also a system window - stops at 65 and the
      * navigation bar does not start at the top, so nothing else matches.
      */
-    private boolean isShadeOpen() {
+    private void attachInsetProbe(WindowManager wm) {
+        View probe = new View(this);
+        probe.setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        probe.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public android.view.WindowInsets onApplyWindowInsets(View v, android.view.WindowInsets insets) {
+                boolean vis = insets.getSystemWindowInsetTop() > 0;
+                if (vis != mInsetsBarVisible) {
+                    mInsetsBarVisible = vis;
+                    Labels.note(BarLabelsA11y.this, "insets top=" + insets.getSystemWindowInsetTop() + " -> barVisible=" + vis);
+                    mHandler.removeCallbacks(mRefreshNow);
+                    mHandler.post(mRefreshNow);
+                }
+                return insets;
+            }
+        });
+        WindowManager.LayoutParams plp = new WindowManager.LayoutParams();
+        plp.type = WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY;
+        plp.format = PixelFormat.TRANSPARENT;
+        plp.gravity = Gravity.TOP | Gravity.START;
+        plp.width = 1;
+        plp.height = WindowManager.LayoutParams.MATCH_PARENT;
+        plp.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+        plp.setTitle("QF BarLabels probe");
+        try {
+            wm.addView(probe, plp);
+            mInsetProbe = probe;
+        } catch (Throwable t) {
+            Labels.note(this, "probe attach failed: " + t);
+        }
+    }
+
+    private boolean isBarVisibleAndNoShade() {
+        if (!mInsetsBarVisible) {
+            return false;
+        }
         List<AccessibilityWindowInfo> windows;
         try {
             windows = getWindows();
@@ -362,35 +413,17 @@ public class BarLabelsA11y extends AccessibilityService {
         }
         int barBottom = Math.round(BAR_HEIGHT_DP * getResources().getDisplayMetrics().density);
         Rect bounds = new Rect();
-        StringBuilder sig = new StringBuilder();
-        boolean shade = false;
         for (int i = 0; i < windows.size(); i++) {
             AccessibilityWindowInfo info = windows.get(i);
-            if (info == null) {
+            if (info == null || info.getType() != AccessibilityWindowInfo.TYPE_SYSTEM) {
                 continue;
             }
             info.getBoundsInScreen(bounds);
-            if (sig.length() > 0) {
-                sig.append(' ');
-            }
-            sig.append(info.getType()).append('@').append(bounds.top).append('+')
-                    .append(bounds.bottom);
-            if (info.getType() != AccessibilityWindowInfo.TYPE_SYSTEM) {
-                continue;
-            }
             if (bounds.top <= 0 && bounds.bottom > barBottom * 2) {
-                shade = true;
+                return false;
             }
         }
-        if (!sig.toString().equals(mWindowsSig)) {
-            mWindowsSig = sig.toString();
-            Labels.note(this, "windows: " + mWindowsSig);
-        } else if (mTicks % 20 == 0) {
-            // periodic heartbeat of the window list, so a silent list can be told
-            // apart from a stale one while testing
-            Labels.note(this, "windows (unchanged): " + mWindowsSig);
-        }
-        return shade;
+        return true;
     }
 
     // ----------------------------------------------------------------- labels
@@ -408,28 +441,37 @@ public class BarLabelsA11y extends AccessibilityService {
     /** signature of the last window list written to the log (see isShadeOpen) */
     private String mWindowsSig;
 
+    private boolean mBarShown;
+
     private void refresh() {
-        if (mRoot == null) {
+        if (mRoot == null || mContent == null) {
             return;
         }
-        // The vendor bar draws its bluetooth rune whether or not the adapter is on
-        // (measured with `svc bluetooth disable`: state OFF, rune still lit), so the
-        // rune is kept in step with the adapter here - see BluetoothRune.  Runs
-        // before the shade check: the adapter can be toggled from the quick
-        // settings panel, i.e. exactly while the captions are hidden.
         BluetoothRune.sync(this, BluetoothRune.adapterOn(this));
-        boolean shadeOpen = isShadeOpen();
-        if (shadeOpen != mShadeOpen) {
-            mShadeOpen = shadeOpen;
-            mRoot.setVisibility(shadeOpen ? View.INVISIBLE : View.VISIBLE);
-            Labels.note(this, shadeOpen
-                    ? "shade open: captions hidden (the panel owns the top row)"
-                    : "shade closed: captions visible");
+        boolean showBar = isBarVisibleAndNoShade();
+        if (showBar != mBarShown) {
+            mBarShown = showBar;
+            mContent.animate().cancel();
+            if (showBar) {
+                if (mContent.getTranslationY() < -mBarHeightPx * 0.65f) {
+                    mContent.setTranslationY(-mBarHeightPx * 0.65f);
+                }
+                mContent.animate()
+                        .translationY(0f)
+                        .alpha(1f)
+                        .setDuration(180L)
+                        .setInterpolator(new android.view.animation.PathInterpolator(0.22f, 1f, 0.36f, 1f))
+                        .start();
+            } else {
+                mContent.animate()
+                        .translationY(-mBarHeightPx)
+                        .alpha(0f)
+                        .setDuration(150L)
+                        .setInterpolator(new android.view.animation.PathInterpolator(0.4f, 0f, 0.2f, 1f))
+                        .start();
+            }
         }
-        if (shadeOpen) {
-            return;
-        }
-        if (mBtDirty || mTicks++ % 5 == 0) {
+        if (mBtDirty || mTicks++ % 15 == 0) {
             mBtDirty = false;
             mLastBt = BluetoothNames.connectedName(this);
         }
