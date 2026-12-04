@@ -66,6 +66,8 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
     private static final PathInterpolator EASE_OUT = new PathInterpolator(0.22f, 1f, 0.36f, 1f);
 
     private String lastLoggedState = "";
+    private boolean qsClosingAnim = false;
+    private View trackedPanel = null;
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable {
@@ -252,84 +254,87 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
     }
 
     private void hookQuickSettingsMotion(ClassLoader cl) {
-        // Use GPU hardware layer during panel expansion/collapse so finger swipe is locked 60fps
         try {
+            Class<?> npvCls = XposedHelpers.findClass(
+                    "com.android.systemui.statusbar.phone.NotificationPanelView", cl);
+
+            XposedBridge.hookAllMethods(npvCls, "onFinishInflate", new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    trackedPanel = (View) param.thisObject;
+                }
+            });
+
+            XposedBridge.hookAllMethods(npvCls, "expandWithQs", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) {
+                    slideOpenPanel((View) param.thisObject);
+                }
+            });
+
+            XposedBridge.hookAllMethods(npvCls, "setQsExpanded", new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    if (param.args != null && param.args.length > 0 && Boolean.TRUE.equals(param.args[0])) {
+                        slideOpenPanel((View) param.thisObject);
+                    }
+                }
+            });
+
             Class<?> panelCls = XposedHelpers.findClass(
                     "com.android.systemui.statusbar.phone.PanelView", cl);
-            XposedBridge.hookAllMethods(panelCls, "onExpandingStarted", new XC_MethodHook() {
-                @Override
-                protected void afterHookedMethod(MethodHookParam param) {
-                    try {
-                        View v = (View) param.thisObject;
-                        if (v.getLayerType() != View.LAYER_TYPE_HARDWARE) {
-                            v.setLayerType(View.LAYER_TYPE_HARDWARE, null);
-                        }
-                    } catch (Throwable ignored) {
-                    }
-                }
-            });
-            XposedBridge.hookAllMethods(panelCls, "onExpandingFinished", new XC_MethodHook() {
-                @Override
-                protected void afterHookedMethod(MethodHookParam param) {
-                    try {
-                        View v = (View) param.thisObject;
-                        if (v.getLayerType() != View.LAYER_TYPE_NONE) {
-                            v.setLayerType(View.LAYER_TYPE_NONE, null);
-                        }
-                    } catch (Throwable ignored) {
-                    }
-                }
-            });
-            XposedBridge.hookAllMethods(panelCls, "expand", new XC_MethodHook() {
-                @Override
-                protected void beforeHookedMethod(MethodHookParam param) {
-                    if (param.args != null && param.args.length > 0 && param.args[0] instanceof Boolean) {
-                        param.args[0] = Boolean.TRUE;
-                    }
-                }
-            });
             XposedBridge.hookAllMethods(panelCls, "collapse", new XC_MethodHook() {
                 @Override
-                protected void beforeHookedMethod(MethodHookParam param) {
-                    if (param.args != null && param.args.length > 0 && param.args[0] instanceof Boolean) {
-                        param.args[0] = Boolean.TRUE;
-                    }
+                protected void beforeHookedMethod(final MethodHookParam param) {
+                    final View panel = (View) param.thisObject;
+                    if (qsClosingAnim || !panel.isShown() || panel.getHeight() <= 100) return;
+                    qsClosingAnim = true;
+                    param.setResult(null);
+                    panel.animate().cancel();
+                    panel.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+                    panel.animate()
+                            .translationY(-panel.getHeight())
+                            .setDuration(260L)
+                            .setInterpolator(new PathInterpolator(0.4f, 0f, 0.2f, 1f))
+                            .withEndAction(new Runnable() {
+                                @Override
+                                public void run() {
+                                    panel.setTranslationY(0f);
+                                    panel.setLayerType(View.LAYER_TYPE_NONE, null);
+                                    try {
+                                        XposedBridge.invokeOriginalMethod(param.method, param.thisObject, param.args);
+                                    } catch (Throwable ignored) {
+                                    }
+                                    qsClosingAnim = false;
+                                }
+                            })
+                            .start();
                 }
             });
         } catch (Throwable t) {
-            XposedBridge.log("AstraSystemUIMotion PanelView err: " + t);
+            XposedBridge.log("AstraSystemUIMotion QS motion err: " + t);
         }
+    }
 
-        // Smooth out FlingAnimationUtils so releasing a swipe glides smoothly to open/closed
-        try {
-            Class<?> flingCls = XposedHelpers.findClass(
-                    "com.android.systemui.statusbar.FlingAnimationUtils", cl);
-            XposedBridge.hookAllMethods(flingCls, "apply", new XC_MethodHook() {
-                @Override
-                protected void afterHookedMethod(MethodHookParam param) {
-                    try {
-                        if (param.args == null || param.args.length == 0) return;
-                        Object anim = param.args[0];
-                        if (anim instanceof Animator) {
-                            Animator a = (Animator) anim;
-                            if (a.getDuration() > 0 && a.getDuration() < 360L) {
-                                a.setDuration(380L);
-                            }
-                            a.setInterpolator(EASE_OUT);
-                        } else if (anim instanceof ViewPropertyAnimator) {
-                            ViewPropertyAnimator vpa = (ViewPropertyAnimator) anim;
-                            if (vpa.getDuration() > 0 && vpa.getDuration() < 360L) {
-                                vpa.setDuration(380L);
-                            }
-                            vpa.setInterpolator(EASE_OUT);
-                        }
-                    } catch (Throwable ignored) {
+    private void slideOpenPanel(final View panel) {
+        if (panel == null) return;
+        trackedPanel = panel;
+        qsClosingAnim = false;
+        panel.animate().cancel();
+        float h = panel.getHeight() > 100 ? panel.getHeight() : 900f;
+        panel.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        panel.setTranslationY(-h * 0.65f);
+        panel.animate()
+                .translationY(0f)
+                .setDuration(300L)
+                .setInterpolator(EASE_OUT)
+                .withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        panel.setLayerType(View.LAYER_TYPE_NONE, null);
                     }
-                }
-            });
-        } catch (Throwable t) {
-            XposedBridge.log("AstraSystemUIMotion FlingAnimationUtils err: " + t);
-        }
+                })
+                .start();
     }
 
     private void hookQsTileColorAndProfile(ClassLoader cl) {

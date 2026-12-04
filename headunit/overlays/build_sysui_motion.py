@@ -37,20 +37,25 @@ public class XC_LoadPackage {
 }
 """,
     "de/robv/android/xposed/XC_MethodHook.java": """package de.robv.android.xposed;
+import java.lang.reflect.Member;
 public abstract class XC_MethodHook {
     public static class MethodHookParam {
+        public Member method;
         public Object thisObject;
         public Object[] args;
+        public void setResult(Object result) {}
     }
     protected void beforeHookedMethod(MethodHookParam param) throws Throwable {}
     protected void afterHookedMethod(MethodHookParam param) throws Throwable {}
 }
 """,
     "de/robv/android/xposed/XposedBridge.java": """package de.robv.android.xposed;
+import java.lang.reflect.Member;
 import java.util.Set;
 public final class XposedBridge {
     public static void log(String text) {}
     public static Set<Object> hookAllMethods(Class<?> hookClass, String methodName, XC_MethodHook callback) { return null; }
+    public static Object invokeOriginalMethod(Member method, Object thisObject, Object[] args) throws Throwable { return null; }
 }
 """,
     "de/robv/android/xposed/XposedHelpers.java": """package de.robv.android.xposed;
