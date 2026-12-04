@@ -50,6 +50,8 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
             5   // PAN
     };
 
+    private boolean lastQsExpanded = false;
+
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable {
         if (!SYSUI_PKG.equals(lpparam.packageName)) return;
@@ -67,6 +69,7 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
                     try {
+                        XposedBridge.log("AstraSystemUIMotion: PhoneStatusBarView.onFinishInflate");
                         attachLabelsToBar((ViewGroup) param.thisObject);
                     } catch (Throwable t) {
                         XposedBridge.log("AstraSystemUIMotion attachLabels err: " + t);
@@ -89,8 +92,9 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
         int wifiC = widthPx - edge - rightPad - slot / 2;
         int btC = wifiC - slot;
 
-        FrameLayout overlay = new FrameLayout(ctx);
+        final FrameLayout overlay = new FrameLayout(ctx);
         overlay.setTag("astra_bar_labels");
+        overlay.setElevation(100f);
 
         final TextView btLabel = makeCaption(ctx);
         final TextView wifiLabel = makeCaption(ctx);
@@ -105,6 +109,7 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
         bar.addView(overlay, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
+        overlay.bringToFront();
 
         final Handler handler = new Handler(Looper.getMainLooper());
         final Runnable updateTask = new Runnable() {
@@ -114,6 +119,7 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                     handler.postDelayed(this, 2000L);
                     return;
                 }
+                overlay.bringToFront();
                 String ssid = readSsid(ctx);
                 String bt = readBtName(ctx);
                 setCaption(wifiLabel, ssid, 7);
@@ -210,7 +216,6 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
     }
 
     private void hookQuickSettingsMotion(ClassLoader cl) {
-        // 1. Force animated expand/collapse on PanelView / NotificationPanelView
         try {
             Class<?> panelCls = XposedHelpers.findClass(
                     "com.android.systemui.statusbar.phone.PanelView", cl);
@@ -234,23 +239,23 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
             XposedBridge.log("AstraSystemUIMotion PanelView err: " + t);
         }
 
-        // 2. Crispy 60fps slide-down on QSContainerImpl when Quick Settings opens
         try {
-            Class<?> qsCls = XposedHelpers.findClass(
-                    "com.android.systemui.qs.QSContainerImpl", cl);
-            XposedBridge.hookAllMethods(qsCls, "onVisibilityChanged", new XC_MethodHook() {
+            Class<?> npvCls = XposedHelpers.findClass(
+                    "com.android.systemui.statusbar.phone.NotificationPanelView", cl);
+            XposedBridge.hookAllMethods(npvCls, "setQsExpanded", new XC_MethodHook() {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
                     try {
-                        View v = (View) param.thisObject;
-                        if (param.args != null && param.args.length >= 2
-                                && param.args[1] instanceof Integer
-                                && ((Integer) param.args[1]) == View.VISIBLE) {
-                            v.animate().cancel();
-                            float startY = -Math.max(180f, v.getHeight() * 0.28f);
-                            v.setTranslationY(startY);
-                            v.setAlpha(0.65f);
-                            v.animate()
+                        if (param.args == null || param.args.length == 0 || !(param.args[0] instanceof Boolean)) return;
+                        boolean expanded = (Boolean) param.args[0];
+                        if (expanded == lastQsExpanded) return;
+                        lastQsExpanded = expanded;
+                        View panel = (View) param.thisObject;
+                        if (expanded) {
+                            panel.animate().cancel();
+                            panel.setTranslationY(-280f);
+                            panel.setAlpha(0.7f);
+                            panel.animate()
                                     .translationY(0f)
                                     .alpha(1f)
                                     .setDuration(260L)
@@ -261,8 +266,26 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                     }
                 }
             });
+            XposedBridge.hookAllMethods(npvCls, "expandWithQs", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) {
+                    try {
+                        View panel = (View) param.thisObject;
+                        panel.animate().cancel();
+                        panel.setTranslationY(-280f);
+                        panel.setAlpha(0.7f);
+                        panel.animate()
+                                .translationY(0f)
+                                .alpha(1f)
+                                .setDuration(260L)
+                                .setInterpolator(new PathInterpolator(0.22f, 1f, 0.36f, 1f))
+                                .start();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
         } catch (Throwable t) {
-            XposedBridge.log("AstraSystemUIMotion QSContainerImpl err: " + t);
+            XposedBridge.log("AstraSystemUIMotion NPV err: " + t);
         }
     }
 }
