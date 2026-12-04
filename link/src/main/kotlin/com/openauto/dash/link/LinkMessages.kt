@@ -23,7 +23,7 @@ const val LINK_PORT = 47810
  * The Bluetooth (RFCOMM) service the companion app offers for a head unit that
  * has no hotspot to dial: the same encrypted channel, carried by Bluetooth.
  */
-const val LINK_BLUETOOTH_NAME = "Dashwheel"
+const val LINK_BLUETOOTH_NAME = "Astra"
 const val LINK_BLUETOOTH_UUID = "5d1c7a4e-8b36-4f0a-9c52-d6e3a7b1f408"
 
 @Serializable

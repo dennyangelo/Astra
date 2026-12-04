@@ -214,7 +214,7 @@ object SecureChannel {
         val clientHello = readFrame(din, MAX_HANDSHAKE_FRAME)
         val reader = DataInputStream(clientHello.inputStream())
         val magic = ByteArray(MAGIC.length).also(reader::readFully)
-        if (magic.decodeToString() != MAGIC) throw HandshakeException("not a Dashwheel link")
+        if (magic.decodeToString() != MAGIC) throw HandshakeException("not an Astra link")
         val pairingId = reader.readUTF()
         val clientNonce = ByteArray(NONCE_BYTES).also(reader::readFully)
         val clientKey = decodeKey(reader.readBytes16())

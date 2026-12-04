@@ -160,7 +160,7 @@ import kotlinx.coroutines.launch
  * allowed, the paired cars, updates) opens from the gear above them.
  */
 /** The companion's own download, which the launcher's pairing screen also shows as a QR code. */
-private const val COMPANION_APK = "dashwheel-companion.apk"
+private const val COMPANION_APK = "AstraLink.apk"
 
 private val openKeyboardSignal = kotlinx.coroutines.flow.MutableStateFlow(0)
 
@@ -588,7 +588,7 @@ private enum class Tool { PHOTO, RESCUE, LOOK, REGISTRATION, OBD }
 private fun TopRow(onScan: () -> Unit, onSettings: () -> Unit, flagged: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Text(
-            "DASHWHEEL", style = MaterialTheme.typography.labelMedium, letterSpacing = 3.sp,
+            "ASTRA LINK", style = MaterialTheme.typography.labelMedium, letterSpacing = 3.sp,
             color = CompanionColors.Muted, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f).padding(start = 4.dp)
         )
         // Pairing, a second screen's code, a dashboard's: the scan tells them apart.

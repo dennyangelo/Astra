@@ -533,7 +533,7 @@ class RoadRecorder(context: Context) {
         }
         // Who recorded it, top left, small.
         text.textSize = unit * 0.7f
-        canvas.drawText("Dashwheel Road watch", pad, unit * 0.9f, text)
+        canvas.drawText("Astra Road watch", pad, unit * 0.9f, text)
         canvas.restore()
     }
 
@@ -586,7 +586,7 @@ class RoadRecorder(context: Context) {
     private fun notes(clip: Clip, wallAt: Long, durationMs: Long, rows: List<Sample>, parts: List<File>): JSONObject {
         val first = clip.segments.first().startMs
         return JSONObject()
-            .put("app", "Dashwheel Companion")
+            .put("app", "Astra Link")
             .put("trigger", clip.trigger)
             .put("at", wallAt)
             .put("atIso", SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.US).format(Date(wallAt)))

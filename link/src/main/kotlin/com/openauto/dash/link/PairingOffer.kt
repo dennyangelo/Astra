@@ -50,7 +50,7 @@ class PairingOffer(
         private val ID = Regex("[0-9a-f]{16}")
 
         /** The name a typed code pairs under, the code having none. */
-        const val TYPED_NAME = "Dashwheel"
+        const val TYPED_NAME = "Astra"
         private const val SEED_BYTES = 15
         private const val CODE_CHARS = SEED_BYTES * 8 / 5
         private const val BASE32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"

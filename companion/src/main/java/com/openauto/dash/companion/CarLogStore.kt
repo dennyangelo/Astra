@@ -29,7 +29,7 @@ object CarLogStore {
     private const val DIR = "car_logs"
     private const val KEEP = 3
     private const val NOTIFICATION_ID = 0x10C
-    private const val NEW_ISSUE = "https://github.com/deviloufr-ai/Dashwheel/issues/new"
+    private const val NEW_ISSUE = "https://github.com/dennyangelo/Astra/issues/new"
 
     /** Saves [log] and posts its notification; false when it can't be written. */
     fun receive(context: Context, log: CarLog): Boolean {
@@ -43,13 +43,13 @@ object CarLogStore {
         return true
     }
 
-    /** A copy in Download/Dashwheel, where a file manager or a PC over USB finds it. */
+    /** A copy in Download/Astra, where a file manager or a PC over USB finds it. */
     private fun saveToDownloads(context: Context, file: File) {
         val resolver = context.contentResolver
         val values = ContentValues().apply {
             put(MediaStore.Downloads.DISPLAY_NAME, file.name)
             put(MediaStore.Downloads.MIME_TYPE, "text/plain")
-            put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Dashwheel")
+            put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Astra")
         }
         runCatching {
             val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return
