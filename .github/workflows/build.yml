@@ -215,7 +215,9 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew ${{ matrix.tasks }} --stacktrace
+        run: |
+          ./gradlew :app:assembleGithubRelease --no-daemon --max-workers=1 --stacktrace
+          ./gradlew :companion:assembleGithubRelease --no-daemon --max-workers=1 --stacktrace
 
       # The launcher ships as Dashwheel-<version>.apk (the in-app updater takes
       # any .apk but the companion). The phone companion app ships in the same
