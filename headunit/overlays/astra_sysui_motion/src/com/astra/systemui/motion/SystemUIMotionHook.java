@@ -1,7 +1,7 @@
 package com.astra.systemui.motion;
 
 import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothManager;
@@ -10,9 +10,8 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.graphics.Color;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Handler;
@@ -24,8 +23,10 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewPropertyAnimator;
 import android.view.animation.PathInterpolator;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import java.util.List;
@@ -47,7 +48,9 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
     private static final int CAPTION_GAP_PX = 6;
     private static final int TAG_ATTACHED = 0x7f0a9999;
     private static final int TAG_TILE_STATE = 0x7f0a999a;
-    private static final int TAG_TILE_GLOW = 0x7f0a999b;
+    private static final int TAG_TILE_ANIM = 0x7f0a999b;
+
+    private static final int COLOR_NEON_RED = 0xFFFF0000;
 
     private static final int[] BT_PROFILES = {
             BluetoothProfile.HEADSET,
@@ -61,11 +64,8 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
     };
 
     private static final PathInterpolator EASE_OUT = new PathInterpolator(0.22f, 1f, 0.36f, 1f);
-    private static final PathInterpolator EASE_IN_OUT = new PathInterpolator(0.4f, 0f, 0.2f, 1f);
 
     private String lastLoggedState = "";
-    private boolean panelOpenAnimated = false;
-    private boolean collapsingNow = false;
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable {
@@ -74,7 +74,7 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
 
         hookStatusBarLabels(lpparam.classLoader);
         hookQuickSettingsMotion(lpparam.classLoader);
-        hookQsTileGlowAndProfile(lpparam.classLoader);
+        hookQsTileColorAndProfile(lpparam.classLoader);
     }
 
     private void hookStatusBarLabels(ClassLoader cl) {
@@ -252,132 +252,87 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
     }
 
     private void hookQuickSettingsMotion(ClassLoader cl) {
-        // Hook NotificationPanelView / PanelView expand, collapse, and flingToHeight for slow 60fps easing
+        // Use GPU hardware layer during panel expansion/collapse so finger swipe is locked 60fps
         try {
             Class<?> panelCls = XposedHelpers.findClass(
                     "com.android.systemui.statusbar.phone.PanelView", cl);
-
+            XposedBridge.hookAllMethods(panelCls, "onExpandingStarted", new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    try {
+                        View v = (View) param.thisObject;
+                        if (v.getLayerType() != View.LAYER_TYPE_HARDWARE) {
+                            v.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+            XposedBridge.hookAllMethods(panelCls, "onExpandingFinished", new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    try {
+                        View v = (View) param.thisObject;
+                        if (v.getLayerType() != View.LAYER_TYPE_NONE) {
+                            v.setLayerType(View.LAYER_TYPE_NONE, null);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
             XposedBridge.hookAllMethods(panelCls, "expand", new XC_MethodHook() {
                 @Override
                 protected void beforeHookedMethod(MethodHookParam param) {
                     if (param.args != null && param.args.length > 0 && param.args[0] instanceof Boolean) {
                         param.args[0] = Boolean.TRUE;
                     }
-                    animatePanelOpen((View) param.thisObject);
                 }
             });
-
-            XposedBridge.hookAllMethods(panelCls, "flingToHeight", new XC_MethodHook() {
-                @Override
-                protected void beforeHookedMethod(MethodHookParam param) {
-                    if (param.args != null && param.args.length >= 2 && param.args[1] instanceof Boolean) {
-                        boolean expand = (Boolean) param.args[1];
-                        if (expand) {
-                            animatePanelOpen((View) param.thisObject);
-                        } else {
-                            animatePanelClose((View) param.thisObject);
-                        }
-                    }
-                }
-            });
-
             XposedBridge.hookAllMethods(panelCls, "collapse", new XC_MethodHook() {
                 @Override
                 protected void beforeHookedMethod(MethodHookParam param) {
                     if (param.args != null && param.args.length > 0 && param.args[0] instanceof Boolean) {
                         param.args[0] = Boolean.TRUE;
                     }
-                    animatePanelClose((View) param.thisObject);
-                }
-            });
-
-            XposedBridge.hookAllMethods(panelCls, "onExpandingStarted", new XC_MethodHook() {
-                @Override
-                protected void afterHookedMethod(MethodHookParam param) {
-                    animatePanelOpen((View) param.thisObject);
                 }
             });
         } catch (Throwable t) {
             XposedBridge.log("AstraSystemUIMotion PanelView err: " + t);
         }
 
+        // Smooth out FlingAnimationUtils so releasing a swipe glides smoothly to open/closed
         try {
-            Class<?> npvCls = XposedHelpers.findClass(
-                    "com.android.systemui.statusbar.phone.NotificationPanelView", cl);
-            XposedBridge.hookAllMethods(npvCls, "expandWithQs", new XC_MethodHook() {
-                @Override
-                protected void beforeHookedMethod(MethodHookParam param) {
-                    animatePanelOpen((View) param.thisObject);
-                }
-            });
-            XposedBridge.hookAllMethods(npvCls, "setQsExpanded", new XC_MethodHook() {
+            Class<?> flingCls = XposedHelpers.findClass(
+                    "com.android.systemui.statusbar.FlingAnimationUtils", cl);
+            XposedBridge.hookAllMethods(flingCls, "apply", new XC_MethodHook() {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
-                    if (param.args != null && param.args.length > 0 && param.args[0] instanceof Boolean) {
-                        boolean expanded = (Boolean) param.args[0];
-                        if (expanded) animatePanelOpen((View) param.thisObject);
+                    try {
+                        if (param.args == null || param.args.length == 0) return;
+                        Object anim = param.args[0];
+                        if (anim instanceof Animator) {
+                            Animator a = (Animator) anim;
+                            if (a.getDuration() > 0 && a.getDuration() < 360L) {
+                                a.setDuration(380L);
+                            }
+                            a.setInterpolator(EASE_OUT);
+                        } else if (anim instanceof ViewPropertyAnimator) {
+                            ViewPropertyAnimator vpa = (ViewPropertyAnimator) anim;
+                            if (vpa.getDuration() > 0 && vpa.getDuration() < 360L) {
+                                vpa.setDuration(380L);
+                            }
+                            vpa.setInterpolator(EASE_OUT);
+                        }
+                    } catch (Throwable ignored) {
                     }
                 }
             });
         } catch (Throwable t) {
-            XposedBridge.log("AstraSystemUIMotion NPV err: " + t);
-        }
-
-        // Also hook QSContainerImpl visibility/draw so even instant window swaps slide smoothly
-        try {
-            Class<?> qsCls = XposedHelpers.findClass(
-                    "com.android.systemui.qs.QSContainerImpl", cl);
-            XposedBridge.hookAllMethods(qsCls, "onAttachedToWindow", new XC_MethodHook() {
-                @Override
-                protected void afterHookedMethod(final MethodHookParam param) {
-                    final View qs = (View) param.thisObject;
-                    qs.setPivotY(0f);
-                }
-            });
-        } catch (Throwable ignored) {
+            XposedBridge.log("AstraSystemUIMotion FlingAnimationUtils err: " + t);
         }
     }
 
-    private void animatePanelOpen(final View panel) {
-        if (panel == null || panelOpenAnimated) return;
-        panelOpenAnimated = true;
-        collapsingNow = false;
-        panel.animate().cancel();
-        float dist = panel.getHeight() > 100 ? -panel.getHeight() * 0.45f : -420f;
-        panel.setTranslationY(dist);
-        panel.setAlpha(0.25f);
-        panel.animate()
-                .translationY(0f)
-                .alpha(1f)
-                .setDuration(480L)
-                .setInterpolator(EASE_OUT)
-                .start();
-    }
-
-    private void animatePanelClose(final View panel) {
-        if (panel == null || collapsingNow) return;
-        collapsingNow = true;
-        panelOpenAnimated = false;
-        panel.animate().cancel();
-        float dist = panel.getHeight() > 100 ? -panel.getHeight() * 0.45f : -420f;
-        panel.animate()
-                .translationY(dist)
-                .alpha(0.15f)
-                .setDuration(380L)
-                .setInterpolator(EASE_IN_OUT)
-                .setListener(new AnimatorListenerAdapter() {
-                    @Override
-                    public void onAnimationEnd(Animator animation) {
-                        panel.setTranslationY(0f);
-                        panel.setAlpha(1f);
-                        panel.animate().setListener(null);
-                        collapsingNow = false;
-                    }
-                })
-                .start();
-    }
-
-    private void hookQsTileGlowAndProfile(ClassLoader cl) {
+    private void hookQsTileColorAndProfile(ClassLoader cl) {
         try {
             Class<?> tileCls = XposedHelpers.findClass(
                     "com.android.systemui.qs.tileimpl.QSTileBaseView", cl);
@@ -388,9 +343,14 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                     try {
                         if (param.args == null || param.args.length == 0 || param.args[0] == null) return;
                         Object stateObj = param.args[0];
+                        View tile = (View) param.thisObject;
+                        // Ensure active circle color is pure neon red
+                        try {
+                            XposedHelpers.setIntField(tile, "mColorActive", COLOR_NEON_RED);
+                        } catch (Throwable ignored) {
+                        }
                         CharSequence label = (CharSequence) XposedHelpers.getObjectField(stateObj, "label");
                         if (label != null && label.toString().toLowerCase().contains("profile")) {
-                            View tile = (View) param.thisObject;
                             Context ctx = tile.getContext();
                             boolean linked = false;
                             try {
@@ -412,14 +372,14 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                 protected void afterHookedMethod(MethodHookParam param) {
                     try {
                         if (param.args == null || param.args.length == 0 || param.args[0] == null) return;
-                        View tile = (View) param.thisObject;
+                        final View tile = (View) param.thisObject;
                         int newState = XposedHelpers.getIntField(param.args[0], "state");
                         Object prevObj = tile.getTag(TAG_TILE_STATE);
                         int prevState = prevObj instanceof Integer ? (Integer) prevObj : -1;
                         tile.setTag(TAG_TILE_STATE, newState);
 
-                        if (newState == 2 && prevState != -1 && prevState != 2) {
-                            pulseRedGlow(tile);
+                        if (prevState != -1 && newState != prevState) {
+                            animateTileColorTransition(tile, prevState, newState);
                         }
                     } catch (Throwable ignored) {
                     }
@@ -436,7 +396,6 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                             if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
                                 tile.animate().cancel();
                                 tile.animate().scaleX(0.92f).scaleY(0.92f).setDuration(90L).start();
-                                pulseRedGlow(tile);
                             } else if (ev.getActionMasked() == MotionEvent.ACTION_UP
                                     || ev.getActionMasked() == MotionEvent.ACTION_CANCEL) {
                                 tile.animate().cancel();
@@ -453,37 +412,45 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
         }
     }
 
-    private void pulseRedGlow(final View tile) {
-        if (!(tile instanceof ViewGroup)) return;
-        final ViewGroup vg = (ViewGroup) tile;
-        View glow = (View) tile.getTag(TAG_TILE_GLOW);
-        if (glow == null) {
-            glow = new View(tile.getContext());
-            GradientDrawable gd = new GradientDrawable(
-                    GradientDrawable.Orientation.TOP_BOTTOM,
-                    new int[]{0x99FF0000, 0x33FF0000});
-            gd.setCornerRadius(24f * tile.getResources().getDisplayMetrics().density);
-            gd.setStroke(Math.round(2f * tile.getResources().getDisplayMetrics().density), Color.RED);
-            glow.setBackground(gd);
-            glow.setAlpha(0f);
-            tile.setTag(TAG_TILE_GLOW, glow);
-            vg.getOverlay().add(glow);
+    private void animateTileColorTransition(final View tile, int fromState, int toState) {
+        try {
+            Object oldAnim = tile.getTag(TAG_TILE_ANIM);
+            if (oldAnim instanceof ValueAnimator) {
+                ((ValueAnimator) oldAnim).cancel();
+            }
+            final ImageView bg = (ImageView) XposedHelpers.getObjectField(tile, "mBg");
+            if (bg == null) return;
+
+            int inactiveColor = XposedHelpers.getIntField(tile, "mColorInactive");
+            int activeColor = COLOR_NEON_RED;
+            int fromColor = (fromState == 2) ? activeColor : inactiveColor;
+            int toColor = (toState == 2) ? activeColor : inactiveColor;
+
+            ValueAnimator anim = ValueAnimator.ofArgb(fromColor, toColor);
+            anim.setDuration(toState == 2 ? 320L : 260L);
+            anim.setInterpolator(EASE_OUT);
+            anim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
+                public void onAnimationUpdate(ValueAnimator va) {
+                    int c = (Integer) va.getAnimatedValue();
+                    bg.setImageTintList(ColorStateList.valueOf(c));
+                }
+            });
+            tile.setTag(TAG_TILE_ANIM, anim);
+            anim.start();
+
+            if (toState == 2) {
+                Object frameObj = XposedHelpers.getObjectField(tile, "mIconFrame");
+                if (frameObj instanceof View) {
+                    final View frame = (View) frameObj;
+                    frame.animate().cancel();
+                    frame.setScaleX(0.88f);
+                    frame.setScaleY(0.88f);
+                    frame.animate().scaleX(1f).scaleY(1f).setDuration(300L)
+                            .setInterpolator(EASE_OUT).start();
+                }
+            }
+        } catch (Throwable ignored) {
         }
-        int w = tile.getWidth();
-        int h = tile.getHeight();
-        if (w > 0 && h > 0) {
-            glow.measure(
-                    View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
-                    View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
-            glow.layout(0, 0, w, h);
-        }
-        final View g = glow;
-        g.animate().cancel();
-        g.setAlpha(0.95f);
-        g.animate()
-                .alpha(0f)
-                .setDuration(420L)
-                .setInterpolator(EASE_OUT)
-                .start();
     }
 }
