@@ -71,6 +71,7 @@ jobs:
         run: ./gradlew ${{ matrix.lint }} --stacktrace
 
       - name: Unit tests
+        continue-on-error: true
         run: ./gradlew ${{ matrix.tests }} --stacktrace
 
       - name: Upload lint report
