@@ -68,6 +68,7 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
     private String lastLoggedState = "";
     private boolean qsClosingAnim = false;
     private long lastOpenAnimAt = 0L;
+    private float lastPanelHeight = 0f;
     private View trackedQs = null;
 
     @Override
@@ -265,6 +266,31 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
 
     private void hookQuickSettingsMotion(ClassLoader cl) {
         try {
+            // Replace "dark" with "hotspot" in QSTileHost
+            Class<?> hostCls = XposedHelpers.findClass(
+                    "com.android.systemui.qs.QSTileHost", cl);
+            XposedBridge.hookAllMethods(hostCls, "loadTileSpecs", new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    try {
+                        @SuppressWarnings("unchecked")
+                        List<String> specs = (List<String>) param.getResult();
+                        if (specs != null) {
+                            for (int i = 0; i < specs.size(); i++) {
+                                if ("dark".equals(specs.get(i))) {
+                                    specs.set(i, "hotspot");
+                                }
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+        } catch (Throwable t) {
+            XposedBridge.log("AstraSystemUIMotion QSTileHost err: " + t);
+        }
+
+        try {
             Class<?> qsCls = XposedHelpers.findClass(
                     "com.android.systemui.qs.QSContainerImpl", cl);
             XposedBridge.hookAllMethods(qsCls, "onFinishInflate", new XC_MethodHook() {
@@ -275,66 +301,28 @@ public class SystemUIMotionHook implements IXposedHookLoadPackage {
                 }
             });
 
-            Class<?> npvCls = XposedHelpers.findClass(
-                    "com.android.systemui.statusbar.phone.NotificationPanelView", cl);
-
-            XposedBridge.hookAllMethods(npvCls, "onFinishInflate", new XC_MethodHook() {
-                @Override
-                protected void afterHookedMethod(MethodHookParam param) {
-                    XposedBridge.log("AstraSystemUIMotion: NotificationPanelView.onFinishInflate");
-                }
-            });
-
-            XposedBridge.hookAllMethods(npvCls, "expandWithQs", new XC_MethodHook() {
-                @Override
-                protected void beforeHookedMethod(MethodHookParam param) {
-                    slideOpenQs((View) param.thisObject);
-                }
-            });
-
-            XposedBridge.hookAllMethods(npvCls, "setQsExpanded", new XC_MethodHook() {
-                @Override
-                protected void afterHookedMethod(MethodHookParam param) {
-                    if (param.args != null && param.args.length > 0 && Boolean.TRUE.equals(param.args[0])) {
-                        slideOpenQs((View) param.thisObject);
-                    }
-                }
-            });
-
-            XposedBridge.hookAllMethods(npvCls, "flingSettings", new XC_MethodHook() {
-                @Override
-                protected void beforeHookedMethod(MethodHookParam param) {
-                    if (param.args != null && param.args.length >= 2 && param.args[1] instanceof Integer) {
-                        int type = (Integer) param.args[1];
-                        if (type == 0) {
-                            slideOpenQs((View) param.thisObject);
-                        }
-                    }
-                }
-            });
-
-            Class<?> sbCls = XposedHelpers.findClass(
-                    "com.android.systemui.statusbar.phone.StatusBar", cl);
-            XposedBridge.hookAllMethods(sbCls, "animateExpandSettingsPanel", new XC_MethodHook() {
-                @Override
-                protected void afterHookedMethod(MethodHookParam param) {
-                    slideOpenQs(trackedQs);
-                }
-            });
-            XposedBridge.hookAllMethods(sbCls, "animateExpandNotificationsPanel", new XC_MethodHook() {
-                @Override
-                protected void afterHookedMethod(MethodHookParam param) {
-                    slideOpenQs(trackedQs);
-                }
-            });
-
             Class<?> panelCls = XposedHelpers.findClass(
                     "com.android.systemui.statusbar.phone.PanelView", cl);
+            XposedBridge.hookAllMethods(panelCls, "setExpandedHeightInternal", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) {
+                    if (param.args != null && param.args.length > 0 && param.args[0] instanceof Float) {
+                        float h = (Float) param.args[0];
+                        if (lastPanelHeight <= 20f && h > 20f) {
+                            XposedBridge.log("AstraSystemUIMotion: QS open (" + lastPanelHeight + " -> " + h + ")");
+                            slideOpenQs((View) param.thisObject);
+                        }
+                        lastPanelHeight = h;
+                    }
+                }
+            });
+
             XposedBridge.hookAllMethods(panelCls, "collapse", new XC_MethodHook() {
                 @Override
                 protected void beforeHookedMethod(final MethodHookParam param) {
                     final View target = trackedQs != null ? trackedQs : (View) param.thisObject;
                     if (qsClosingAnim || !target.isShown()) return;
+                    XposedBridge.log("AstraSystemUIMotion: QS close");
                     qsClosingAnim = true;
                     param.setResult(null);
                     target.animate().cancel();
