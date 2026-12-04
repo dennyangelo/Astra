@@ -22,6 +22,7 @@
 
     # Immersive / Fullscreen & Animations
     settings put global policy_control "immersive.status=*" >/dev/null 2>&1 || true
+    settings put secure sysui_qs_tiles "screenclose,cell,wifi,screenshot,clearmemory,restart" >/dev/null 2>&1 || true
     settings put secure icon_blacklist cast >/dev/null 2>&1 || true
     settings put global force_resizable_activities 1
     settings put secure immersive_mode_confirmations confirmed

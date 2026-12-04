@@ -445,13 +445,21 @@ open class MainActivity : ComponentActivity() {
 
     internal fun enableImmersiveFullscreen() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        // With a docked window in focus the hide request below is not read; the
-        // window's own flag is. Only meanwhile: it keeps the keyboard from resizing the window.
-        // Only when it differs: setting a flag it already has still relays out the window.
-        val wantFlag = FreeformBar.holding.value
-        val hasFlag = (window.attributes.flags and WindowManager.LayoutParams.FLAG_FULLSCREEN) != 0
-        if (wantFlag && !hasFlag) window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
-        else if (!wantFlag && hasFlag) window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        window.clearFlags(WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN)
+        window.addFlags(
+            WindowManager.LayoutParams.FLAG_FULLSCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+        )
+        @Suppress("DEPRECATION")
+        window.decorView.systemUiVisibility = (
+            android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                android.view.View.SYSTEM_UI_FLAG_FULLSCREEN or
+                android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            )
         WindowInsetsControllerCompat(window, window.decorView).apply {
             if (statusBarForced) {
                 show(WindowInsetsCompat.Type.statusBars())

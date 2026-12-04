@@ -94,6 +94,7 @@ object CarSyncConfig {
             }
             if (foundIdx >= 0) arr.put(foundIdx, entry) else arr.put(entry)
             Settings.Global.putString(cr, "qf_known_profiles", arr.toString())
+            Settings.Global.putInt(cr, "qf_profile_connected", 1)
 
             val pairing = Settings.Global.getString(cr, "qf_pairing_mode") == "1"
             val active = Settings.Global.getString(cr, "qf_active_profile_name").orEmpty()
