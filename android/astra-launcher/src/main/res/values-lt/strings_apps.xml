@@ -147,4 +147,19 @@
     <string name="apps_side_by_side">Greta</string>
     <string name="apps_side_by_side_detail">Dvi programos vienu metu, padalytame ekrane</string>
     <string name="apps_icon_size">Piktogramos dydis</string>
+    <!-- All-apps drawer: the folders a driver makes, and what they are called -->
+    <string name="apps_new_folder">Naujas aplankas</string>
+    <string name="apps_folder_name_hint">Skambučiai, Muzika, Radijas…</string>
+    <string name="apps_folder_apps">Programėlės šiame aplanke</string>
+    <string name="apps_folder_empty">Šiame aplanke dar nėra programėlių. Bakstelėkite programėlę, kad ji atsidurtų čia.</string>
+    <string name="apps_folder_edit">Keisti šį aplanką</string>
+    <string name="apps_folder_remove">Pašalinti šį aplanką</string>
+    <string name="apps_folder_sort">Rikiuoti nuo A iki Z</string>
+    <string name="apps_folder_sort_all">Rikiuoti aplankus</string>
+    <string name="apps_other_apps">Kitos programėlės</string>
+    <string name="apps_file_apps">Dėlioti programėles į aplankus</string>
+    <string name="apps_file_done">Atlikta</string>
+    <string name="apps_file_hint">Bakstelėkite programėlę, kad įdėtumėte ją į aplanką.</string>
+    <string name="apps_take_out_of_folder">Išimti iš aplanko</string>
+    <string name="apps_move_to_folder">Perkelti %1$s</string>
 </resources>

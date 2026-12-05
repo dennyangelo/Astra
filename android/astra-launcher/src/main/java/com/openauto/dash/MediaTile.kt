@@ -9,8 +9,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,9 +25,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Forward5
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Replay5
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material3.Button
@@ -34,7 +39,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,12 +53,14 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openauto.dash.link.PhoneMediaKey
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -66,12 +75,15 @@ import androidx.compose.runtime.setValue
  * sessions are read once per state change and then left alone, so an idle
  * media tile no longer recomposes at 2 Hz. On a page off screen it is read
  * once and left alone too ([LocalPageActive]).
+ *
+ * [nudge] is bumped by a seek: the position is read again at once, so a bar
+ * dragged while paused jumps where the driver let go instead of staying put.
  */
 @Composable
-internal fun rememberMediaPosition(mediaState: MediaState, controller: CarMediaController): Long {
+internal fun rememberMediaPosition(mediaState: MediaState, controller: CarMediaController, nudge: Long = 0L): Long {
     var positionMs by remember { mutableLongStateOf(0L) }
     val active = LocalPageActive.current
-    LaunchedEffect(mediaState.isPlaying, mediaState.title, mediaState.durationMs, active) {
+    LaunchedEffect(mediaState.isPlaying, mediaState.title, mediaState.durationMs, active, nudge) {
         positionMs = controller.positionMs()
         if (!active || !mediaState.isPlaying || mediaState.durationMs <= 0L) return@LaunchedEffect
         while (true) {
@@ -223,41 +235,75 @@ internal fun MediaCard(
             }
 
             if (hasAccess) {
+                // Collected so a companion that says it takes seeks turns the bar
+                // into a control the moment it says so, not at the next play/pause.
+                val phoneSeeks by PhoneLink.mediaSeekOn.collectAsState()
+                val seekable = remember(mediaState, phoneSeeks) { controller.canSeek() } && mediaState.durationMs > 0L
+
                 if (mediaState.durationMs > 0L) {
                     Spacer(Modifier.height(10.dp))
-                    MediaTimeline(mediaState, controller)
+                    MediaTimeline(mediaState, controller, seekable)
                 }
 
                 Spacer(Modifier.height(12.dp))
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    GlassRoundButton(
-                        icon = Icons.Filled.SkipPrevious,
-                        contentDescription = stringResource(R.string.info_media_previous),
-                        size = 56.dp,
-                        iconSize = 32.dp,
-                        onClick = { controller.previous() }
-                    )
-                    Spacer(Modifier.width(18.dp))
-                    GradientRoundButton(
-                        icon = if (mediaState.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                        contentDescription = stringResource(R.string.info_media_play_pause),
-                        size = 70.dp,
-                        iconSize = 38.dp,
-                        onClick = { controller.playPause() }
-                    )
-                    Spacer(Modifier.width(18.dp))
-                    GlassRoundButton(
-                        icon = Icons.Filled.SkipNext,
-                        contentDescription = stringResource(R.string.info_media_next),
-                        size = 56.dp,
-                        iconSize = 32.dp,
-                        onClick = { controller.next() }
-                    )
+                // Five controls: previous / 5 s back / play / 5 s forward / next.
+                // The two seek buttons only show for a player that seeks and has
+                // a length (a track, a video); a live stream has nothing to skip
+                // in, and the firmware's Bluetooth app has no seek at all.
+                BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                    val compact = maxWidth < 300.dp
+                    val side = if (compact) 42.dp else 50.dp
+                    val sideIcon = if (compact) 24.dp else 30.dp
+                    val step = if (compact) 40.dp else 46.dp
+                    val stepIcon = if (compact) 22.dp else 26.dp
+                    val main = if (compact) 54.dp else 66.dp
+                    val mainIcon = if (compact) 30.dp else 36.dp
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        GlassRoundButton(
+                            icon = Icons.Filled.SkipPrevious,
+                            contentDescription = stringResource(R.string.info_media_previous),
+                            size = side,
+                            iconSize = sideIcon,
+                            onClick = { controller.previous() }
+                        )
+                        if (seekable) {
+                            GlassRoundButton(
+                                icon = Icons.Filled.Replay5,
+                                contentDescription = stringResource(R.string.info_media_rewind),
+                                size = step,
+                                iconSize = stepIcon,
+                                onClick = { controller.seekBy(-PhoneMediaKey.SEEK_STEP_MS) }
+                            )
+                        }
+                        GradientRoundButton(
+                            icon = if (mediaState.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                            contentDescription = stringResource(R.string.info_media_play_pause),
+                            size = main,
+                            iconSize = mainIcon,
+                            onClick = { controller.playPause() }
+                        )
+                        if (seekable) {
+                            GlassRoundButton(
+                                icon = Icons.Filled.Forward5,
+                                contentDescription = stringResource(R.string.info_media_forward),
+                                size = step,
+                                iconSize = stepIcon,
+                                onClick = { controller.seekBy(PhoneMediaKey.SEEK_STEP_MS) }
+                            )
+                        }
+                        GlassRoundButton(
+                            icon = Icons.Filled.SkipNext,
+                            contentDescription = stringResource(R.string.info_media_next),
+                            size = side,
+                            iconSize = sideIcon,
+                            onClick = { controller.next() }
+                        )
+                    }
                 }
             } else {
                 Spacer(Modifier.height(14.dp))
@@ -276,11 +322,23 @@ internal fun MediaCard(
     }
 }
 
-/** Seek bar and times: the only part of the card that follows the 2 Hz position poll. */
+/**
+ * Seek bar and times: the only part of the card that follows the 2 Hz position
+ * poll. With [seekable] the bar is a control (tap or drag); without, it just
+ * shows where the track is, for a player that can't be moved ([CarMediaController.canSeek]).
+ */
 @Composable
-private fun MediaTimeline(mediaState: MediaState, controller: CarMediaController) {
-    val positionMs = rememberMediaPosition(mediaState, controller)
-    MediaProgress(fraction = (positionMs.toFloat() / mediaState.durationMs).coerceIn(0f, 1f))
+private fun MediaTimeline(mediaState: MediaState, controller: CarMediaController, seekable: Boolean) {
+    // Bumped after each seek so the bar jumps to where the driver let go.
+    var seeked by remember { mutableLongStateOf(0L) }
+    val positionMs = rememberMediaPosition(mediaState, controller, seeked)
+    MediaProgress(
+        fraction = (positionMs.toFloat() / mediaState.durationMs).coerceIn(0f, 1f),
+        onSeek = if (!seekable) null else { fraction ->
+            controller.seekTo((fraction * mediaState.durationMs).toLong())
+            seeked++
+        }
+    )
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween
@@ -290,20 +348,56 @@ private fun MediaTimeline(mediaState: MediaState, controller: CarMediaController
     }
 }
 
-/** Seek bar: recessed track, accent-gradient fill with a glow, bright knob at the playhead. */
+/**
+ * Seek bar: recessed track, accent-gradient fill with a glow, bright knob at
+ * the playhead. With [onSeek] it is also the control: tap anywhere on it to
+ * jump there, or drag the knob — while dragging the fill follows the finger
+ * and the player is only told once, on release.
+ */
 @Composable
-internal fun MediaProgress(fraction: Float, modifier: Modifier = Modifier) {
+internal fun MediaProgress(
+    fraction: Float,
+    modifier: Modifier = Modifier,
+    onSeek: ((Float) -> Unit)? = null
+) {
     val accent = DashColors.Accent
     val accent2 = DashColors.Accent2
     val glow = DashColors.Glow
     val track = if (DashColors.Glass) DashColors.well(0.35f) else DashColors.CardHi
+    // Where the finger is while it drags; null when it isn't touching the bar.
+    var scrub by remember { mutableStateOf<Float?>(null) }
     // The position ticks twice a second; the fill gradient is built once per
     // width and the fraction read in the draw, so a tick only redraws the bar.
-    val shown = rememberUpdatedState(fraction)
+    val shown = rememberUpdatedState(scrub ?: fraction)
+    val seekInput = if (onSeek == null) {
+        Modifier
+    } else {
+        Modifier
+            .pointerInput(onSeek) {
+                detectTapGestures { at ->
+                    onSeek((at.x / size.width.toFloat()).coerceIn(0f, 1f))
+                }
+            }
+            .pointerInput(onSeek) {
+                detectHorizontalDragGestures(
+                    onDragStart = { at -> scrub = (at.x / size.width.toFloat()).coerceIn(0f, 1f) },
+                    onHorizontalDrag = { change, _ ->
+                        change.consume()
+                        scrub = (change.position.x / size.width.toFloat()).coerceIn(0f, 1f)
+                    },
+                    onDragEnd = {
+                        scrub?.let(onSeek)
+                        scrub = null
+                    },
+                    onDragCancel = { scrub = null }
+                )
+            }
+    }
     Spacer(
         modifier = modifier
             .fillMaxWidth()
-            .height(16.dp)
+            .height(if (onSeek != null) 26.dp else 16.dp)
+            .then(seekInput)
             .drawWithCache {
                 val fill = Brush.horizontalGradient(listOf(accent, accent2), endX = size.width)
                 val h = 5.dp.toPx()

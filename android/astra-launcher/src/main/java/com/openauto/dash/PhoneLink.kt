@@ -590,6 +590,14 @@ object PhoneLink {
     /** The linked phone was granted Notification access, so its notifications reach the car ([PhoneAbilities]). */
     val notificationsOn: StateFlow<Boolean> = _notificationsOn
 
+    private val _mediaSeekOn = MutableStateFlow(false)
+    /**
+     * The linked phone's player moves on command and reports where it is, so
+     * the car's media tile shows a seek bar and its 5 second buttons
+     * ([PhoneAbilities.mediaSeek]). False for a companion from before protocol 2.
+     */
+    val mediaSeekOn: StateFlow<Boolean> = _mediaSeekOn
+
     private val textIds = AtomicLong()
     private val textsWaiting = ConcurrentHashMap<Long, CompletableDeferred<Boolean>>()
 
@@ -1140,6 +1148,7 @@ object PhoneLink {
             is PhoneAbilities -> {
                 _textsOn.value = message.sendsTexts
                 _notificationsOn.value = message.notifications
+                _mediaSeekOn.value = message.mediaSeek
             }
             is TextSent -> textsWaiting[message.id]?.complete(message.sent)
             is CarLogAck -> logsWaiting[message.id]?.complete(message.ok)

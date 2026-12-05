@@ -134,6 +134,8 @@
     <string name="info_media_previous">Vorige</string>
     <string name="info_media_play_pause">Afspelen/pauzeren</string>
     <string name="info_media_next">Volgende</string>
+    <string name="info_media_rewind">5 s terug</string>
+    <string name="info_media_forward">5 s vooruit</string>
     <string name="info_media_grant_access">Mediatoegang geven</string>
 
     <!-- Original theme telemetry tile -->

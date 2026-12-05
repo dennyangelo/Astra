@@ -239,6 +239,7 @@ object DemoMode {
     internal fun next() = player.skip(1)
     internal fun previous() = player.skip(-1)
     internal fun positionMs(): Long = player.positionMs()
+    internal fun seekTo(positionMs: Long) = player.seek(positionMs)
 
     private val player = Player()
 
@@ -279,6 +280,13 @@ object DemoMode {
         fun skip(by: Int) {
             index = (index + by).mod(tracks.size)
             markPos = 0
+            markAt = SystemClock.elapsedRealtime()
+            _media.value = state()
+        }
+
+        /** Jumps within the made-up track: the demo's seek bar moves like a real one. */
+        fun seek(positionMs: Long) {
+            markPos = positionMs.coerceIn(0L, tracks[index].durationMs)
             markAt = SystemClock.elapsedRealtime()
             _media.value = state()
         }

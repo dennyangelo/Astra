@@ -134,6 +134,8 @@
     <string name="info_media_previous">Précédent</string>
     <string name="info_media_play_pause">Lecture/pause</string>
     <string name="info_media_next">Suivant</string>
+    <string name="info_media_rewind">5 s en arrière</string>
+    <string name="info_media_forward">5 s en avant</string>
     <string name="info_media_grant_access">Autoriser l\'accès aux médias</string>
 
     <!-- Original theme telemetry tile -->

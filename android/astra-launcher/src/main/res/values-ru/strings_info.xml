@@ -134,6 +134,8 @@
     <string name="info_media_previous">Назад</string>
     <string name="info_media_play_pause">Пуск/пауза</string>
     <string name="info_media_next">Далее</string>
+    <string name="info_media_rewind">5 с назад</string>
+    <string name="info_media_forward">5 с вперёд</string>
     <string name="info_media_grant_access">Дать доступ к медиа</string>
 
     <!-- Original theme telemetry tile -->

@@ -35,18 +35,24 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.SortByAlpha
 import androidx.compose.material.icons.filled.Splitscreen
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -443,14 +449,28 @@ internal fun AppDrawer(
     moving: Boolean = false
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    LaunchedEffect(Unit) { AppUsage.load(context); DrawerIconSize.load(context) }
+    LaunchedEffect(Unit) { AppUsage.load(context); DrawerIconSize.load(context); AppFolders.load(context) }
     val counts by AppUsage.counts.collectAsState()
     val iconScale by DrawerIconSize.scale.collectAsState()
+    val folders by AppFolders.folders.collectAsState()
+    // An app taken off the unit leaves its folder with it. Once per app list, not once a frame:
+    // the folder itself stays, its name being the driver's.
+    LaunchedEffect(apps) {
+        AppFolders.load(context)
+        val installed = apps.mapTo(HashSet()) { it.packageName }
+        if (AppFolders.folders.value.any { folder -> folder.packages.any { it !in installed } }) {
+            AppFolders.edit(context) { pruneFolders(it, installed) }
+        }
+    }
     // The apps opened most come first, as they were when the drawer opened:
     // an app just launched does not reshuffle the row under the finger.
-    val mostUsed = remember(apps, counts.isEmpty()) {
+    // An app in a folder is reached there, so it is not repeated up here.
+    val mostUsed = remember(apps, counts.isEmpty(), folders) {
         val byPackage = apps.associateBy { it.packageName }
-        AppUsage.mostUsed(apps.map { it.packageName }, counts).mapNotNull { byPackage[it] }
+        val free = if (folders.isEmpty()) null else unfiledApps(apps.map { it.packageName }, folders).toHashSet()
+        AppUsage.mostUsed(apps.map { it.packageName }, counts)
+            .filter { free == null || it in free }
+            .mapNotNull { byPackage[it] }
     }
     // Typing waits for a stop (the drive lock): no search field on the move.
     var query by remember { mutableStateOf("") }
@@ -458,6 +478,15 @@ internal fun AppDrawer(
         val q = query.trim()
         if (q.isEmpty() || moving) null else apps.filter { it.label.contains(q, ignoreCase = true) }
     }
+    // Naming and filing are standing-still work as well: a name is typed and the
+    // buttons for it are small, so neither is offered while the car moves.
+    var arranging by remember { mutableStateOf(false) }
+    LaunchedEffect(moving) { if (moving) arranging = false }
+    var makingFolder by remember { mutableStateOf(false) }
+    // The app a folder is being made for, so it starts with the app it was made from in it.
+    var makingFor by remember { mutableStateOf<String?>(null) }
+    var changingFolder by remember { mutableStateOf<Int?>(null) }
+    var filing by remember { mutableStateOf<String?>(null) }
 
     SolidCard(modifier = modifier) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -476,6 +505,26 @@ internal fun AppDrawer(
                 Spacer(Modifier.width(20.dp))
                 if (!moving && apps.isNotEmpty()) SearchField(query, { query = it }, Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
                 Spacer(Modifier.width(8.dp))
+                if (!moving) IconButton(
+                    onClick = { makingFor = null; makingFolder = true },
+                    enabled = folders.size < MAX_APP_FOLDERS,
+                    modifier = Modifier.size(DashSize.TouchPrimary)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.CreateNewFolder,
+                        contentDescription = stringResource(R.string.apps_new_folder),
+                        tint = if (folders.size < MAX_APP_FOLDERS) DashColors.TextSecondary else DashColors.Muted,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
+                if (!moving) IconButton(onClick = { arranging = !arranging }, modifier = Modifier.size(DashSize.TouchPrimary)) {
+                    Icon(
+                        imageVector = if (arranging) Icons.Filled.Check else Icons.Filled.Edit,
+                        contentDescription = stringResource(if (arranging) R.string.apps_file_done else R.string.apps_file_apps),
+                        tint = if (arranging) DashColors.Accent else DashColors.TextSecondary,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
                 if (!moving) IconButton(onClick = { DrawerIconSize.next(context) }, modifier = Modifier.size(DashSize.TouchPrimary)) {
                     Icon(
                         imageVector = Icons.Filled.FormatSize,
@@ -497,6 +546,17 @@ internal fun AppDrawer(
             val shown = found ?: apps
             // Sections only when there is a row of favourites to tell apart from the rest.
             val sections = found == null && mostUsed.isNotEmpty()
+            // What the drawer draws: the folders in the driver's order, then the apps in none.
+            // A search is one flat answer: a folder's name is not what was typed.
+            val parts = remember(apps, folders, found) {
+                if (found != null) emptyList()
+                else {
+                    val byPackage = apps.associateBy { it.packageName }
+                    drawerParts(apps.map { it.packageName }, folders).map { part ->
+                        part to part.packages.mapNotNull { byPackage[it] }
+                    }
+                }
+            }
             if (shown.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(stringResource(R.string.apps_no_apps_found), color = DashColors.Muted)
@@ -511,10 +571,19 @@ internal fun AppDrawer(
                         items(mostUsed, key = { "top:" + it.packageName }) { app ->
                             AppRow(app = app, onClick = { onLaunch(app) })
                         }
-                        item(key = "h:all") { DrawerSection(stringResource(R.string.apps_all_apps)) }
                     }
-                    items(shown, key = { it.packageName }) { app ->
-                        AppRow(app = app, onClick = { onLaunch(app) })
+                    parts.forEach { (part, inPart) ->
+                        val folder = part.folder
+                        val head = if (folder != null) "f:$folder" else "f:rest"
+                        when {
+                            folder != null -> item(key = "h:$head") { DrawerSection(part.name.orEmpty()) }
+                            // Nothing left over: no heading over an empty stretch.
+                            inPart.isNotEmpty() -> item(key = "h:$head") { DrawerSection(stringResource(R.string.apps_other_apps)) }
+                        }
+                        items(inPart, key = { "$head:${it.packageName}" }) { app ->
+                            AppRow(app = app, onClick = { onLaunch(app) })
+                        }
+                        if (folder != null && inPart.isEmpty()) item(key = "e:$head") { FolderEmptyHint() }
                     }
                 }
             } else {
@@ -525,20 +594,131 @@ internal fun AppDrawer(
                     verticalArrangement = Arrangement.spacedBy(18.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    if (sections) {
+                    // While arranging, the folders are the whole story: no row of favourites to open by mistake.
+                    if (sections && !arranging) {
                         item(key = "h:top", span = { GridItemSpan(maxLineSpan) }) { DrawerSection(stringResource(R.string.apps_most_used)) }
                         items(mostUsed, key = { "top:" + it.packageName }) { app ->
                             AppShortcutTile(app = app, packageName = app.packageName, scale = iconScale, onClick = { onLaunch(app) })
                         }
-                        item(key = "h:all", span = { GridItemSpan(maxLineSpan) }) { DrawerSection(stringResource(R.string.apps_all_apps)) }
                     }
-                    items(shown, key = { it.packageName }) { app ->
-                        AppShortcutTile(app = app, packageName = app.packageName, scale = iconScale, onClick = { onLaunch(app) })
+                    if (arranging) {
+                        item(key = "h:filing", span = { GridItemSpan(maxLineSpan) }) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    stringResource(R.string.apps_file_hint),
+                                    color = DashColors.TextSecondary,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .padding(start = 4.dp, top = 2.dp)
+                                )
+                                // With two folders or more there is an order beyond the one the driver set.
+                                if (folders.size > 1) {
+                                    TextButton(onClick = { AppFolders.edit(context) { sortFolders(it) } }) {
+                                        Icon(Icons.Filled.SortByAlpha, contentDescription = null, tint = DashColors.Accent, modifier = Modifier.size(18.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(stringResource(R.string.apps_folder_sort_all), color = DashColors.AccentInk)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    parts.forEach { (part, inPart) ->
+                        val folder = part.folder
+                        val head = if (folder != null) "f:$folder" else "f:rest"
+                        when {
+                            folder != null -> item(key = "h:$head", span = { GridItemSpan(maxLineSpan) }) {
+                                FolderHeading(
+                                    name = part.name.orEmpty(),
+                                    arranging = arranging,
+                                    first = folder == 0,
+                                    last = folder == folders.lastIndex,
+                                    onChange = { changingFolder = folder },
+                                    onLeft = { AppFolders.edit(context) { moveFolder(it, folder, folder - 1) } },
+                                    onRight = { AppFolders.edit(context) { moveFolder(it, folder, folder + 1) } },
+                                    onSort = {
+                                        val labels = apps.associate { it.packageName to it.label }
+                                        AppFolders.edit(context) { sortFolder(it, folder, labels::get) }
+                                    },
+                                    onRemove = { AppFolders.edit(context) { removeFolder(it, folder) } }
+                                )
+                            }
+                            // Nothing left over: no heading over an empty stretch.
+                            inPart.isNotEmpty() -> item(key = "h:$head", span = { GridItemSpan(maxLineSpan) }) {
+                                DrawerSection(stringResource(R.string.apps_other_apps))
+                            }
+                        }
+                        items(inPart, key = { "$head:${it.packageName}" }) { app ->
+                            AppShortcutTile(
+                                app = app,
+                                packageName = app.packageName,
+                                scale = iconScale,
+                                onClick = {
+                                    // While arranging, a tap says where the app goes instead of opening it.
+                                    if (arranging) filing = app.packageName else onLaunch(app)
+                                }
+                            )
+                        }
+                        if (folder != null && inPart.isEmpty()) {
+                            item(key = "e:$head", span = { GridItemSpan(maxLineSpan) }) { FolderEmptyHint() }
+                        }
                     }
                 }
             }
         }
     }
+    if (makingFolder) {
+        FolderDialog(
+            title = stringResource(R.string.apps_new_folder),
+            apps = apps,
+            initialName = "",
+            // A folder made from an app starts with that app in it.
+            initialApps = listOfNotNull(makingFor),
+            onSave = { name, picked ->
+                makingFolder = false
+                makingFor = null
+                AppFolders.edit(context) { addFolder(it, name, picked) }
+            },
+            onDismiss = { makingFolder = false; makingFor = null }
+        )
+    }
+    changingFolder?.let { index ->
+        val folder = folders.getOrNull(index)
+        if (folder != null) {
+            FolderDialog(
+                title = stringResource(R.string.apps_folder_edit),
+                apps = apps,
+                initialName = folder.name,
+                initialApps = folder.packages,
+                onSave = { name, picked ->
+                    changingFolder = null
+                    AppFolders.edit(context) { setFolder(it, index, name, picked) }
+                },
+                onDismiss = { changingFolder = null }
+            )
+        }
+    }
+    filing?.let { key ->
+        val app = apps.firstOrNull { it.packageName == key }
+        if (app != null) {
+            FolderMoveDialog(
+                app = app,
+                folders = folders,
+                filed = folderOf(folders, key),
+                onPick = { to ->
+                    filing = null
+                    AppFolders.edit(context) { fileApp(it, key, to) }
+                },
+                onNewFolder = {
+                    filing = null
+                    makingFor = key
+                    makingFolder = true
+                },
+                onDismiss = { filing = null }
+            )
+        }
+    }
+
 }
 
 /** "Most used", "All apps": what the drawer's two parts are. */
@@ -548,6 +728,247 @@ private fun DrawerSection(title: String) {
         title.uppercase(),
         color = DashColors.AccentInk,
         style = MaterialTheme.typography.labelSmall,
+        modifier = Modifier.padding(start = 4.dp, top = 2.dp)
+    )
+}
+
+/**
+ * A folder's heading in the drawer: what it is called, and while arranging the
+ * arrows that put it before or after its neighbours, the alphabet for the apps
+ * in it, the pencil that reopens it and the cross that takes it away.
+ */
+@Composable
+private fun FolderHeading(
+    name: String,
+    arranging: Boolean,
+    first: Boolean,
+    last: Boolean,
+    onChange: () -> Unit,
+    onLeft: () -> Unit,
+    onRight: () -> Unit,
+    onSort: () -> Unit,
+    onRemove: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 4.dp, top = 2.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            name.uppercase(),
+            color = DashColors.AccentInk,
+            style = MaterialTheme.typography.labelSmall,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .weight(1f)
+                // The name itself opens the folder's dialog, the way a heading usually does.
+                .clip(DashShape.Small)
+                .clickable(enabled = arranging, onClick = onChange)
+                .padding(vertical = 4.dp)
+        )
+        if (arranging) {
+            IconButton(onClick = onLeft, enabled = !first, modifier = Modifier.size(40.dp)) {
+                Icon(Icons.Filled.KeyboardArrowLeft, contentDescription = stringResource(R.string.apps_move_left), tint = if (first) DashColors.Muted else DashColors.TextSecondary)
+            }
+            IconButton(onClick = onRight, enabled = !last, modifier = Modifier.size(40.dp)) {
+                Icon(Icons.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.apps_move_right), tint = if (last) DashColors.Muted else DashColors.TextSecondary)
+            }
+            IconButton(onClick = onChange, modifier = Modifier.size(40.dp)) {
+                Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.apps_folder_edit), tint = DashColors.TextSecondary)
+            }
+            IconButton(onClick = onSort, modifier = Modifier.size(40.dp)) {
+                Icon(Icons.Filled.SortByAlpha, contentDescription = stringResource(R.string.apps_folder_sort), tint = DashColors.TextSecondary)
+            }
+            IconButton(onClick = onRemove, modifier = Modifier.size(40.dp)) {
+                Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.apps_folder_remove), tint = DashColors.Warning)
+            }
+        }
+    }
+}
+
+/**
+ * A folder: its name, and the apps in it — tap an app to put it in or take it
+ * out, the ticked ones in the order they were ticked. One dialog for making a
+ * folder and for changing one, so a name is typed in the same place either way.
+ */
+@Composable
+private fun FolderDialog(
+    title: String,
+    apps: List<AppEntry>,
+    initialName: String,
+    initialApps: List<String>,
+    onSave: (String, List<String>) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var name by remember { mutableStateOf(initialName) }
+    var picked by remember { mutableStateOf(initialApps) }
+    AlertDialog(
+        modifier = Modifier.keepClearOfWindows(),
+        onDismissRequest = onDismiss,
+        containerColor = DashColors.Card,
+        title = { Text(title, color = DashColors.TextPrimary) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                FolderNameField(value = name, onChange = { name = it })
+                Text(
+                    stringResource(R.string.apps_folder_apps),
+                    color = DashColors.TextSecondary,
+                    style = MaterialTheme.typography.labelLarge
+                )
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(minSize = 84.dp),
+                    contentPadding = PaddingValues(2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(300.dp)
+                ) {
+                    items(apps, key = { it.packageName }) { app ->
+                        FolderPickTile(
+                            app = app,
+                            picked = app.packageName in picked,
+                            onClick = {
+                                picked = if (app.packageName in picked) picked - app.packageName
+                                else picked + app.packageName
+                            }
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onSave(name, picked) }, enabled = name.isNotBlank()) {
+                Text(
+                    stringResource(R.string.apps_save),
+                    color = if (name.isNotBlank()) DashColors.AccentInk else DashColors.Muted
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.apps_cancel), color = DashColors.Muted) }
+        }
+    )
+}
+
+/** The folder's name, typed: the drawer's field look, one line, and no longer than a heading shows. */
+@Composable
+private fun FolderNameField(value: String, onChange: (String) -> Unit) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = { if (it.length <= MAX_FOLDER_NAME) onChange(it) },
+        singleLine = true,
+        placeholder = { Text(stringResource(R.string.apps_folder_name_hint), color = DashColors.Muted) },
+        shape = DashShape.Small,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedTextColor = DashColors.TextPrimary,
+            unfocusedTextColor = DashColors.TextPrimary,
+            cursorColor = DashColors.Accent,
+            focusedBorderColor = DashColors.Accent,
+            unfocusedBorderColor = DashColors.Line,
+            focusedContainerColor = DashColors.CardHi.copy(alpha = DashColors.CardHi.alpha * 0.4f),
+            unfocusedContainerColor = DashColors.CardHi.copy(alpha = DashColors.CardHi.alpha * 0.4f)
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = DashSize.Touch)
+    )
+}
+/** An app in the folder dialog: a ticked one wears the accent rim and a check. */
+@Composable
+private fun FolderPickTile(app: AppEntry, picked: Boolean, onClick: () -> Unit) {
+    val tap = rememberTapFeedback()
+    Column(
+        modifier = Modifier
+            .clip(DashShape.Medium)
+            .clickable { tap(); onClick() }
+            .padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            modifier = Modifier
+                .size(56.dp)
+                .clip(CircleShape)
+                .itemFill(DashColors.CardHi, CircleShape, rim = if (picked) DashColors.Accent else DashColors.Line),
+            contentAlignment = Alignment.Center
+        ) {
+            AppIcon(icon = app.icon, size = 40.dp)
+            if (picked) {
+                Icon(
+                    Icons.Filled.Check,
+                    contentDescription = null,
+                    tint = DashColors.Accent,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .size(18.dp)
+                        .clip(CircleShape)
+                        .background(DashColors.Card)
+                )
+            }
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = app.label,
+            color = if (picked) DashColors.TextPrimary else DashColors.TextSecondary,
+            style = MaterialTheme.typography.labelSmall,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+/**
+ * Where one app goes: a folder of the driver's, a new one, or out of the folder
+ * it sits in. A row each, so a tap is enough once the car has stopped.
+ */
+@Composable
+private fun FolderMoveDialog(
+    app: AppEntry,
+    folders: List<AppFolder>,
+    filed: Int?,
+    onPick: (Int?) -> Unit,
+    onNewFolder: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        modifier = Modifier.keepClearOfWindows(),
+        onDismissRequest = onDismiss,
+        containerColor = DashColors.Card,
+        title = { Text(stringResource(R.string.apps_move_to_folder, app.label), color = DashColors.TextPrimary) },
+        text = {
+            Column(
+                modifier = Modifier
+                    .heightIn(max = 380.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                folders.forEachIndexed { i, folder ->
+                    AddChoiceRow(Icons.Filled.Folder, folder.name, onClick = { onPick(i) })
+                }
+                AddChoiceRow(Icons.Filled.CreateNewFolder, stringResource(R.string.apps_new_folder), onClick = onNewFolder)
+                // Only when it is somewhere: an app out of every folder has nothing to be taken out of.
+                if (filed != null) {
+                    AddChoiceRow(Icons.Filled.Close, stringResource(R.string.apps_take_out_of_folder), onClick = { onPick(null) })
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.apps_cancel), color = DashColors.Muted) }
+        }
+    )
+}
+
+/** A folder with no app in it yet: what to do about it. */
+@Composable
+private fun FolderEmptyHint() {
+    Text(
+        stringResource(R.string.apps_folder_empty),
+        color = DashColors.Muted,
+        style = MaterialTheme.typography.bodySmall,
         modifier = Modifier.padding(start = 4.dp, top = 2.dp)
     )
 }

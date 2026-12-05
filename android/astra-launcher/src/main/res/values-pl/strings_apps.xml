@@ -146,4 +146,19 @@
     <string name="apps_side_by_side">Obok siebie</string>
     <string name="apps_side_by_side_detail">Dwie aplikacje naraz, na podzielonym ekranie</string>
     <string name="apps_icon_size">Rozmiar ikon</string>
+    <!-- All-apps drawer: the folders a driver makes, and what they are called -->
+    <string name="apps_new_folder">Nowy folder</string>
+    <string name="apps_folder_name_hint">Połączenia, Muzyka, Radio…</string>
+    <string name="apps_folder_apps">Aplikacje w tym folderze</string>
+    <string name="apps_folder_empty">Ten folder jest jeszcze pusty. Dotknij aplikacji, aby ją tu włożyć.</string>
+    <string name="apps_folder_edit">Zmień ten folder</string>
+    <string name="apps_folder_remove">Usuń ten folder</string>
+    <string name="apps_folder_sort">Sortuj od A do Z</string>
+    <string name="apps_folder_sort_all">Sortuj foldery</string>
+    <string name="apps_other_apps">Inne aplikacje</string>
+    <string name="apps_file_apps">Układaj aplikacje w foldery</string>
+    <string name="apps_file_done">Gotowe</string>
+    <string name="apps_file_hint">Dotknij aplikacji, aby włożyć ją do folderu.</string>
+    <string name="apps_take_out_of_folder">Wyjmij z folderu</string>
+    <string name="apps_move_to_folder">Przenieś %1$s</string>
 </resources>

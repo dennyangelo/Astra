@@ -134,6 +134,8 @@
     <string name="info_media_previous">Önceki</string>
     <string name="info_media_play_pause">Oynat/duraklat</string>
     <string name="info_media_next">Sonraki</string>
+    <string name="info_media_rewind">5 sn geri</string>
+    <string name="info_media_forward">5 sn ileri</string>
     <string name="info_media_grant_access">Medya erişimine izin ver</string>
 
     <!-- Original theme telemetry tile -->

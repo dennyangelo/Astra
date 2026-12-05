@@ -145,4 +145,19 @@
     <string name="apps_side_by_side">Side by side</string>
     <string name="apps_side_by_side_detail">Two apps at once, in split screen</string>
     <string name="apps_icon_size">Icon size</string>
+    <!-- All-apps drawer: the folders a driver makes, and what they are called -->
+    <string name="apps_new_folder">New folder</string>
+    <string name="apps_folder_name_hint">Calls, Music, Radio…</string>
+    <string name="apps_folder_apps">Apps in this folder</string>
+    <string name="apps_folder_empty">No apps in this folder yet. Tap an app to put it here.</string>
+    <string name="apps_folder_edit">Change this folder</string>
+    <string name="apps_folder_remove">Remove this folder</string>
+    <string name="apps_folder_sort">Sort A to Z</string>
+    <string name="apps_folder_sort_all">Sort folders</string>
+    <string name="apps_other_apps">Other apps</string>
+    <string name="apps_file_apps">File apps in folders</string>
+    <string name="apps_file_done">Done</string>
+    <string name="apps_file_hint">Tap an app to put it in a folder.</string>
+    <string name="apps_take_out_of_folder">Take out of folder</string>
+    <string name="apps_move_to_folder">Move %1$s</string>
 </resources>

@@ -32,6 +32,8 @@ object PhoneMedia {
     private const val ART_PX = 320
     /** Title and state changes come in bursts; one message for each burst. */
     private const val SETTLE_MS = 300L
+    /** A jump in the position bigger than this (a seek) is sent even when nothing else changed. */
+    private const val PROGRESS_RESEND_MS = 1_500L
 
     private val main = Handler(Looper.getMainLooper())
     private var appContext: Context? = null
@@ -78,6 +80,7 @@ object PhoneMedia {
         manager = null
         appContext = null
         last = null
+        seekToMs = null
     }
 
     /** The link just came up: the car has no cover yet, so everything goes again. */
@@ -85,21 +88,49 @@ object PhoneMedia {
         if (appContext == null) start(context)
         sentArt = 0
         last = null
+        seekToMs = null
         changed()
     }
 
-    /** The car's media tile pressed a button: it goes to the player the car shows. */
-    fun key(key: PhoneMediaKey.Key) = main.post {
+    /**
+     * The car's media tile pressed a button: it goes to the player the car shows.
+     * [positionMs] is the target of a seek bar drag; the 5 second steps work
+     * from wherever the player is now, so a slightly stale title never matters.
+     */
+    fun key(key: PhoneMediaKey.Key, positionMs: Long = 0) = main.post {
         val c = controller ?: return@post
         val controls = c.transportControls
+        val durationMs = c.metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: 0L
+        fun target(from: Long): Long {
+            val at = from.coerceAtLeast(0L)
+            return if (durationMs > 0L) at.coerceAtMost(durationMs) else at
+        }
+        val now = c.playbackState?.position ?: 0L
+        val seekTo = when (key) {
+            PhoneMediaKey.Key.SEEK_BACK -> target(now - PhoneMediaKey.SEEK_STEP_MS)
+            PhoneMediaKey.Key.SEEK_FORWARD -> target(now + PhoneMediaKey.SEEK_STEP_MS)
+            PhoneMediaKey.Key.SEEK_TO -> target(positionMs)
+            else -> null
+        }
         runCatching {
             when (key) {
                 PhoneMediaKey.Key.PLAY_PAUSE ->
                     if (c.playbackState?.state == PlaybackState.STATE_PLAYING) controls.pause() else controls.play()
                 PhoneMediaKey.Key.NEXT -> controls.skipToNext()
                 PhoneMediaKey.Key.PREVIOUS -> controls.skipToPrevious()
+                PhoneMediaKey.Key.SEEK_BACK, PhoneMediaKey.Key.SEEK_FORWARD, PhoneMediaKey.Key.SEEK_TO ->
+                    seekTo?.let(controls::seekTo)
             }
         }
+        // A player's own state lags a moment behind the seek it was given: the
+        // car hears where it was put, not where it still says it was.
+        if (seekTo != null) {
+            val title = c.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE)
+                ?: c.metadata?.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE)
+            seekToMs = title.orEmpty() to seekTo
+        }
+        // The unit's bar jumps at once instead of waiting for the player's own report.
+        changed()
     }
 
     /** Follows the session that is playing, else the first one. */
@@ -125,16 +156,33 @@ object PhoneMedia {
         val isPlaying = c?.playbackState?.state == PlaybackState.STATE_PLAYING
         val art = meta?.let { it.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART) ?: it.getBitmap(MediaMetadata.METADATA_KEY_ART) ?: it.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON) }
         val artKey = art?.let { artKeyOf(it) } ?: 0
+        val reported = c?.playbackState?.position?.coerceAtLeast(0L) ?: 0L
+        // Just after a seek the player still reports the old spot: the car is
+        // told where it was put until the player catches up with it. A seek on
+        // the track before this one is forgotten with it.
+        val put = seekToMs?.takeIf { it.first == title.orEmpty() }?.second
+        if (put == null) seekToMs = null
+        val positionMs = if (put != null && kotlin.math.abs(reported - put) > 1_000L) {
+            put
+        } else {
+            seekToMs = null
+            reported
+        }
         val message = NowPlaying(
             title = title.orEmpty(),
             artist = artist,
             album = meta?.getString(MediaMetadata.METADATA_KEY_ALBUM).orEmpty(),
             playing = isPlaying,
             durationMs = meta?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: 0L,
-            artKey = artKey
+            artKey = artKey,
+            positionMs = positionMs
         )
-        if (message == last) return@Runnable
-        val prevTitle = last?.title
+        // The position alone moves constantly: only a real change (or a seek
+        // big enough to see on the unit's bar) is worth a message.
+        val before = last
+        val sameElsewhere = before != null && message.copy(positionMs = 0) == before.copy(positionMs = 0)
+        val seeked = before != null && kotlin.math.abs(message.positionMs - before.positionMs) > PROGRESS_RESEND_MS
+        if (sameElsewhere && !seeked) return@Runnable
         last = message
         val withArt = if (art != null && artKey != sentArt) message.copy(artJpeg = jpeg(art)) else message
         LinkServer.send(withArt)
@@ -212,6 +260,8 @@ object PhoneMedia {
     private var autoPausedAt: Long = 0L
     private var castActive: Boolean = false
     private var lastControlSent: String = ""
+    /** Where a seek from the car just put the player, and the track it was on, until its own state says the same. */
+    private var seekToMs: Pair<String, Long>? = null
     private val resolver = Executors.newSingleThreadExecutor()
 
     private fun resolveYouTubeUrl(query: String, isYtMusic: Boolean): String {

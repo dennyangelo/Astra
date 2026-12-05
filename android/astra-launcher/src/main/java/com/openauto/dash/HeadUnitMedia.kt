@@ -10,6 +10,7 @@ import android.graphics.BitmapFactory
 import android.media.session.MediaController
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
 import com.openauto.dash.link.NowPlaying
@@ -108,8 +109,22 @@ object HeadUnitMedia {
         main.post { tell() }
     }
 
-    /** What the linked phone says it plays ([NowPlaying]): the cover the unit's Bluetooth doesn't pass on. */
-    data class PhoneTrack(val title: String, val artist: String, val album: String, val playing: Boolean, val durationMs: Long, val artKey: Int, val art: Bitmap?)
+    /**
+     * What the linked phone says it plays ([NowPlaying]): the cover the unit's Bluetooth doesn't pass on.
+     * [positionMs] with [atMs] is where the phone was when it said so: the tile counts on from there
+     * while it plays, so its seek bar follows phone-side seeks (Spotify, YouTube Music, a podcast app).
+     */
+    data class PhoneTrack(
+        val title: String,
+        val artist: String,
+        val album: String,
+        val playing: Boolean,
+        val durationMs: Long,
+        val artKey: Int,
+        val art: Bitmap?,
+        val positionMs: Long = 0L,
+        val atMs: Long = 0L
+    )
 
     @Volatile var phone: PhoneTrack? = null
         private set
@@ -127,7 +142,11 @@ object HeadUnitMedia {
             else -> null
         }
         phone = message.title.takeIf { it.isNotBlank() }?.let {
-            PhoneTrack(it, message.artist, message.album, message.playing, message.durationMs, message.artKey, art)
+            PhoneTrack(
+                it, message.artist, message.album, message.playing, message.durationMs, message.artKey, art,
+                positionMs = message.positionMs.coerceAtLeast(0L),
+                atMs = SystemClock.elapsedRealtime()
+            )
         }
         main.post { tell() }
         // The unit's Bluetooth takes a moment to report the phone as playing.
@@ -150,8 +169,8 @@ object HeadUnitMedia {
         }
     }
 
-    private fun phoneKey(key: PhoneMediaKey.Key) {
-        PhoneLink.send(PhoneMediaKey(key))
+    private fun phoneKey(key: PhoneMediaKey.Key, positionMs: Long = 0L) {
+        PhoneLink.send(PhoneMediaKey(key, positionMs))
     }
 
     /** The phone link is gone: so is what it said. */
@@ -262,13 +281,15 @@ object HeadUnitMedia {
                 artwork = p?.art
             )
         }
-        // No position comes from the phone: no length either, so no progress bar stuck at 0.
+        // The phone knows the length now ([NowPlaying.durationMs]); its position is counted on
+        // from the last report in [positionMs], so a phone-side seek shows on the unit too.
         pkg == PHONE -> phone?.let { p ->
             MediaState(
                 title = p.title,
                 artist = listOf(p.artist, p.album).filter { it.isNotEmpty() }.joinToString(" · "),
                 isPlaying = p.playing,
                 hasMedia = true,
+                durationMs = p.durationMs.coerceAtLeast(0L),
                 artwork = p.art
             )
         }
@@ -306,11 +327,55 @@ object HeadUnitMedia {
         else -> null
     }
 
-    /** Bluetooth music's position in ms, when it reports one. */
+    /** Bluetooth music's position in ms, when it reports one; the phone's, counted on since its last report. */
     fun positionMs(pkg: String): Long? = when (pkg) {
         BT_PACKAGE -> btProgress()?.first?.toLong()
         MUSIC_PACKAGE -> musicAtMs
+        PHONE -> phone?.let(::phonePositionMs)
         else -> null
+    }
+
+    /** Where the phone is now: its last report, counted on while it plays, never past the track's end. */
+    private fun phonePositionMs(p: PhoneTrack): Long {
+        val since = if (p.playing) (SystemClock.elapsedRealtime() - p.atMs).coerceAtLeast(0L) else 0L
+        val at = p.positionMs + since
+        return if (p.durationMs > 0L) at.coerceAtMost(p.durationMs) else at
+    }
+
+    /**
+     * Moves the player shown to [positionMs]. Only the phone can be seeked here: the firmware's
+     * Bluetooth app has no absolute seek, and the radio has nothing to seek in. False when this
+     * player can't, so [CarMediaController] can try the media session instead.
+     */
+    fun seek(context: Context, pkg: String, positionMs: Long): Boolean {
+        if (pkg != PHONE) return false
+        val target = positionMs.coerceAtLeast(0L)
+        // The bar jumps where the driver let go instead of a second later, when the phone answers.
+        movePhoneTo(target)
+        phoneKey(PhoneMediaKey.Key.SEEK_TO, target)
+        return true
+    }
+
+    /**
+     * Steps the phone's player by [deltaMs]: it steps from its own position, so five
+     * seconds stay five seconds however old the position the unit counted on was.
+     */
+    fun seekBy(context: Context, pkg: String, deltaMs: Long): Boolean {
+        if (pkg != PHONE) return false
+        val p = phone
+        if (p != null) movePhoneTo(phonePositionMs(p) + deltaMs)
+        phoneKey(if (deltaMs < 0L) PhoneMediaKey.Key.SEEK_BACK else PhoneMediaKey.Key.SEEK_FORWARD)
+        return true
+    }
+
+    private fun movePhoneTo(positionMs: Long) {
+        phone?.let { p ->
+            val at = positionMs.coerceAtLeast(0L)
+            phone = p.copy(
+                positionMs = if (p.durationMs > 0L) at.coerceAtMost(p.durationMs) else at,
+                atMs = SystemClock.elapsedRealtime()
+            )
+        }
     }
 
     fun playPause(context: Context, pkg: String) {

@@ -145,4 +145,19 @@
     <string name="apps_side_by_side">Yan yana</string>
     <string name="apps_side_by_side_detail">Bölünmüş ekranda aynı anda iki uygulama</string>
     <string name="apps_icon_size">Simge boyutu</string>
+    <!-- All-apps drawer: the folders a driver makes, and what they are called -->
+    <string name="apps_new_folder">Yeni klasör</string>
+    <string name="apps_folder_name_hint">Aramalar, Müzik, Radyo…</string>
+    <string name="apps_folder_apps">Bu klasördeki uygulamalar</string>
+    <string name="apps_folder_empty">Bu klasörde henüz uygulama yok. Buraya koymak için bir uygulamaya dokunun.</string>
+    <string name="apps_folder_edit">Bu klasörü değiştir</string>
+    <string name="apps_folder_remove">Bu klasörü kaldır</string>
+    <string name="apps_folder_sort">A\'dan Z\'ye sırala</string>
+    <string name="apps_folder_sort_all">Klasörleri sırala</string>
+    <string name="apps_other_apps">Diğer uygulamalar</string>
+    <string name="apps_file_apps">Uygulamaları klasörlere yerleştir</string>
+    <string name="apps_file_done">Bitti</string>
+    <string name="apps_file_hint">Bir uygulamayı klasöre koymak için dokunun.</string>
+    <string name="apps_take_out_of_folder">Klasörden çıkar</string>
+    <string name="apps_move_to_folder">%1$s taşı</string>
 </resources>

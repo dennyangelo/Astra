@@ -94,10 +94,11 @@ object RomPopups {
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         _replaced.value = Kind.entries.filter {
             val def = it == Kind.DOORS || it == Kind.BELT
-            p.getBoolean("replace_${it.key}", def) && available(app, it)
+            p.getBoolean("replace_${it.key}", def) && (def || available(app, it))
         }.toSet()
         VolumeRomHide.refresh(app)
         if (Kind.DOORS in _replaced.value) McuReader.start()
+        if (Kind.BELT in _replaced.value) CarBox.register(app)
         // Checked each start: cheap when already set, and put back if something cleared it.
         for (kind in _replaced.value - Kind.RADAR) apply(app, kind, hide = true)
         // The reversing radar is only taken over while Dashwheel's can be drawn

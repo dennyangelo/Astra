@@ -134,6 +134,8 @@
     <string name="info_media_previous">Előző</string>
     <string name="info_media_play_pause">Lejátszás/szünet</string>
     <string name="info_media_next">Következő</string>
+    <string name="info_media_rewind">5 mp vissza</string>
+    <string name="info_media_forward">5 mp előre</string>
     <string name="info_media_grant_access">Médiahozzáférés megadása</string>
 
     <!-- Original theme telemetry tile -->

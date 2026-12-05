@@ -637,6 +637,55 @@ class CarMediaController(private val context: Context) {
         activeController?.transportControls?.skipToPrevious()
     }
 
+    /**
+     * Moves what is playing to [positionMs]: the phone that reported the track
+     * seeks itself (its own player knows the media), an app with a media session
+     * on the unit gets a session seek when it says it can (YouTube, YouTube
+     * Music, VLC, anything with a seek bar). A player that can't seek (the
+     * firmware's Bluetooth, a live radio stream) is left alone rather than
+     * jumping somewhere random.
+     */
+    fun seekTo(positionMs: Long) {
+        val duration = _mediaState.value.durationMs
+        val target = if (duration > 0L) positionMs.coerceIn(0L, duration) else positionMs.coerceAtLeast(0L)
+        if (DemoMode.isOn) return DemoMode.seekTo(target)
+        val relay = stockShown ?: phoneRelayed()
+        if (relay != null && HeadUnitMedia.seek(context, relay, target)) return
+        val session = activeController ?: return
+        val actions = session.heardPlayback()?.actions ?: 0L
+        if (actions and PlaybackState.ACTION_SEEK_TO != 0L) {
+            runCatching { session.transportControls.seekTo(target) }
+        }
+    }
+
+    /**
+     * Whether the player shown can be moved to a position, so the media tile
+     * draws its bar as a control with 5 second buttons rather than as an
+     * indicator that does nothing: the phone when its companion says it takes
+     * seeks ([PhoneLink.mediaSeekOn], demo's own player always), an app on the
+     * unit when its session takes `ACTION_SEEK_TO`. The firmware's Bluetooth
+     * app, the radio and a live stream can't seek.
+     */
+    fun canSeek(): Boolean {
+        if (DemoMode.isOn) return true
+        val relay = stockShown ?: phoneRelayed()
+        if (relay != null) return relay == HeadUnitMedia.PHONE && PhoneLink.mediaSeekOn.value
+        val session = activeController ?: return false
+        return (session.heardPlayback()?.actions ?: 0L) and PlaybackState.ACTION_SEEK_TO != 0L
+    }
+
+    /**
+     * Steps [deltaMs] from where the player is now, clamped to the track's length.
+     * The phone steps its own player (SEEK_BACK / SEEK_FORWARD), so five seconds
+     * stay five seconds however stale the position the unit counted on was;
+     * anything else is moved to what the bar shows plus [deltaMs].
+     */
+    fun seekBy(deltaMs: Long) {
+        if (DemoMode.isOn) return DemoMode.seekTo(positionMs() + deltaMs)
+        (stockShown ?: phoneRelayed())?.let { if (HeadUnitMedia.seekBy(context, it, deltaMs)) return }
+        seekTo(positionMs() + deltaMs)
+    }
+
     companion object {
         @Volatile private var sharedInstance: CarMediaController? = null
 

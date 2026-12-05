@@ -147,4 +147,19 @@
     <string name="apps_side_by_side">Рядом</string>
     <string name="apps_side_by_side_detail">Два приложения сразу на разделённом экране</string>
     <string name="apps_icon_size">Размер значков</string>
+    <!-- All-apps drawer: the folders a driver makes, and what they are called -->
+    <string name="apps_new_folder">Новая папка</string>
+    <string name="apps_folder_name_hint">Звонки, Музыка, Радио…</string>
+    <string name="apps_folder_apps">Приложения в этой папке</string>
+    <string name="apps_folder_empty">В этой папке пока нет приложений. Коснитесь приложения, чтобы положить его сюда.</string>
+    <string name="apps_folder_edit">Изменить эту папку</string>
+    <string name="apps_folder_remove">Удалить эту папку</string>
+    <string name="apps_folder_sort">Сортировать от А до Я</string>
+    <string name="apps_folder_sort_all">Сортировать папки</string>
+    <string name="apps_other_apps">Другие приложения</string>
+    <string name="apps_file_apps">Раскладывать приложения по папкам</string>
+    <string name="apps_file_done">Готово</string>
+    <string name="apps_file_hint">Коснитесь приложения, чтобы положить его в папку.</string>
+    <string name="apps_take_out_of_folder">Убрать из папки</string>
+    <string name="apps_move_to_folder">Переместить %1$s</string>
 </resources>

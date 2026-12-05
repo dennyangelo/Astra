@@ -219,7 +219,9 @@ object LinkServer {
     /** What this phone can do for the car right now ([PhoneAbilities]); sent on link up and whenever one changes. */
     fun abilities(context: Context) = PhoneAbilities(
         sendsTexts = TextSender.canSend(context),
-        notifications = PhoneNotificationListener.granted(context)
+        notifications = PhoneNotificationListener.granted(context),
+        // This build takes every media key, so the car may show its seek bar.
+        mediaSeek = true
     )
 
     /** Sends to the connected head unit, if any. Safe from any thread. */
@@ -608,7 +610,7 @@ object LinkServer {
             // The car's own speed and indicators, for the road recorder's picture and notes; and its word to keep a clip.
             is CarTelemetry -> RoadTelemetry.update(message)
             is KeepClip -> RoadRecorder.active?.keep(message.reason)
-            is PhoneMediaKey -> PhoneMedia.key(message.key)
+            is PhoneMediaKey -> PhoneMedia.key(message.key, message.positionMs)
             // A car paired by typing its code came without a name: its own, once it says it.
             is Hello -> PairedUnits.nameTyped(context, link.pairingId, message.deviceName)
             else -> Unit

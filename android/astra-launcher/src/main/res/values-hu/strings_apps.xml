@@ -145,4 +145,19 @@
     <string name="apps_side_by_side">Egymás mellett</string>
     <string name="apps_side_by_side_detail">Két alkalmazás egyszerre, osztott képernyőn</string>
     <string name="apps_icon_size">Ikonméret</string>
+    <!-- All-apps drawer: the folders a driver makes, and what they are called -->
+    <string name="apps_new_folder">Új mappa</string>
+    <string name="apps_folder_name_hint">Hívások, Zene, Rádió…</string>
+    <string name="apps_folder_apps">Alkalmazások ebben a mappában</string>
+    <string name="apps_folder_empty">Ebben a mappában még nincs alkalmazás. Koppints egy alkalmazásra, hogy ide kerüljön.</string>
+    <string name="apps_folder_edit">Mappa módosítása</string>
+    <string name="apps_folder_remove">Mappa törlése</string>
+    <string name="apps_folder_sort">Rendezés A–Z</string>
+    <string name="apps_folder_sort_all">Mappák rendezése</string>
+    <string name="apps_other_apps">További alkalmazások</string>
+    <string name="apps_file_apps">Alkalmazások mappákba rendezése</string>
+    <string name="apps_file_done">Kész</string>
+    <string name="apps_file_hint">Koppints egy alkalmazásra, hogy mappába tedd.</string>
+    <string name="apps_take_out_of_folder">Kivétel a mappából</string>
+    <string name="apps_move_to_folder">%1$s áthelyezése</string>
 </resources>

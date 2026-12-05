@@ -144,4 +144,19 @@
     <string name="apps_side_by_side">Naast elkaar</string>
     <string name="apps_side_by_side_detail">Twee apps tegelijk, in gesplitst scherm</string>
     <string name="apps_icon_size">Pictogramgrootte</string>
+    <!-- All-apps drawer: the folders a driver makes, and what they are called -->
+    <string name="apps_new_folder">Nieuwe map</string>
+    <string name="apps_folder_name_hint">Bellen, Muziek, Radio…</string>
+    <string name="apps_folder_apps">Apps in deze map</string>
+    <string name="apps_folder_empty">Nog geen apps in deze map. Tik op een app om hem hier te zetten.</string>
+    <string name="apps_folder_edit">Deze map wijzigen</string>
+    <string name="apps_folder_remove">Deze map verwijderen</string>
+    <string name="apps_folder_sort">Sorteer van A tot Z</string>
+    <string name="apps_folder_sort_all">Mappen sorteren</string>
+    <string name="apps_other_apps">Andere apps</string>
+    <string name="apps_file_apps">Apps in mappen indelen</string>
+    <string name="apps_file_done">Klaar</string>
+    <string name="apps_file_hint">Tik op een app om hem in een map te zetten.</string>
+    <string name="apps_take_out_of_folder">Uit map halen</string>
+    <string name="apps_move_to_folder">%1$s verplaatsen</string>
 </resources>
